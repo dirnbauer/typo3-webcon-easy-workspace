@@ -128,7 +128,7 @@ final class EasyWorkspaceModuleControllerTest extends FunctionalTestCase
         // element, and the deleted news record stored on the page — core
         // lists every workspace-aware record of the page. The row of a
         // legacy version state core does not list is no change to publish.
-        self::assertMatchesRegularExpression('/data-wew-publishbar-summary="">\s*3 records selected for approval\s*</', $html);
+        self::assertMatchesRegularExpression('/data-wew-publishbar-summary="">\s*3 changes selected for approval\s*</', $html);
     }
 
     #[Test]

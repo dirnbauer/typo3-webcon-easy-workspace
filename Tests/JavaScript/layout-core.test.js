@@ -45,10 +45,6 @@ describe('"TYPO3 Core" layout profile', () => {
       otherLanguagesOpenUpTo: 0,
       cleanupOpen: 'alone',
       keyboardHintKey: 'toolbar.keyboardHint',
-      copiesSummaryKey: 'toolbar.summary.drafts',
-      copyEditKey: 'toolbar.cleanup.editDraft',
-      cleanupSuccessKey: 'toolbar.cleanup.successDrafts',
-      cleanupSkippedKey: 'toolbar.cleanup.skippedDrafts',
     });
     for (const hook of ['renderRow', 'renderCleanup', 'renderCopy', 'beforeDiscardCopies']) {
       expect(typeof core[hook], hook).toBe('function');
@@ -151,24 +147,24 @@ describe('core row', () => {
   });
 });
 
-describe('core cleanup: "Entwürfe ohne Änderung"', () => {
+describe('core cleanup: "Unveränderte Kopien", as in every layout and the module', () => {
   it('names the section, counts its records and offers one discard for it', () => {
     const h = coreHost([leftover()]);
     const group = groupRows(h)[0];
     const section = mount(renderGroup(h, group)).querySelector('[data-wew-cleanup]');
     const toggle = section.querySelector('[data-wew-section-toggle][data-wew-stop]');
-    expect(toggle.querySelector('.wew-section__title').textContent).toBe(GERMAN['toolbar.cleanup.titleDrafts']);
+    expect(toggle.querySelector('.wew-section__title').textContent).toBe(GERMAN['toolbar.cleanup.title']);
     expect(toggle.querySelector('.wew-section__count').textContent).toContain('4');
     // Only copies on the page: open by default, the explanation visible.
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     const help = section.querySelector('.wew-section__help');
-    expect(help.textContent).toBe(GERMAN['toolbar.cleanup.draftsHelp']);
+    expect(help.textContent).toBe(GERMAN['toolbar.cleanup.hint']);
     expect(help.className).not.toContain('visually-hidden');
 
     const discard = section.querySelector('[data-wew-discard-copies]');
     expect(discard.textContent.trim()).toBe(GERMAN['toolbar.cleanup.confirm.button']);
     // The name starts with the visible text (WCAG 2.5.3).
-    expect(discard.getAttribute('aria-label')).toBe(`${GERMAN['toolbar.cleanup.confirm.button']}: ${GERMAN['toolbar.cleanup.titleDrafts']}`);
+    expect(discard.getAttribute('aria-label')).toBe(`${GERMAN['toolbar.cleanup.confirm.button']}: ${GERMAN['toolbar.cleanup.title']}`);
     expect(discard.getAttribute('aria-describedby')).toBe(help.id);
     expect(discard.disabled).toBe(false);
     const spy = vi.fn();
@@ -195,16 +191,16 @@ describe('core cleanup: "Entwürfe ohne Änderung"', () => {
     expect(line.getAttribute('data-wew-copy-group')).toBe('tt_content:158035');
     expect(line.querySelector('.wew-copy__title').textContent).toBe('Everything a TYPO3 client site needs');
     expect(line.querySelector('.wew-copy__title').getAttribute('lang')).toBe('en-US');
-    expect(line.querySelector('.wew-copy__meta').textContent).toBe(`Hero-Bereich · ${GERMAN['toolbar.cleanup.draftsShort']}`);
+    expect(line.querySelector('.wew-copy__meta').textContent).toBe(`Hero-Bereich · ${GERMAN['toolbar.cleanup.sameAsLive']}`);
     const chips = line.querySelectorAll('button[data-wew-companion]');
     expect(Array.from(chips, (chip) => chip.textContent.trim())).toEqual(['EN', 'DE', 'ZH', 'HU']);
-    // The same word as the section: a draft, not a copy.
-    expect(chips[1].getAttribute('aria-label')).toBe('DE: Entwurf „German“ bearbeiten');
+    // The same word as the section, the other layouts and the module: a copy.
+    expect(chips[1].getAttribute('aria-label')).toBe('DE: Kopie „German“ bearbeiten');
     expect(chips[0].hasAttribute('data-wew-stop')).toBe(true);
     expect(chips[1].hasAttribute('data-wew-stop')).toBe(false);
 
     const discard = line.querySelector('[data-wew-action="discard-copy"]');
-    expect(discard.getAttribute('aria-label')).toBe('Unveränderten Entwurf „Everything a TYPO3 client site needs“ verwerfen');
+    expect(discard.getAttribute('aria-label')).toBe('Unveränderte Kopie „Everything a TYPO3 client site needs“ verwerfen');
     const spy = vi.fn();
     h.handleDiscardCopies = spy;
     discard.click();
@@ -234,7 +230,7 @@ describe('core cleanup: "Entwürfe ohne Änderung"', () => {
   });
 });
 
-describe('core confirm before discarding drafts', () => {
+describe('the confirmation before discarding unchanged copies', () => {
   function spyConfirm() {
     const calls = [];
     vi.spyOn(Modal, 'confirm').mockImplementation((title, message, severity, buttons) => {
@@ -259,7 +255,7 @@ describe('core confirm before discarding drafts', () => {
     expect(calls).toHaveLength(1);
     const [{ title, message, severity, buttons, modal }] = calls;
     expect(title).toBe(GERMAN['toolbar.cleanup.confirm.title']);
-    expect(message).toBe('4 Entwürfe entsprechen dem Live-Stand. Verwerfen ändert nichts auf der Website.');
+    expect(message).toBe('4 Kopien entsprechen dem Live-Inhalt. Verwerfen ändert nichts an der Website.');
     expect(severity).toBe(SeverityEnum.info);
     expect(buttons.map((button) => button.name)).toEqual(['cancel', 'discard']);
     expect(buttons[1].text).toBe(GERMAN['toolbar.cleanup.confirm.button']);
@@ -290,7 +286,7 @@ describe('core confirm before discarding drafts', () => {
     const pending = element.handleDiscardCopies(group);
     await Promise.resolve();
     expect(calls).toHaveLength(1);
-    expect(calls[0].message).toContain('2 Entwürfe');
+    expect(calls[0].message).toContain('2 Kopien');
     calls[0].buttons[0].trigger();
     await pending;
     expect(element.cleaning).toBe(false);

@@ -27,7 +27,8 @@ export const DEFAULT_FLAGS = Object.freeze({
   // header summary ("4 unveränderte Kopien"), the name of a copy's language
   // chip ("Kopie „German“ bearbeiten") and the notifications after a
   // cleanup. A layout that calls its cleanup section differently names them
-  // the same way everywhere (core: 'toolbar.summary.drafts', …Draft…).
+  // the same way everywhere (all built-in layouts use the defaults since
+  // 1.12: "Unveränderte Kopien", as the module does).
   copiesSummaryKey: 'toolbar.summary.copies',
   copyEditKey: 'toolbar.cleanup.edit',
   cleanupSuccessKey: 'toolbar.cleanup.success.message',

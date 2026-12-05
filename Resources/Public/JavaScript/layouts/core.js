@@ -25,7 +25,7 @@ export { confirmDiscardCopies, copyRecordTotal };
  * language) before the quiet meta text. The translations line gets Core's
  * translate glyph in the icon column.
  *
- * The cleanup section is "Entwürfe ohne Änderung": a header action that
+ * The cleanup section is "Unveränderte Kopien": a header action that
  * discards them all and one discard per element, both behind Core's confirm
  * modal, as in every layout (menu-cleanup.js).
  *
@@ -48,6 +48,7 @@ export function renderCheck(host, item, row) {
                class="form-check-input wew-row__check"
                tabindex="-1"
                .checked=${row.selected}
+               ?disabled=${Boolean(host.publishing)}
                aria-label=${label(host, 'toolbar.row.select', { title: rowTitle(host, item) })}
                aria-describedby=${describedBy}
                data-wew-row-check
@@ -102,7 +103,7 @@ export function renderRow(host, item, ctx) {
 }
 
 /**
- * One element of "Entwürfe ohne Änderung": icon, title, "type · Inhalt wie
+ * One element of "Unveränderte Kopien": icon, title, "type · Inhalt wie
  * live", a chip per language (edits that copy; the first chip is the
  * line's keyboard stop) and a discard for just this element, last — last
  * in the DOM too, so arrows and Tab reach the chips first; the grid draws
@@ -119,7 +120,7 @@ export function renderCopy(host, group, copy) {
         <typo3-backend-icon identifier=${copy.iconIdentifier || 'mimetypes-other-other'} size="small"></typo3-backend-icon>
       </span>
       <span class="wew-copy__title" lang=${lead?.hreflang || nothing} title=${title}>${title}</span>
-      <span class="wew-copy__meta">${[copy.typeLabel, label(host, 'toolbar.cleanup.draftsShort')].filter(Boolean).join(' · ')}</span>
+      <span class="wew-copy__meta">${[copy.typeLabel, label(host, 'toolbar.cleanup.sameAsLive')].filter(Boolean).join(' · ')}</span>
       <span class="wew-copy__chips">${repeat(copy.members || [], memberKey, (member, index) => renderCopyChip(host, copy, member, index))}</span>
       <span class="wew-copy__actions">
         <button type="button"
@@ -143,15 +144,15 @@ function chevron() {
 }
 
 /**
- * "Entwürfe ohne Änderung": a heading with a toggle and the count, one
+ * "Unveränderte Kopien": a heading with a toggle and the count, one
  * discard for the whole section, the explanation, then one line per element.
  */
 export function renderCleanup(host, group, ctx) {
   const { section } = ctx;
-  const title = label(host, 'toolbar.cleanup.titleDrafts');
-  const help = label(host, 'toolbar.cleanup.draftsHelp');
+  const title = label(host, 'toolbar.cleanup.title');
+  const help = label(host, 'toolbar.cleanup.hint');
   const discard = label(host, 'toolbar.cleanup.confirm.button');
-  const count = label(host, 'toolbar.summary.drafts', { count: section.records });
+  const count = label(host, 'toolbar.summary.copies', { count: section.records });
   return html`
     <div class="wew-section wew-section--cleanup ${section.open ? 'is-open' : ''}" data-wew-cleanup data-wew-section="copies">
       <div class="wew-section__head" data-wew-section-head>
@@ -204,11 +205,9 @@ export default Object.freeze({
     otherLanguagesOpenUpTo: 0,
     cleanupOpen: 'alone',
     keyboardHintKey: 'toolbar.keyboardHint',
-    // The cleanup records are "Entwürfe" here, wherever they are named.
-    copiesSummaryKey: 'toolbar.summary.drafts',
-    copyEditKey: 'toolbar.cleanup.editDraft',
-    cleanupSuccessKey: 'toolbar.cleanup.successDrafts',
-    cleanupSkippedKey: 'toolbar.cleanup.skippedDrafts',
+    // Since 1.12 the cleanup records are "Unveränderte Kopien" here too,
+    // as in the other layouts and the module: the copy flags keep their
+    // defaults.
   }),
   renderRow,
   renderCleanup,

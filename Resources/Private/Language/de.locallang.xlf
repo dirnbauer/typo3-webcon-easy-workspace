@@ -81,20 +81,14 @@
     </unit>
     <unit id="toolbar.loading">
       <segment>
-        <source>Loading pending changes...</source>
-        <target state="translated">Ausstehende Änderungen werden geladen...</target>
+        <source>Loading changes…</source>
+        <target state="translated">Änderungen werden geladen …</target>
       </segment>
     </unit>
     <unit id="toolbar.noContext">
       <segment>
         <source>Open a page or a news record to review its changes here. The badge counts the whole workspace.</source>
         <target state="translated">Öffnen Sie eine Seite oder einen News-Datensatz, um dessen Änderungen hier zu prüfen. Der Zähler umfasst den gesamten Workspace.</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.empty.changed">
-      <segment>
-        <source>No pending changes on this page.</source>
-        <target state="translated">Auf dieser Seite gibt es keine ausstehenden Änderungen.</target>
       </segment>
     </unit>
     <unit id="toolbar.loadError">
@@ -177,8 +171,8 @@
     </unit>
     <unit id="toolbar.publishing">
       <segment>
-        <source>Publishing...</source>
-        <target state="translated">Wird veröffentlicht...</target>
+        <source>Publishing…</source>
+        <target state="translated">Wird veröffentlicht …</target>
       </segment>
     </unit>
     <unit id="toolbar.publishToLive">
@@ -321,14 +315,14 @@
     </unit>
     <unit id="module.pending.empty">
       <segment>
-        <source>No open workspace changes on this page.</source>
-        <target state="translated">Keine offenen Workspace-Änderungen auf dieser Seite.</target>
+        <source>Nothing to publish on this page</source>
+        <target state="translated">Auf dieser Seite gibt es nichts zu veröffentlichen</target>
       </segment>
     </unit>
     <unit id="module.pending.emptyHint">
       <segment>
-        <source>New edits on this page appear here when they are ready to publish.</source>
-        <target state="translated">Neue Bearbeitungen auf dieser Seite erscheinen hier, sobald sie veröffentlicht werden können.</target>
+        <source>Everything on this page is live. New edits appear here.</source>
+        <target state="translated">Alles auf dieser Seite ist live. Neue Bearbeitungen erscheinen hier.</target>
       </segment>
     </unit>
     <unit id="module.all.subtitle">
@@ -706,7 +700,7 @@
     <unit id="module.diagnostics.manual.editorIntentConflicts.solve">
       <segment>
         <source>Open the row history, compare changed fields with the editor, then publish, discard, or repair only the chosen record.</source>
-        <target state="translated">Öffnen Sie die Datensatzhistorie, vergleichen Sie geänderte Felder mit der Redaktion und veröffentlichen, verwerfen oder reparieren Sie anschließend nur den gewählten Datensatz.</target>
+        <target state="translated">Öffnen Sie den Datensatzverlauf, vergleichen Sie geänderte Felder mit der Redaktion und veröffentlichen, verwerfen oder reparieren Sie anschließend nur den gewählten Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.title">
@@ -940,7 +934,7 @@
     <unit id="module.testing.issue.duplicateWorkspaceVersion.solve">
       <segment>
         <source>Compare history and changed fields, keep the intended version, then discard or merge stale workspace rows through DataHandler.</source>
-        <target state="translated">Vergleichen Sie Historie und geänderte Felder, behalten Sie die vorgesehene Version und verwerfen oder führen Sie veraltete Workspace-Datensätze anschließend über DataHandler zusammen.</target>
+        <target state="translated">Vergleichen Sie Verlauf und geänderte Felder, behalten Sie die vorgesehene Version und verwerfen oder führen Sie veraltete Workspace-Datensätze anschließend über DataHandler zusammen.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.title">
@@ -1149,8 +1143,8 @@
     </unit>
     <unit id="module.publishBar.summary">
       <segment>
-        <source>{count, plural, one {# record selected} other {# records selected}}</source>
-        <target state="translated">{count, plural, one {# Datensatz ausgewählt} other {# Datensätze ausgewählt}}</target>
+        <source>{count, plural, one {# change selected} other {# changes selected}}</source>
+        <target state="translated">{count, plural, one {# Änderung ausgewählt} other {# Änderungen ausgewählt}}</target>
       </segment>
     </unit>
     <unit id="module.publishBar.deselect">
@@ -1161,8 +1155,8 @@
     </unit>
     <unit id="module.publishBar.unselected">
       <segment>
-        <source>Select changed records to publish them.</source>
-        <target state="translated">Wählen Sie geänderte Datensätze, um sie zu veröffentlichen.</target>
+        <source>Select the changes you want to publish.</source>
+        <target state="translated">Wählen Sie die Änderungen aus, die Sie veröffentlichen möchten.</target>
       </segment>
     </unit>
     <unit id="module.publish.empty">
@@ -1173,14 +1167,14 @@
     </unit>
     <unit id="module.approvalBar.summary">
       <segment>
-        <source>{count, plural, one {# record selected for approval} other {# records selected for approval}}</source>
-        <target state="translated">{count, plural, one {# Datensatz für die Freigabe ausgewählt} other {# Datensätze für die Freigabe ausgewählt}}</target>
+        <source>{count, plural, one {# change selected for approval} other {# changes selected for approval}}</source>
+        <target state="translated">{count, plural, one {# Änderung für die Freigabe ausgewählt} other {# Änderungen für die Freigabe ausgewählt}}</target>
       </segment>
     </unit>
     <unit id="module.approvalBar.unselected">
       <segment>
-        <source>Select changed records to approve and publish them.</source>
-        <target state="translated">Wählen Sie geänderte Datensätze, um sie freizugeben und zu veröffentlichen.</target>
+        <source>Select the changes you want to approve and publish.</source>
+        <target state="translated">Wählen Sie die Änderungen aus, die Sie freigeben und veröffentlichen möchten.</target>
       </segment>
     </unit>
     <unit id="userSettings.tab">
@@ -1257,8 +1251,8 @@
     </unit>
     <unit id="state.delete">
       <segment>
-        <source>Will be deleted</source>
-        <target state="translated">Wird gelöscht</target>
+        <source>Deleted</source>
+        <target state="translated">Gelöscht</target>
       </segment>
     </unit>
     <unit id="state.move">
@@ -1269,7 +1263,7 @@
     </unit>
     <unit id="state.modified">
       <segment>
-        <source>Modified</source>
+        <source>Changed</source>
         <target state="translated">Geändert</target>
       </segment>
     </unit>
@@ -1305,32 +1299,32 @@
     </unit>
     <unit id="diff.viewHistory">
       <segment>
-        <source>History</source>
-        <target state="translated">Historie</target>
+        <source>Show changes and history</source>
+        <target state="translated">Änderungen und Verlauf anzeigen</target>
       </segment>
     </unit>
     <unit id="diff.title.newWithChanges">
       <segment>
         <source>View changed fields and edit history for this new workspace record</source>
-        <target state="translated">Geänderte Felder und Bearbeitungshistorie für diesen neuen Workspace-Datensatz anzeigen</target>
+        <target state="translated">Geänderte Felder und Bearbeitungsverlauf für diesen neuen Workspace-Datensatz anzeigen</target>
       </segment>
     </unit>
     <unit id="diff.title.newDetails">
       <segment>
         <source>Open this new workspace record details and edit history</source>
-        <target state="translated">Details und Bearbeitungshistorie dieses neuen Workspace-Datensatzes öffnen</target>
+        <target state="translated">Details und Bearbeitungsverlauf dieses neuen Workspace-Datensatzes öffnen</target>
       </segment>
     </unit>
     <unit id="diff.title.removal">
       <segment>
         <source>Open details and edit history for this pending removal</source>
-        <target state="translated">Details und Bearbeitungshistorie für diese ausstehende Löschung öffnen</target>
+        <target state="translated">Details und Bearbeitungsverlauf für diese ausstehende Löschung öffnen</target>
       </segment>
     </unit>
     <unit id="diff.title.move">
       <segment>
         <source>Open details and edit history for this pending move</source>
-        <target state="translated">Details und Bearbeitungshistorie für diese ausstehende Verschiebung öffnen</target>
+        <target state="translated">Details und Bearbeitungsverlauf für diese ausstehende Verschiebung öffnen</target>
       </segment>
     </unit>
     <unit id="diff.title.changed">
@@ -1342,13 +1336,13 @@
     <unit id="diff.title.history">
       <segment>
         <source>No field-level differences right now - opens the history of this record</source>
-        <target state="translated">Aktuell keine Unterschiede auf Feldebene - öffnet die Historie dieses Datensatzes</target>
+        <target state="translated">Aktuell keine Unterschiede auf Feldebene - öffnet den Verlauf dieses Datensatzes</target>
       </segment>
     </unit>
     <unit id="diff.modal.historyTitle">
       <segment>
         <source>History - {title}</source>
-        <target state="translated">Historie - {title}</target>
+        <target state="translated">Verlauf – {title}</target>
       </segment>
     </unit>
     <unit id="diff.modal.editTitle">
@@ -1389,8 +1383,8 @@
     </unit>
     <unit id="discard.button.aria">
       <segment>
-        <source>Discard this workspace change</source>
-        <target state="translated">Diese Workspace-Änderung verwerfen</target>
+        <source>Discard this change</source>
+        <target state="translated">Diese Änderung verwerfen</target>
       </segment>
     </unit>
     <unit id="discard.button.disabledAria">
@@ -1834,13 +1828,13 @@
     <unit id="error.nothingToRollback">
       <segment>
         <source>Nothing to roll back at this entry. The history entry may be older than the live baseline, or the diff is empty.</source>
-        <target state="translated">Bei diesem Eintrag gibt es nichts zurückzusetzen. Der Historieneintrag ist möglicherweise älter als die Live-Basis oder der Diff ist leer.</target>
+        <target state="translated">Bei diesem Eintrag gibt es nichts zurückzusetzen. Der Verlaufseintrag ist möglicherweise älter als die Live-Basis oder der Diff ist leer.</target>
       </segment>
     </unit>
     <unit id="error.rollbackFailed">
       <segment>
         <source>Could not roll back the selected history entry.</source>
-        <target state="translated">Der ausgewählte Historieneintrag konnte nicht zurückgesetzt werden.</target>
+        <target state="translated">Der ausgewählte Verlaufseintrag konnte nicht zurückgesetzt werden.</target>
       </segment>
     </unit>
     <unit id="error.invalidSelections">
@@ -1911,13 +1905,13 @@
     </unit>
     <unit id="history.action.created">
       <segment>
-        <source>Created</source>
-        <target state="translated">Erstellt</target>
+        <source>New</source>
+        <target state="translated">Neu</target>
       </segment>
     </unit>
     <unit id="history.action.modified">
       <segment>
-        <source>Modified</source>
+        <source>Changed</source>
         <target state="translated">Geändert</target>
       </segment>
     </unit>
@@ -1972,7 +1966,7 @@
     <unit id="history.aria">
       <segment>
         <source>Workspace edit history</source>
-        <target state="translated">Workspace-Bearbeitungshistorie</target>
+        <target state="translated">Workspace-Bearbeitungsverlauf</target>
       </segment>
     </unit>
     <unit id="history.rollback.linearTitle">
@@ -2002,7 +1996,7 @@
     <unit id="history.empty">
       <segment>
         <source>No workspace edit history recorded for this record yet.</source>
-        <target state="translated">Für diesen Datensatz wurde noch keine Workspace-Bearbeitungshistorie aufgezeichnet.</target>
+        <target state="translated">Für diesen Datensatz wurde noch kein Workspace-Bearbeitungsverlauf aufgezeichnet.</target>
       </segment>
     </unit>
     <unit id="history.openEditor">
@@ -2317,12 +2311,6 @@
         <target state="translated">{count, plural, one {# unveränderte Kopie} other {# unveränderte Kopien}}</target>
       </segment>
     </unit>
-    <unit id="toolbar.summary.drafts">
-      <segment>
-        <source>{count, plural, one {# draft without changes} other {# drafts without changes}}</source>
-        <target state="translated">{count, plural, one {# Entwurf ohne Änderung} other {# Entwürfe ohne Änderung}}</target>
-      </segment>
-    </unit>
     <unit id="toolbar.companions.synced">
       <segment>
         <source>Changes in the translations too ({fields}):</source>
@@ -2380,7 +2368,7 @@
     <unit id="toolbar.cleanup.discarding">
       <segment>
         <source>Discarding…</source>
-        <target state="translated">Wird verworfen…</target>
+        <target state="translated">Wird verworfen …</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.success.title">
@@ -2641,34 +2629,16 @@
         <target state="translated">Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Entf verwirft, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
       </segment>
     </unit>
-    <unit id="toolbar.cleanup.titleDrafts">
-      <segment>
-        <source>Drafts without changes</source>
-        <target state="translated">Entwürfe ohne Änderung</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.draftsShort">
-      <segment>
-        <source>same as live</source>
-        <target state="translated">Inhalt wie live</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.draftsHelp">
-      <segment>
-        <source>TYPO3 copied these records when another element was saved. Their content matches live; discarding them changes nothing on the website.</source>
-        <target state="translated">TYPO3 hat diese Datensätze beim Speichern eines anderen Elements mitkopiert. Ihr Inhalt entspricht dem Live-Stand; Verwerfen ändert nichts auf der Website.</target>
-      </segment>
-    </unit>
     <unit id="toolbar.cleanup.confirm.title">
       <segment>
-        <source>Discard the drafts without changes?</source>
-        <target state="translated">Entwürfe ohne Änderung verwerfen?</target>
+        <source>Discard the unchanged copies?</source>
+        <target state="translated">Unveränderte Kopien verwerfen?</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.message">
       <segment>
-        <source>{count, plural, one {# draft matches} other {# drafts match}} the live content. Discarding changes nothing on the website.</source>
-        <target state="translated">{count, plural, one {# Entwurf entspricht} other {# Entwürfe entsprechen}} dem Live-Stand. Verwerfen ändert nichts auf der Website.</target>
+        <source>{count, plural, one {# copy matches} other {# copies match}} the live content. Discarding them changes nothing on the website.</source>
+        <target state="translated">{count, plural, one {# Kopie entspricht} other {# Kopien entsprechen}} dem Live-Inhalt. Verwerfen ändert nichts an der Website.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.button">
@@ -2679,26 +2649,8 @@
     </unit>
     <unit id="toolbar.cleanup.discardOne">
       <segment>
-        <source>Discard the unchanged draft "{title}"</source>
-        <target state="translated">Unveränderten Entwurf „{title}“ verwerfen</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.editDraft">
-      <segment>
-        <source>{code}: edit the "{language}" draft</source>
-        <target state="translated">{code}: Entwurf „{language}“ bearbeiten</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.successDrafts">
-      <segment>
-        <source>{count, plural, one {# draft without changes discarded.} other {# drafts without changes discarded.}}</source>
-        <target state="translated">{count, plural, one {# Entwurf ohne Änderung verworfen.} other {# Entwürfe ohne Änderung verworfen.}}</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.skippedDrafts">
-      <segment>
-        <source>{count, plural, one {# draft was edited meanwhile and was kept.} other {# drafts were edited meanwhile and were kept.}}</source>
-        <target state="translated">{count, plural, one {# Entwurf wurde inzwischen bearbeitet und bleibt erhalten.} other {# Entwürfe wurden inzwischen bearbeitet und bleiben erhalten.}}</target>
+        <source>Discard the unchanged copy "{title}"</source>
+        <target state="translated">Unveränderte Kopie „{title}“ verwerfen</target>
       </segment>
     </unit>
     <unit id="toolbar.keyboardHint.efficiencyNoDiscard">
@@ -2861,6 +2813,36 @@
       <segment>
         <source>In the backend's own style</source>
         <target state="translated">Im Stil des Backends</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.publishing.status">
+      <segment>
+        <source>{count, plural, one {Publishing # change…} other {Publishing # changes…}}</source>
+        <target state="translated">{count, plural, one {# Änderung wird veröffentlicht …} other {# Änderungen werden veröffentlicht …}}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.publishing.slow">
+      <segment>
+        <source>Still publishing. This can take a moment when the site is busy.</source>
+        <target state="translated">Wird noch veröffentlicht. Bei viel Betrieb kann das einen Moment dauern.</target>
+      </segment>
+    </unit>
+    <unit id="publish.failed.stillThere">
+      <segment>
+        <source>{count, plural, one {# change was not published and is still in the workspace.} other {# changes were not published and are still in the workspace.}}</source>
+        <target state="translated">{count, plural, one {# Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.} other {# Änderungen wurden nicht veröffentlicht und sind weiterhin im Workspace.}}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.cleanup.sameAsLive">
+      <segment>
+        <source>same as live</source>
+        <target state="translated">Inhalt wie live</target>
+      </segment>
+    </unit>
+    <unit id="module.copiesAlong">
+      <segment>
+        <source>Workspace copies that go live with it: {languages}</source>
+        <target state="translated">Arbeitskopien, die mit dieser Änderung live gehen: {languages}</target>
       </segment>
     </unit>
   </file>

@@ -54,7 +54,7 @@ import core from '@webconsulting/webcon-easy-workspace/layouts/core.js';
  *   cleanup records by number ("4 unveränderte Kopien", the count of the
  *   cleanup section; the header summary counts edits only since 1.12). A
  *   layout that gives its cleanup section another name uses the same word
- *   here ('toolbar.summary.drafts' in core) and in the three keys below.
+ *   here and in the three keys below (no built-in layout does since 1.12).
  * - `copyEditKey` ('toolbar.cleanup.edit'): the name of a cleanup line's
  *   language chip ("DE: Kopie „German“ bearbeiten").
  * - `cleanupSuccessKey` ('toolbar.cleanup.success.message') and

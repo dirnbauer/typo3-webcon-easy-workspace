@@ -11,7 +11,7 @@
                 "workspaceUid": 5,
                 "title": "Inline page (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "apps-pagetree-page-default",
                 "thumbnailUrl": null,
@@ -44,7 +44,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -62,7 +62,7 @@
                         "workspaceUid": 5,
                         "title": "Inline page (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -77,7 +77,7 @@
                 "workspaceUid": 26,
                 "title": "Übersetzter Text (Entwurf)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -110,7 +110,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -128,7 +128,7 @@
                         "workspaceUid": 26,
                         "title": "Übersetzter Text (Entwurf)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -143,7 +143,7 @@
                 "workspaceUid": 12,
                 "title": "Edited text (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -176,7 +176,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -194,7 +194,7 @@
                         "workspaceUid": 12,
                         "title": "Edited text (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -209,7 +209,7 @@
                 "workspaceUid": 14,
                 "title": "Touched but unchanged",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -242,7 +242,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -260,7 +260,7 @@
                         "workspaceUid": 14,
                         "title": "Touched but unchanged",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -308,7 +308,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -341,7 +341,7 @@
                 "workspaceUid": 17,
                 "title": "Deleted element",
                 "kindKey": "delete",
-                "kindLabel": "Will be deleted",
+                "kindLabel": "Deleted",
                 "badge": "danger",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -392,7 +392,7 @@
                         "workspaceUid": 17,
                         "title": "Deleted element",
                         "kindKey": "delete",
-                        "kindLabel": "Will be deleted",
+                        "kindLabel": "Deleted",
                         "badge": "danger",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -473,7 +473,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -506,7 +506,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -524,7 +524,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -572,7 +572,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -605,7 +605,7 @@
                 "workspaceUid": 31,
                 "title": "Item A (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -638,7 +638,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -656,7 +656,7 @@
                         "workspaceUid": 31,
                         "title": "Item A (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -671,7 +671,7 @@
                 "workspaceUid": 35,
                 "title": "Hidden parent item (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -704,7 +704,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -722,7 +722,7 @@
                         "workspaceUid": 35,
                         "title": "Hidden parent item (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -770,7 +770,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -836,7 +836,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -933,7 +933,7 @@
                 "workspaceUid": 5,
                 "title": "Inline page (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "apps-pagetree-page-default",
                 "thumbnailUrl": null,
@@ -966,7 +966,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -984,7 +984,7 @@
                         "workspaceUid": 5,
                         "title": "Inline page (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1039,7 +1039,7 @@
                 "workspaceUid": 26,
                 "title": "Übersetzter Text (Entwurf)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -1072,7 +1072,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -1090,7 +1090,7 @@
                         "workspaceUid": 26,
                         "title": "Übersetzter Text (Entwurf)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1105,7 +1105,7 @@
                 "workspaceUid": 12,
                 "title": "Edited text (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -1138,7 +1138,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -1156,7 +1156,7 @@
                         "workspaceUid": 12,
                         "title": "Edited text (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1171,7 +1171,7 @@
                 "workspaceUid": 14,
                 "title": "Touched but unchanged",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -1204,7 +1204,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -1222,7 +1222,7 @@
                         "workspaceUid": 14,
                         "title": "Touched but unchanged",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1270,7 +1270,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -1303,7 +1303,7 @@
                 "workspaceUid": 17,
                 "title": "Deleted element",
                 "kindKey": "delete",
-                "kindLabel": "Will be deleted",
+                "kindLabel": "Deleted",
                 "badge": "danger",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -1354,7 +1354,7 @@
                         "workspaceUid": 17,
                         "title": "Deleted element",
                         "kindKey": "delete",
-                        "kindLabel": "Will be deleted",
+                        "kindLabel": "Deleted",
                         "badge": "danger",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1715,7 +1715,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -1748,7 +1748,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -1766,7 +1766,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1814,7 +1814,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -1847,7 +1847,7 @@
                 "workspaceUid": 31,
                 "title": "Item A (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -1880,7 +1880,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -1898,7 +1898,7 @@
                         "workspaceUid": 31,
                         "title": "Item A (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -1913,7 +1913,7 @@
                 "workspaceUid": 35,
                 "title": "Hidden parent item (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -1946,7 +1946,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -1964,7 +1964,7 @@
                         "workspaceUid": 35,
                         "title": "Hidden parent item (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2012,7 +2012,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -2078,7 +2078,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -2197,7 +2197,7 @@
                 "workspaceUid": 26,
                 "title": "Übersetzter Text (Entwurf)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -2230,7 +2230,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2248,7 +2248,7 @@
                         "workspaceUid": 26,
                         "title": "Übersetzter Text (Entwurf)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2291,7 +2291,7 @@
                 "workspaceUid": 41,
                 "title": "Other page element (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -2324,7 +2324,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2342,7 +2342,7 @@
                         "workspaceUid": 41,
                         "title": "Other page element (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2357,7 +2357,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -2390,7 +2390,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2408,7 +2408,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2423,7 +2423,7 @@
                 "workspaceUid": 71,
                 "title": "N/A",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -2456,7 +2456,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2474,7 +2474,7 @@
                         "workspaceUid": 71,
                         "title": "N/A",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2639,7 +2639,7 @@
                 "workspaceUid": 41,
                 "title": "Other page element (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -2672,7 +2672,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2690,7 +2690,7 @@
                         "workspaceUid": 41,
                         "title": "Other page element (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2745,7 +2745,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -2778,7 +2778,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2796,7 +2796,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2811,7 +2811,7 @@
                 "workspaceUid": 71,
                 "title": "N/A",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -2844,7 +2844,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2862,7 +2862,7 @@
                         "workspaceUid": 71,
                         "title": "N/A",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -2944,7 +2944,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -2977,7 +2977,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -2995,7 +2995,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3118,7 +3118,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -3151,7 +3151,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3169,7 +3169,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3239,7 +3239,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -3272,7 +3272,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3290,7 +3290,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3333,7 +3333,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -3366,7 +3366,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3384,7 +3384,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3446,7 +3446,7 @@
                 "workspaceUid": 5,
                 "title": "Inline page (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "apps-pagetree-page-default",
                 "thumbnailUrl": null,
@@ -3479,7 +3479,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3497,7 +3497,7 @@
                         "workspaceUid": 5,
                         "title": "Inline page (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3512,7 +3512,7 @@
                 "workspaceUid": 26,
                 "title": "Übersetzter Text (Entwurf)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -3545,7 +3545,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3563,7 +3563,7 @@
                         "workspaceUid": 26,
                         "title": "Übersetzter Text (Entwurf)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3578,7 +3578,7 @@
                 "workspaceUid": 12,
                 "title": "Edited text (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -3611,7 +3611,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3629,7 +3629,7 @@
                         "workspaceUid": 12,
                         "title": "Edited text (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3644,7 +3644,7 @@
                 "workspaceUid": 14,
                 "title": "Touched but unchanged",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -3677,7 +3677,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3695,7 +3695,7 @@
                         "workspaceUid": 14,
                         "title": "Touched but unchanged",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3743,7 +3743,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -3776,7 +3776,7 @@
                 "workspaceUid": 17,
                 "title": "Deleted element",
                 "kindKey": "delete",
-                "kindLabel": "Will be deleted",
+                "kindLabel": "Deleted",
                 "badge": "danger",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -3827,7 +3827,7 @@
                         "workspaceUid": 17,
                         "title": "Deleted element",
                         "kindKey": "delete",
-                        "kindLabel": "Will be deleted",
+                        "kindLabel": "Deleted",
                         "badge": "danger",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -3908,7 +3908,7 @@
                 "workspaceUid": 61,
                 "title": "[No title]",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -3941,7 +3941,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -3959,7 +3959,7 @@
                         "workspaceUid": 61,
                         "title": "[No title]",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -4007,7 +4007,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -4040,7 +4040,7 @@
                 "workspaceUid": 31,
                 "title": "Item A (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -4073,7 +4073,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -4091,7 +4091,7 @@
                         "workspaceUid": 31,
                         "title": "Item A (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -4106,7 +4106,7 @@
                 "workspaceUid": 35,
                 "title": "Hidden parent item (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-other-other",
                 "thumbnailUrl": null,
@@ -4139,7 +4139,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -4157,7 +4157,7 @@
                         "workspaceUid": 35,
                         "title": "Hidden parent item (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -4205,7 +4205,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -4271,7 +4271,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "Created",
+                        "kindLabel": "New",
                         "badge": "success"
                     }
                 ],
@@ -4368,7 +4368,7 @@
                 "workspaceUid": 5,
                 "title": "Inline page (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "apps-pagetree-page-default",
                 "thumbnailUrl": null,
@@ -4401,7 +4401,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -4419,7 +4419,7 @@
                         "workspaceUid": 5,
                         "title": "Inline page (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -4434,7 +4434,7 @@
                 "workspaceUid": 26,
                 "title": "Übersetzter Text (Entwurf)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -4467,7 +4467,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -4485,7 +4485,7 @@
                         "workspaceUid": 26,
                         "title": "Übersetzter Text (Entwurf)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",
@@ -4500,7 +4500,7 @@
                 "workspaceUid": 12,
                 "title": "Edited text (draft)",
                 "kindKey": "modified",
-                "kindLabel": "Modified",
+                "kindLabel": "Changed",
                 "badge": "info",
                 "iconIdentifier": "mimetypes-x-content-text",
                 "thumbnailUrl": null,
@@ -4533,7 +4533,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info"
                     }
                 ],
@@ -4551,7 +4551,7 @@
                         "workspaceUid": 12,
                         "title": "Edited text (draft)",
                         "kindKey": "modified",
-                        "kindLabel": "Modified",
+                        "kindLabel": "Changed",
                         "badge": "info",
                         "historyDiffCount": 0,
                         "editUrl": "<url>",

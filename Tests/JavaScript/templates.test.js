@@ -227,7 +227,7 @@ describe('group template', () => {
     expect(mount(renderGroup(disabled, groupRows(disabled)[0])).querySelector('[data-wew-discard-copies]').disabled).toBe(true);
 
     const busy = host(h.items, { cleaning: true });
-    expect(text(mount(renderGroup(busy, groupRows(busy)[0])).querySelector('[data-wew-discard-copies]'))).toBe('Wird verworfen…');
+    expect(text(mount(renderGroup(busy, groupRows(busy)[0])).querySelector('[data-wew-discard-copies]'))).toBe('Wird verworfen …');
 
     cleanup.querySelector('[data-wew-section-toggle]').click();
     list = mount(renderGroup(h, groupRows(h)[0]));

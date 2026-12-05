@@ -194,7 +194,7 @@ describe('summaryText', () => {
   it('says "keine" instead of 0, and never counts while the first list is loading', () => {
     expect(summaryText(host([], { badgeCount: 0 }))).toBe('Keine Änderungen auf dieser Seite');
     expect(summaryText(host([], { newsUid: 4, badgeCount: 0 }))).toBe('Keine Änderungen in diesem Artikel');
-    expect(summaryText(host([], { state: 'loading' }))).toBe('Ausstehende Änderungen werden geladen...');
+    expect(summaryText(host([], { state: 'loading' }))).toBe('Änderungen werden geladen …');
     expect(summaryText(host([change(1)], { state: 'error' }))).toBe('');
     expect(summaryText(host([], { state: 'no-context', badgeCount: 4 }))).toBe('4 ausstehend in diesem Workspace');
   });

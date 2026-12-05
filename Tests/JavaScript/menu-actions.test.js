@@ -94,7 +94,7 @@ describe('menu-actions writes', () => {
     ]);
   });
 
-  it('names the cleaned-up records as the layout\'s cleanup section does', async () => {
+  it('names the cleaned-up records "Kopien" in the TYPO3 Core layout too', async () => {
     const { default: core } = await import('@webconsulting/webcon-easy-workspace/layouts/core.js');
     __respond(async (request) => (request.url.includes('/discard-copies')
       ? { success: true, discarded: 3, skipped: 1, errors: [], badge }
@@ -102,8 +102,8 @@ describe('menu-actions writes', () => {
     await discardCopies(host(2228, { layoutProfile: core }), [{ table: 'tt_content', workspaceUid: 161380 }]);
 
     expect(__notifications.map((n) => n.message)).toEqual([
-      '3 Entwürfe ohne Änderung verworfen.',
-      '1 Entwurf wurde inzwischen bearbeitet und bleibt erhalten.',
+      '3 unveränderte Kopien verworfen.',
+      '1 Kopie wurde inzwischen bearbeitet und bleibt erhalten.',
     ]);
   });
 

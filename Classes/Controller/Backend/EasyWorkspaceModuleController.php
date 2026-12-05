@@ -353,6 +353,7 @@ final readonly class EasyWorkspaceModuleController
             'toolbar.publishToLive',
             'approval.publishSelected',
             'module.publishBar.summary',
+            'toolbar.publishing',
             'module.publishBar.unselected',
             'module.approvalBar.summary',
             'module.approvalBar.unselected',

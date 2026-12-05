@@ -81,20 +81,14 @@
     </unit>
     <unit id="toolbar.loading">
       <segment>
-        <source>Loading pending changes...</source>
-        <target state="translated">Loading pending changes...</target>
+        <source>Loading changes…</source>
+        <target state="translated">Loading changes…</target>
       </segment>
     </unit>
     <unit id="toolbar.noContext">
       <segment>
         <source>Open a page or a news record to review its changes here. The badge counts the whole workspace.</source>
         <target state="translated">Open a page or a news record to review its changes here. The badge counts the whole workspace.</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.empty.changed">
-      <segment>
-        <source>No pending changes on this page.</source>
-        <target state="translated">No pending changes on this page.</target>
       </segment>
     </unit>
     <unit id="toolbar.loadError">
@@ -177,8 +171,8 @@
     </unit>
     <unit id="toolbar.publishing">
       <segment>
-        <source>Publishing...</source>
-        <target state="translated">Publishing...</target>
+        <source>Publishing…</source>
+        <target state="translated">Publishing…</target>
       </segment>
     </unit>
     <unit id="toolbar.publishToLive">
@@ -321,14 +315,14 @@
     </unit>
     <unit id="module.pending.empty">
       <segment>
-        <source>No open workspace changes on this page.</source>
-        <target state="translated">No open workspace changes on this page.</target>
+        <source>Nothing to publish on this page</source>
+        <target state="translated">Nothing to publish on this page</target>
       </segment>
     </unit>
     <unit id="module.pending.emptyHint">
       <segment>
-        <source>New edits on this page appear here when they are ready to publish.</source>
-        <target state="translated">New edits on this page appear here when they are ready to publish.</target>
+        <source>Everything on this page is live. New edits appear here.</source>
+        <target state="translated">Everything on this page is live. New edits appear here.</target>
       </segment>
     </unit>
     <unit id="module.all.subtitle">
@@ -1149,8 +1143,8 @@
     </unit>
     <unit id="module.publishBar.summary">
       <segment>
-        <source>{count, plural, one {# record selected} other {# records selected}}</source>
-        <target state="translated">{count, plural, one {# record selected} other {# records selected}}</target>
+        <source>{count, plural, one {# change selected} other {# changes selected}}</source>
+        <target state="translated">{count, plural, one {# change selected} other {# changes selected}}</target>
       </segment>
     </unit>
     <unit id="module.publishBar.deselect">
@@ -1161,8 +1155,8 @@
     </unit>
     <unit id="module.publishBar.unselected">
       <segment>
-        <source>Select changed records to publish them.</source>
-        <target state="translated">Select changed records to publish them.</target>
+        <source>Select the changes you want to publish.</source>
+        <target state="translated">Select the changes you want to publish.</target>
       </segment>
     </unit>
     <unit id="module.publish.empty">
@@ -1173,14 +1167,14 @@
     </unit>
     <unit id="module.approvalBar.summary">
       <segment>
-        <source>{count, plural, one {# record selected for approval} other {# records selected for approval}}</source>
-        <target state="translated">{count, plural, one {# record selected for approval} other {# records selected for approval}}</target>
+        <source>{count, plural, one {# change selected for approval} other {# changes selected for approval}}</source>
+        <target state="translated">{count, plural, one {# change selected for approval} other {# changes selected for approval}}</target>
       </segment>
     </unit>
     <unit id="module.approvalBar.unselected">
       <segment>
-        <source>Select changed records to approve and publish them.</source>
-        <target state="translated">Select changed records to approve and publish them.</target>
+        <source>Select the changes you want to approve and publish.</source>
+        <target state="translated">Select the changes you want to approve and publish.</target>
       </segment>
     </unit>
     <unit id="userSettings.tab">
@@ -1257,8 +1251,8 @@
     </unit>
     <unit id="state.delete">
       <segment>
-        <source>Will be deleted</source>
-        <target state="translated">Will be deleted</target>
+        <source>Deleted</source>
+        <target state="translated">Deleted</target>
       </segment>
     </unit>
     <unit id="state.move">
@@ -1269,8 +1263,8 @@
     </unit>
     <unit id="state.modified">
       <segment>
-        <source>Modified</source>
-        <target state="translated">Modified</target>
+        <source>Changed</source>
+        <target state="translated">Changed</target>
       </segment>
     </unit>
     <unit id="table.pages">
@@ -1305,8 +1299,8 @@
     </unit>
     <unit id="diff.viewHistory">
       <segment>
-        <source>History</source>
-        <target state="translated">History</target>
+        <source>Show changes and history</source>
+        <target state="translated">Show changes and history</target>
       </segment>
     </unit>
     <unit id="diff.title.newWithChanges">
@@ -1389,8 +1383,8 @@
     </unit>
     <unit id="discard.button.aria">
       <segment>
-        <source>Discard this workspace change</source>
-        <target state="translated">Discard this workspace change</target>
+        <source>Discard this change</source>
+        <target state="translated">Discard this change</target>
       </segment>
     </unit>
     <unit id="discard.button.disabledAria">
@@ -1911,14 +1905,14 @@
     </unit>
     <unit id="history.action.created">
       <segment>
-        <source>Created</source>
-        <target state="translated">Created</target>
+        <source>New</source>
+        <target state="translated">New</target>
       </segment>
     </unit>
     <unit id="history.action.modified">
       <segment>
-        <source>Modified</source>
-        <target state="translated">Modified</target>
+        <source>Changed</source>
+        <target state="translated">Changed</target>
       </segment>
     </unit>
     <unit id="history.action.moved">
@@ -2317,12 +2311,6 @@
         <target state="translated">{count, plural, one {# unchanged copy} other {# unchanged copies}}</target>
       </segment>
     </unit>
-    <unit id="toolbar.summary.drafts">
-      <segment>
-        <source>{count, plural, one {# draft without changes} other {# drafts without changes}}</source>
-        <target state="translated">{count, plural, one {# draft without changes} other {# drafts without changes}}</target>
-      </segment>
-    </unit>
     <unit id="toolbar.companions.synced">
       <segment>
         <source>Changes in the translations too ({fields}):</source>
@@ -2641,34 +2629,16 @@
         <target state="translated">Arrow keys move, Space selects, Enter edits, Delete discards, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</target>
       </segment>
     </unit>
-    <unit id="toolbar.cleanup.titleDrafts">
-      <segment>
-        <source>Drafts without changes</source>
-        <target state="translated">Drafts without changes</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.draftsShort">
-      <segment>
-        <source>same as live</source>
-        <target state="translated">same as live</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.draftsHelp">
-      <segment>
-        <source>TYPO3 copied these records when another element was saved. Their content matches live; discarding them changes nothing on the website.</source>
-        <target state="translated">TYPO3 copied these records when another element was saved. Their content matches live; discarding them changes nothing on the website.</target>
-      </segment>
-    </unit>
     <unit id="toolbar.cleanup.confirm.title">
       <segment>
-        <source>Discard the drafts without changes?</source>
-        <target state="translated">Discard the drafts without changes?</target>
+        <source>Discard the unchanged copies?</source>
+        <target state="translated">Discard the unchanged copies?</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.message">
       <segment>
-        <source>{count, plural, one {# draft matches} other {# drafts match}} the live content. Discarding changes nothing on the website.</source>
-        <target state="translated">{count, plural, one {# draft matches} other {# drafts match}} the live content. Discarding changes nothing on the website.</target>
+        <source>{count, plural, one {# copy matches} other {# copies match}} the live content. Discarding them changes nothing on the website.</source>
+        <target state="translated">{count, plural, one {# copy matches} other {# copies match}} the live content. Discarding them changes nothing on the website.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.button">
@@ -2679,26 +2649,8 @@
     </unit>
     <unit id="toolbar.cleanup.discardOne">
       <segment>
-        <source>Discard the unchanged draft "{title}"</source>
-        <target state="translated">Discard the unchanged draft "{title}"</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.editDraft">
-      <segment>
-        <source>{code}: edit the "{language}" draft</source>
-        <target state="translated">{code}: edit the "{language}" draft</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.successDrafts">
-      <segment>
-        <source>{count, plural, one {# draft without changes discarded.} other {# drafts without changes discarded.}}</source>
-        <target state="translated">{count, plural, one {# draft without changes discarded.} other {# drafts without changes discarded.}}</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.cleanup.skippedDrafts">
-      <segment>
-        <source>{count, plural, one {# draft was edited meanwhile and was kept.} other {# drafts were edited meanwhile and were kept.}}</source>
-        <target state="translated">{count, plural, one {# draft was edited meanwhile and was kept.} other {# drafts were edited meanwhile and were kept.}}</target>
+        <source>Discard the unchanged copy "{title}"</source>
+        <target state="translated">Discard the unchanged copy "{title}"</target>
       </segment>
     </unit>
     <unit id="toolbar.keyboardHint.efficiencyNoDiscard">
@@ -2861,6 +2813,36 @@
       <segment>
         <source>In the backend's own style</source>
         <target state="translated">In the backend's own style</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.publishing.status">
+      <segment>
+        <source>{count, plural, one {Publishing # change…} other {Publishing # changes…}}</source>
+        <target state="translated">{count, plural, one {Publishing # change…} other {Publishing # changes…}}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.publishing.slow">
+      <segment>
+        <source>Still publishing. This can take a moment when the site is busy.</source>
+        <target state="translated">Still publishing. This can take a moment when the site is busy.</target>
+      </segment>
+    </unit>
+    <unit id="publish.failed.stillThere">
+      <segment>
+        <source>{count, plural, one {# change was not published and is still in the workspace.} other {# changes were not published and are still in the workspace.}}</source>
+        <target state="translated">{count, plural, one {# change was not published and is still in the workspace.} other {# changes were not published and are still in the workspace.}}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.cleanup.sameAsLive">
+      <segment>
+        <source>same as live</source>
+        <target state="translated">same as live</target>
+      </segment>
+    </unit>
+    <unit id="module.copiesAlong">
+      <segment>
+        <source>Workspace copies that go live with it: {languages}</source>
+        <target state="translated">Workspace copies that go live with it: {languages}</target>
       </segment>
     </unit>
   </file>

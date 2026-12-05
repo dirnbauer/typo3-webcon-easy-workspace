@@ -9,7 +9,7 @@ export function copyRecordTotal(copies) {
 }
 
 /**
- * Ask before discarding drafts without changes, in every layout: a discard
+ * Ask before discarding unchanged copies, in every layout: a discard
  * cannot be undone, even one that changes nothing on the website. Core's
  * confirm modal, info severity, the number of records named. Resolves
  * false when the editor cancels or closes the modal. The modal hides the

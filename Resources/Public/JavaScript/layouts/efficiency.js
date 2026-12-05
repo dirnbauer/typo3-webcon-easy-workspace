@@ -374,6 +374,7 @@ export function renderSection(host, group, ctx) {
                  tabindex="-1"
                  .checked=${all}
                  .indeterminate=${some}
+                 ?disabled=${Boolean(host.publishing)}
                  aria-label=${label(host, 'toolbar.section.select', { section: section.title })}
                  title=${selection}
                  data-wew-section-check
@@ -418,7 +419,7 @@ export function renderSection(host, group, ctx) {
 export function renderCleanup(host, group, ctx) {
   const { section } = ctx;
   const copies = label(host, 'toolbar.summary.copies', { count: section.records });
-  const sameAsLive = label(host, 'toolbar.cleanup.draftsShort');
+  const sameAsLive = label(host, 'toolbar.cleanup.sameAsLive');
   const discardName = label(host, 'toolbar.cleanup.discard');
   // "Verwerfen" next to the section title says enough; its name stays
   // "Kopien verwerfen" (the visible word is part of it).
