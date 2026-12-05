@@ -35,15 +35,28 @@ final readonly class PendingItemTimelineResolver
     }
 
     /**
+     * The module's change badges of a record: one per kind of action in its
+     * history, "Created" only for a record new in the workspace (the
+     * fallback kind `new`); without history the fallback kind alone.
+     *
      * @param list<array{actionKey: string}> $timeline
      * @return list<array{kindKey: string, kindLabel: string, badge: string}>
      */
     public function changeBadgesFromTimeline(array $timeline, string $fallbackKindKey, string $fallbackKindLabel, string $fallbackBadge): array
     {
+        // "Created" says the record is new in the workspace. A record that
+        // already exists live has its creation somewhere in its history
+        // (an element made today, then edited in the workspace): that is
+        // no change waiting to go live, and "Created" next to "Changed"
+        // would say something false.
+        $isNew = $this->normalizeChangeBadgeKey($fallbackKindKey) === 'created';
         $badges = [];
+        if ($isNew) {
+            $badges['created'] = $this->changeBadgeForKind('created');
+        }
         foreach ($timeline as $entry) {
             $kindKey = $this->normalizeChangeBadgeKey(Value::string($entry['actionKey'] ?? null));
-            if ($kindKey === '' || isset($badges[$kindKey])) {
+            if ($kindKey === '' || isset($badges[$kindKey]) || ($kindKey === 'created' && !$isNew)) {
                 continue;
             }
             $badges[$kindKey] = $this->changeBadgeForKind($kindKey);

@@ -197,4 +197,58 @@ final class EasyWorkspaceModuleControllerCompanionTest extends FunctionalTestCas
         self::assertSame([], $this->workspaceRows());
         self::assertSame('Hero (edited)', $this->liveRow('tt_content', 100)['header']);
     }
+
+    /**
+     * The `<tr>` of the row whose title is `$title`.
+     */
+    private static function rowOf(string $html, string $title): string
+    {
+        foreach (preg_split('/(?=<tr class="wew-record-row)/', $html) ?: [] as $chunk) {
+            if (str_starts_with($chunk, '<tr class="wew-record-row') && str_contains($chunk, 'title="' . $title . '"')) {
+                return substr($chunk, 0, (int)strpos($chunk, '</tr>'));
+            }
+        }
+        self::fail('No row titled "' . $title . '"');
+    }
+
+    /**
+     * @return list<string> The badge texts of a row.
+     */
+    private static function badgesOf(string $row): array
+    {
+        preg_match_all('/<span class="badge badge-[a-z]+">\s*([^<]+?)\s*</', $row, $matches);
+
+        return $matches[1];
+    }
+
+    #[Test]
+    public function aRecordThatExistsLiveGetsNoCreatedBadge(): void
+    {
+        // Made live today through DataHandler, so its history starts with
+        // "created" — then edited in the workspace.
+        $user = $GLOBALS['BE_USER'];
+        $user->setWorkspace(0);
+        $this->get(\TYPO3\CMS\Core\Context\Context::class)->setAspect('workspace', new \TYPO3\CMS\Core\Context\WorkspaceAspect(0));
+        $this->editInWorkspace(['tt_content' => ['NEW1' => ['pid' => 2, 'CType' => 'text', 'header' => 'Made live today', 'colPos' => 0]]]);
+        $user->setWorkspace(1);
+        $this->get(\TYPO3\CMS\Core\Context\Context::class)->setAspect('workspace', new \TYPO3\CMS\Core\Context\WorkspaceAspect(1));
+        $liveUid = (int)$this->get(\TYPO3\CMS\Core\Database\ConnectionPool::class)->getConnectionForTable('tt_content')
+            ->select(['uid'], 'tt_content', ['header' => 'Made live today', 't3ver_wsid' => 0])->fetchOne();
+        $this->editInWorkspace(['tt_content' => [$liveUid => ['header' => 'Made live today, edited']]]);
+
+        $badges = self::badgesOf(self::rowOf($this->render('webcon_easy_workspace_pending'), 'Made live today, edited'));
+
+        self::assertContains('Changed', $badges);
+        self::assertNotContains('Created', $badges);
+    }
+
+    #[Test]
+    public function aRecordNewInTheWorkspaceGetsTheCreatedBadge(): void
+    {
+        $this->editInWorkspace(['tt_content' => ['NEW1' => ['pid' => 2, 'CType' => 'text', 'header' => 'Brand new', 'colPos' => 0]]]);
+
+        $badges = self::badgesOf(self::rowOf($this->render('webcon_easy_workspace_pending'), 'Brand new'));
+
+        self::assertSame('Created', $badges[0] ?? null);
+    }
 }
