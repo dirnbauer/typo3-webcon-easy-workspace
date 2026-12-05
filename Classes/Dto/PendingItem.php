@@ -20,6 +20,8 @@ final readonly class PendingItem
      * @param list<PendingCompanion> $companions Translation copies that go live and are discarded with this change.
      * @param list<array{table: string, workspaceUid: int, languageUid: int, edited: bool}> $dependents Other translations core's discard of this record removes along (pointing at its version): new ones, and with `edited` ones with edits of their own.
      * @param string $copyGroup The cleanup group of a copy: table and the record it translates.
+     * @param list<string> $changedFieldLabels The labels of the fields this version changes, in the order of the record's columns, without position, page, visibility and translation pointers (what the dropdown names in its change line).
+     * @param bool $visibilityChanged Whether this version hides or shows the record.
      */
     public function __construct(
         public string $table,
@@ -63,6 +65,8 @@ final readonly class PendingItem
         public array $companions = [],
         public array $dependents = [],
         public string $copyGroup = '',
+        public array $changedFieldLabels = [],
+        public bool $visibilityChanged = false,
     ) {}
 
     /**
@@ -243,6 +247,9 @@ final readonly class PendingItem
             'companions' => array_map(static fn(PendingCompanion $companion): array => $companion->toArray(), $this->companions),
             'dependents' => $this->dependents,
             'copyGroup' => $this->copyGroup,
+            // What changed, in the editor's words: the change line of the row.
+            'changedFields' => $this->changedFieldLabels,
+            'visibilityChanged' => $this->visibilityChanged,
         ];
     }
 }

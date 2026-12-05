@@ -85,4 +85,15 @@ final class PendingItemTest extends UnitTestCase
         self::assertTrue(self::item()->isChangeRole());
         self::assertSame('copy', self::item()->with(['role' => ChangeRole::Copy, 'copyGroup' => 'tt_content:158035'])->toToolbarArray()['role']);
     }
+
+    #[Test]
+    public function theToolbarPayloadSaysWhatChanged(): void
+    {
+        $payload = self::item()->with(['changedFieldLabels' => ['Header', 'Text'], 'visibilityChanged' => true])->toToolbarArray();
+
+        self::assertSame(['Header', 'Text'], $payload['changedFields']);
+        self::assertTrue($payload['visibilityChanged']);
+        self::assertSame([], self::item()->toToolbarArray()['changedFields']);
+        self::assertFalse(self::item()->toToolbarArray()['visibilityChanged']);
+    }
 }

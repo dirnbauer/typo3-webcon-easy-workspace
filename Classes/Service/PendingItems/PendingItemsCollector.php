@@ -15,6 +15,7 @@ use Webconsulting\WebconEasyWorkspace\Enum\ChangeRole;
 use Webconsulting\WebconEasyWorkspace\Enum\CompanionKind;
 use Webconsulting\WebconEasyWorkspace\Enum\PendingItemsMode;
 use Webconsulting\WebconEasyWorkspace\Enum\ToolbarContext;
+use Webconsulting\WebconEasyWorkspace\Utility\TcaUtility;
 use Webconsulting\WebconEasyWorkspace\Utility\Value;
 
 /**
@@ -249,6 +250,7 @@ final readonly class PendingItemsCollector
                     'companions' => $this->companions($entry, $config),
                     'dependents' => $entry->dependents,
                     'copyGroup' => $entry->copyGroup,
+                    ...$this->changedFieldFacts($entry, $config),
                 ]),
                 $this->childItems($entry, $config, $columnLabels),
             );
@@ -307,6 +309,44 @@ final readonly class PendingItemsCollector
         }
 
         return $companions;
+    }
+
+    /**
+     * What an entry changes, as its row names it: the labels of the changed
+     * fields, and apart from them whether it hides or shows the record. A
+     * move rewrites page and position, core rewrites the translation
+     * pointers of a moved or deleted record: none of that is an edit the
+     * editor made, the change type says it. A count needs no labels.
+     *
+     * @param array<string, mixed> $config
+     * @return array{changedFieldLabels: list<string>, visibilityChanged: bool}
+     */
+    private function changedFieldFacts(WorkspaceChange $entry, array $config): array
+    {
+        $tca = TcaUtility::table($entry->table);
+        $ctrl = is_array($tca['ctrl'] ?? null) ? $tca['ctrl'] : [];
+        $enableColumns = is_array($ctrl['enablecolumns'] ?? null) ? $ctrl['enablecolumns'] : [];
+        $hiddenField = Value::string($enableColumns['disabled'] ?? '');
+        $skip = array_filter([
+            'pid',
+            $this->coreWorkspaceChanges->sortField($entry->table),
+            Value::string($ctrl['transOrigPointerField'] ?? ''),
+            Value::string($ctrl['translationSource'] ?? ''),
+            Value::string($ctrl['transOrigDiffSourceField'] ?? ''),
+            $hiddenField,
+        ], static fn(?string $field): bool => $field !== null && $field !== '');
+        $visibilityChanged = $hiddenField !== '' && array_key_exists($hiddenField, $entry->changedFields);
+        if (PendingItemFactory::isCountOnly($config)) {
+            return ['changedFieldLabels' => [], 'visibilityChanged' => $visibilityChanged];
+        }
+        $labels = [];
+        foreach (array_keys($entry->changedFields) as $field) {
+            if (!in_array($field, $skip, true)) {
+                $labels[] = $this->labelResolver->fieldLabel($entry->table, $field);
+            }
+        }
+
+        return ['changedFieldLabels' => array_values(array_unique($labels)), 'visibilityChanged' => $visibilityChanged];
     }
 
     /**
