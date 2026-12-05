@@ -58,6 +58,12 @@ to migrate; things to know:
   request is checked against a fresh list. New labels
   ``toolbar.publishing.status``, ``toolbar.publishing.slow``,
   ``publish.failed.stillThere``.
+- The label files keep the state on ``<segment state="final">`` (XLIFF
+  2.0), not on ``<target>``. A translation or override file of your own in
+  XLIFF 2.0 should do the same: TYPO3 14 skips segments in state
+  ``initial`` or ``translated`` while ``requireApprovedLocalizations`` is on.
+- The module's "Created" badge appears only on records new in the
+  workspace.
 - New JavaScript modules ``menu-cleanup.js`` and ``templates/view-menu.js``
   (import map, no build step).
 

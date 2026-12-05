@@ -21,7 +21,7 @@
    without a reload) but must not be visible before the script runs. */
 .webcon-easy-workspace-toolbar--live { display: none !important; }
 .toolbar-item .dropdown-menu:has(> webcon-easy-workspace-menu-v2) {
-    width: min(464px, calc(100vw - 1rem));
+    width: min(480px, calc(100vw - 1rem));
     min-width: min(320px, calc(100vw - 1rem));
     max-width: calc(100vw - 1rem);
     padding: 0;
@@ -438,7 +438,9 @@ h3.wew-group__title { flex: 0 1 auto; font-size: var(--wew-font-size-title); fon
 /* ---- Footer: one row, always visible below the scroll body ---- */
 .wew-menu__foot {
     position: relative; z-index: 1;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap;
+    /* Wraps rather than clipping: a long German "13 Änderungen
+       veröffentlichen" moves the actions to a line of their own. */
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
     gap: var(--wew-space-2);
     padding: var(--wew-space-2) var(--wew-space-2) var(--wew-space-2) var(--wew-gutter);
     border-top: 1px solid var(--wew-border);
@@ -448,7 +450,7 @@ h3.wew-group__title { flex: 0 1 auto; font-size: var(--wew-font-size-title); fon
 .wew-menu__selectall { display: inline-flex; align-items: center; gap: var(--wew-gap); min-width: 0; margin: 0; min-height: 0; padding: 0; }
 .wew-menu__selectall .form-check-input { float: none; margin: 0 calc((var(--wew-col) - 1rem) / 2); }
 .wew-menu__count { font-size: var(--wew-font-size-xs); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--wew-text-muted); white-space: nowrap; cursor: pointer; }
-.wew-menu__foot-actions { display: inline-flex; align-items: center; gap: var(--wew-space-2); min-width: 0; }
+.wew-menu__foot-actions { display: inline-flex; align-items: center; gap: var(--wew-space-2); min-width: 0; margin-inline-start: auto; }
 .wew-menu__foot .btn { display: inline-flex; align-items: center; gap: .4em; min-block-size: calc(var(--wew-target) + 6px); }
 .wew-menu__module { justify-content: center; min-inline-size: calc(var(--wew-target) + 6px); padding-inline: .375rem; }
 .wew-menu__publish { min-width: auto; justify-content: center; padding-inline: .75rem; font-weight: 600; white-space: nowrap; }

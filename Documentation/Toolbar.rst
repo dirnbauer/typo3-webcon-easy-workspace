@@ -404,7 +404,7 @@ Styles live under ``Resources/Public/Css/``:
     selected-row colours come from Core's table tokens. Since 1.12 the only
     shadow is Core's flyout shadow on the dropdown and its small menus.
 ``toolbar-menu.css``
-    The shared dropdown: width (464 px, at least 320 px), the viewport's
+    The shared dropdown: width (480 px, at least 320 px; the footer wraps rather than clipping), the viewport's
     height below the top bar, the narrow layout below 25 rem (a container
     query), row enter and exit transitions with ``@starting-style``,
     forced-colours and reduced-motion rules. Badges, buttons and checkboxes

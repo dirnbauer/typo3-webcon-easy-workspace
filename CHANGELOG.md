@@ -73,10 +73,28 @@ no longer names translation copies in which nothing changed.
   ellipsis style for texts in progress.
 - **Calmer look**: no shadows of the extension's own (the scroll edges and
   the raised cards of "Klar" are gone; only Core's flyout shadow remains),
-  no decorative rings in the empty state, a dropdown of 464 px.
+  no decorative rings in the empty state, a dropdown of 480 px whose footer wraps rather than clipping a long German publish label.
 
 ### Fixed
 
+- **Label files TYPO3 reads by accident.** All 954 units of the four label
+  files (477 German) carried `state="translated"` on `<target>`, where
+  XLIFF 2.0 has no state; TYPO3 14.3's `XliffLoader` reads the state on
+  `<segment>` and, with `requireApprovedLocalizations` (Core's default),
+  skips `initial` and `translated`. The German backend showed German only
+  because the attribute sat where Core does not look; any tool that moved
+  it to its proper place would have hidden every German label. Every unit
+  is `<segment state="final">` now; `LabelFilesTest` loads each file with
+  Core's own loader and fails on a skipped or empty unit, a segment that is
+  not reviewed/final, a missing target or a state on `<target>`. Checked in
+  the lab with a German backend user: dropdown and module German
+  throughout, "Sie" throughout.
+- **"Erstellt" next to "Geändert".** The module's history badge "Created /
+  Erstellt" showed on a record that exists live when its history began
+  today (made today, then edited in the workspace). It now belongs to
+  records new in the workspace only, and such a record always shows it.
+- A long German publish label ("13 Änderungen veröffentlichen") was clipped
+  at the footer's edge; the dropdown is 480 px and its footer wraps.
 - A list asked for while a publish or discard runs no longer fails with
   Core's "Element … does not exist" (an HTML error instead of the list,
   seen on the lab when the dropdown refreshed during a discard): the scan
