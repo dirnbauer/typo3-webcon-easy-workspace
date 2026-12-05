@@ -1,6 +1,7 @@
 {
   "name": "webcon-easy-workspace",
   "private": true,
+  "license": "GPL-2.0-or-later",
   "description": "JavaScript unit tests for the Easy Workspace toolbar (runtime: TYPO3 import map, no build step).",
   "type": "module",
   "scripts": {

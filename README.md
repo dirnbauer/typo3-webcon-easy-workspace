@@ -75,6 +75,10 @@ The toolbar is a Lit element served through TYPO3's import map — there is no J
 
 Report vulnerabilities through [private GitHub Security Advisories](https://github.com/dirnbauer/typo3-webcon-easy-workspace/security/advisories/new).
 
-## License
+## Licence
 
-GPL-2.0-or-later.
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+This package contains no third-party material.
