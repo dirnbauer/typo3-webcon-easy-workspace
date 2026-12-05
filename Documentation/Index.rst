@@ -4,6 +4,11 @@
 Easy Workspace
 ==============
 
+:License:
+    This document is published under the
+    `Creative Commons BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`__
+    license.
+
 Easy Workspace adds a publishing toolbar and a backend module for TYPO3
 14.3.6+ on the 14.3 LTS line. It requires PHP 8.4 or 8.5. Composer metadata
 is the source of truth for requirements and extension version.
