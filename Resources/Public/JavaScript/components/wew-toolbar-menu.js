@@ -56,8 +56,13 @@ import {
   companionGroups,
   companionLanguageTitles,
   languageInfo,
+  summaryText,
+  footerState,
+  changeRowCount,
 } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
-import { layoutFor } from '@webconsulting/webcon-easy-workspace/layouts/index.js';
+import { layoutFor, isLayoutName } from '@webconsulting/webcon-easy-workspace/layouts/index.js';
+import { confirmDiscardCopies } from '@webconsulting/webcon-easy-workspace/menu-cleanup.js';
+import { VIEW_LAYOUTS } from '@webconsulting/webcon-easy-workspace/templates/view-menu.js';
 import { layoutName, viaLayout, callLayout } from '@webconsulting/webcon-easy-workspace/menu-layout.js';
 import { renderHeader } from '@webconsulting/webcon-easy-workspace/templates/header.js';
 import { renderGroup } from '@webconsulting/webcon-easy-workspace/templates/group.js';
@@ -70,6 +75,29 @@ import {
 } from '@webconsulting/webcon-easy-workspace/templates/states.js';
 
 const ROW_EXIT_MS = 200;
+
+// How long the selection count waits before it is announced: a run of
+// clicks is heard once, with its final number.
+const ANNOUNCE_SELECTION_MS = 450;
+
+// Core's persistent storage of the editor's uc, loaded on demand and by
+// name (test runners do not map it; the View menu then changes the
+// dropdown for the page load only).
+const PERSISTENT_MODULE = '@typo3/backend/storage/persistent.js';
+
+/** Store a User Settings value; resolves false when it could not be stored. */
+export async function persistUserSetting(key, value) {
+  try {
+    const specifier = PERSISTENT_MODULE;
+    const module = await import(/* @vite-ignore */ specifier);
+    const storage = module?.default;
+    if (!storage || typeof storage.set !== 'function') return false;
+    await storage.set(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Easy Workspace toolbar dropdown (Lit, light DOM).
@@ -100,6 +128,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     publishing: { type: Boolean },
     cleaning: { type: Boolean },
     splitOpen: { type: Boolean },
+    viewOpen: { type: Boolean },
     selectionVersion: { type: Number },
     sectionState: { type: Object },
     statusMessage: { type: String },
@@ -133,6 +162,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     this.publishing = false;
     this.cleaning = false;
     this.splitOpen = false;
+    this.viewOpen = false;
     this.statusMessage = '';
     this.listVersion = 0;
     // Where focus goes once the next list is there (focusAfterRender()),
@@ -158,7 +188,6 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     this._config = this._readConfig();
     this.layoutProfile = layoutFor(this);
     this.workspaceId = this._configuredWorkspaceId();
-    this.classList.toggle('wew-menu-host--compact-toolbar', !configBool(this, 'showSubelementsInToolbar'));
 
     // BadgeSync decides when to ask the server. While the list is wanted
     // (dropdown open, refresh button, after an action) it fetches the list
@@ -195,16 +224,22 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     }
 
     this._declineMessageListener = (event) => onDeclineMessage(this, event);
+    this._applyRelatedClass();
     window.addEventListener('message', this._declineMessageListener);
     this._outsideClickListener = (event) => {
-      if (this.splitOpen && !event.composedPath().some((node) => node?.hasAttribute?.('data-wew-split'))) {
+      const path = event.composedPath();
+      if (this.splitOpen && !path.some((node) => node?.hasAttribute?.('data-wew-split'))) {
         this.splitOpen = false;
+      }
+      if (this.viewOpen && !path.some((node) => node?.hasAttribute?.('data-wew-view'))) {
+        this.viewOpen = false;
       }
     };
     document.addEventListener('click', this._outsideClickListener, true);
   }
 
   disconnectedCallback() {
+    window.clearTimeout(this._announceTimer);
     this._clearIframeHighlight();
     this.badge?.stop();
     this.badge = null;
@@ -263,8 +298,18 @@ export class WebconEasyWorkspaceMenu extends LitElement {
   handleListFocusIn(event) { onListFocusIn(this, event); }
   handleListKeydown(event) { onListKeydown(this, event); }
 
+  /**
+   * The selection changed (a click, a section checkbox, select-all, a
+   * shortcut): render, and tell screen readers the number that goes live —
+   * once, after a run of clicks has settled.
+   */
   requestSelectionUpdate() {
     this.selectionVersion += 1;
+    window.clearTimeout(this._announceTimer);
+    this._announceTimer = window.setTimeout(() => {
+      const { total, selectedCount } = footerState(this);
+      if (total > 0) this.setStatus(label(this, 'toolbar.status.selection', { selected: selectedCount, total }));
+    }, ANNOUNCE_SELECTION_MS);
   }
 
   _readConfig() { return readConfig(this); }
@@ -301,10 +346,20 @@ export class WebconEasyWorkspaceMenu extends LitElement {
    */
   _afterRefresh() {
     if (this.state !== 'loaded' && this.state !== 'empty') return;
+    // The number of changes here, announced when it changed since the last
+    // list of this context (a save in another tab, a discard, a publish) —
+    // not on the first list, which the dialog's description reads out.
+    const count = changeRowCount(this.items);
+    const contextKey = `${this.workspaceId}:${this.pageUid}:${this.newsUid}`;
+    const changed = this._announcedContext === contextKey && this._announcedCount !== count;
+    this._announcedContext = contextKey;
+    this._announcedCount = count;
     if (this._manualRefresh) {
       this._manualRefresh = false;
-      this.setStatus(label(this, 'toolbar.status.refreshed'));
+      this.setStatus(`${label(this, 'toolbar.status.refreshed')} ${summaryLine(this)}`);
+      return;
     }
+    if (changed) this.setStatus(summaryLine(this));
   }
 
   /**
@@ -533,12 +588,15 @@ export class WebconEasyWorkspaceMenu extends LitElement {
 
   /**
    * Discard leftover copies — a whole cleanup section by default, or the
-   * copy lines a layout passes. No confirmation by default (nothing differs
-   * from live); a layout may ask first (`beforeDiscardCopies`).
+   * copy lines a layout passes. Core's confirmation first, in every layout
+   * (menu-cleanup.js): nothing differs from live, but a discard cannot be
+   * undone. A layout may ask in its own way (`beforeDiscardCopies`).
    */
   async handleDiscardCopies(group, copies = group?.copies || []) {
     if (this.cleaning || copies.length === 0) return;
-    const proceed = await callLayout(this, 'beforeDiscardCopies', [group, copies], true);
+    // Every layout asks first: a discard cannot be undone.
+    const asked = callLayout(this, 'beforeDiscardCopies', [group, copies], null);
+    const proceed = await (asked ?? confirmDiscardCopies(this, group, copies));
     if (!proceed) return;
     const toggleEl = this.querySelector(`[data-wew-section-toggle="${CSS.escape(`${group.key}:copies`)}"]`);
     this.focusAfterRender({ index: Math.max(0, stopsOf(this).indexOf(toggleEl)) });
@@ -568,6 +626,11 @@ export class WebconEasyWorkspaceMenu extends LitElement {
       return;
     }
     if (event.key === 'Escape') {
+      if (this.viewOpen) {
+        this.closeViewMenu({ focus: true });
+        event.stopPropagation();
+        return;
+      }
       if (this.splitOpen) {
         this.splitOpen = false;
         event.stopPropagation();
@@ -677,6 +740,90 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     });
   }
 
+  // ---- View menu (templates/view-menu.js) ---------------------------------
+
+  handleViewToggle() {
+    if (this.viewOpen) {
+      this.closeViewMenu({ focus: true });
+      return;
+    }
+    this.splitOpen = false;
+    this.viewOpen = true;
+    // Focus the checked layout, as a menu button does.
+    this.updateComplete.then(() => {
+      const items = this._viewItems();
+      (items.find((item) => item.getAttribute('aria-checked') === 'true') || items[0])?.focus();
+    });
+  }
+
+  closeViewMenu({ focus = false } = {}) {
+    this.viewOpen = false;
+    if (focus) this.updateComplete.then(() => this.querySelector('[data-wew-view-toggle]')?.focus());
+  }
+
+  _viewItems() {
+    return Array.from(this.querySelectorAll('[data-wew-view-menu] [role^="menuitem"]'));
+  }
+
+  /** Arrow keys, Home and End move through the items; Tab leaves and closes the menu. */
+  handleViewKeydown(event) {
+    const items = this._viewItems();
+    const index = items.indexOf(event.target);
+    let next = null;
+    switch (event.key) {
+      case 'ArrowDown': next = items[(index + 1) % items.length]; break;
+      case 'ArrowUp': next = items[(index - 1 + items.length) % items.length]; break;
+      case 'Home': next = items[0]; break;
+      case 'End': next = items[items.length - 1]; break;
+      case 'Tab': this.viewOpen = false; return;
+      default: return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    next?.focus();
+  }
+
+  /**
+   * Switch the layout in place and keep it: the editor's User Setting
+   * "Dropdown layout" (uc webconEasyWorkspaceLayout).
+   */
+  async handleViewLayout(name) {
+    if (!isLayoutName(name)) return;
+    this.closeViewMenu({ focus: true });
+    if (name !== this.layoutProfile?.name) {
+      this._config = { ...this._config, layout: name };
+      this.layoutProfile = layoutFor(this);
+      this.requestUpdate();
+      const title = label(this, VIEW_LAYOUTS.find((layout) => layout.name === name)?.labelKey || '');
+      this.setStatus(label(this, 'toolbar.view.layoutChanged', { layout: title }));
+    }
+    await this.persistSetting('webconEasyWorkspaceLayout', name);
+  }
+
+  /** Store a User Setting of the editor (Core's persistent storage of the uc). */
+  persistSetting(key, value) {
+    return persistUserSetting(key, value);
+  }
+
+  /**
+   * Show or hide the related records under a row, and keep it: the User
+   * Setting "Show related records in the toolbar".
+   */
+  async handleViewRelated() {
+    const on = !configBool(this, 'showSubelementsInToolbar', false);
+    this._config = { ...this._config, showSubelementsInToolbar: on };
+    this._applyRelatedClass();
+    this.requestUpdate();
+    this.setStatus(label(this, on ? 'toolbar.view.relatedOn' : 'toolbar.view.relatedOff'));
+    await this.persistSetting('webconEasyWorkspaceShowSubelementsToolbar', on ? 1 : 0);
+  }
+
+  _applyRelatedClass() {
+    const compact = !configBool(this, 'showSubelementsInToolbar', false);
+    this.classList.toggle('wew-menu-host--compact-toolbar', compact);
+    this.closest?.('.webcon-easy-workspace-toolbar')?.classList.toggle('webcon-easy-workspace-toolbar--compact', compact);
+  }
+
   /** Open or close a section against its current effective state. */
   toggleSection(sectionId) {
     const open = this._effectiveSections instanceof Map ? Boolean(this._effectiveSections.get(sectionId)) : false;
@@ -727,6 +874,11 @@ export class WebconEasyWorkspaceMenu extends LitElement {
       }
     }
   }
+}
+
+/** The header's sentence without bound numbers, for the status region. */
+function summaryLine(host) {
+  return summaryText(host);
 }
 
 if (!customElements.get('webcon-easy-workspace-menu-v2')) {

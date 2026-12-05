@@ -11,7 +11,7 @@ import {
   memberKey,
   relativeTime,
 } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
-import { actionButton, renderRow as renderSharedRow } from '@webconsulting/webcon-easy-workspace/templates/row.js';
+import { actionButton, ACTION_ICONS, renderChangeWhat, renderRow as renderSharedRow } from '@webconsulting/webcon-easy-workspace/templates/row.js';
 import { layoutFlag } from '@webconsulting/webcon-easy-workspace/menu-layout.js';
 
 /**
@@ -21,8 +21,8 @@ import { layoutFlag } from '@webconsulting/webcon-easy-workspace/menu-layout.js'
  * publish, discard and cleanup stay the shared ones):
  *
  * - Row: the title has line 1 to itself — nothing reserves room beside
- *   it, so it is not cut short. Line 2 starts with the change badge (one
- *   scannable column), then type · column · time · author. With a fine
+ *   it, so it is not cut short. Line 2 says what changed (a dot in the
+ *   change colour), then time · author · column · type. With a fine
  *   pointer the actions float over the end of line 1 while the row is
  *   hovered or holds keyboard focus, as in a mail list; they stay in the
  *   tab and arrow order the whole time. On touch they stay visible.
@@ -33,8 +33,7 @@ import { layoutFlag } from '@webconsulting/webcon-easy-workspace/menu-layout.js'
  *   rows look normal, so the exception is what stands out.
  * - Translation chips carry a pencil: "DE ✎ ZH ✎ HU ✎" edits them.
  * - Folded sections say how many of their rows are selected; the cleanup
- *   section is folded and discards in one click, without a modal (the
- *   shared default: the copies equal live, nothing can be lost).
+ *   section is folded, and its discard asks first, as in every layout.
  * - Shortcuts: Delete/Backspace on a row opens the discard confirmation
  *   (never discards without it), Ctrl/Cmd+Enter presses publish, "a"
  *   selects or clears all. The footer names them in <kbd> hints.
@@ -224,7 +223,7 @@ export function renderLocateIcon(host, item, row) {
             @focus=${() => hover(true)}
             @blur=${() => hover(false)}>
       <span class="wew-row__type" aria-hidden="true">${visual}</span>
-      <span class="wew-row__eye" aria-hidden="true"><typo3-backend-icon identifier="wew-preview" size="small"></typo3-backend-icon></span>
+      <span class="wew-row__eye" aria-hidden="true"><typo3-backend-icon identifier=${ACTION_ICONS.preview} size="small"></typo3-backend-icon></span>
     </button>
   `;
 }
@@ -238,27 +237,27 @@ export function renderActions(host, item, row) {
     : label(host, 'discard.button.disabledTitle');
   return html`
     <span class="wew-row__actions">
-      ${row.editable ? actionButton(host, item, 'edit', 'actions-open', label(host, 'toolbar.row.edit')) : actionSlot}
-      ${item.historyUrl ? actionButton(host, item, 'diff', 'wew-diff', diffTitle(host, item)) : actionSlot}
-      ${actionButton(host, item, 'discard', 'wew-discard', discardTitle, { danger: true, disabled: !row.revert, hover: row.hoverDiscard })}
+      ${row.editable ? actionButton(host, item, 'edit', ACTION_ICONS.edit, label(host, 'toolbar.row.edit')) : actionSlot}
+      ${item.historyUrl ? actionButton(host, item, 'diff', ACTION_ICONS.diff, diffTitle(host, item)) : actionSlot}
+      ${actionButton(host, item, 'discard', ACTION_ICONS.discard, discardTitle, { danger: true, disabled: !row.revert, hover: row.hoverDiscard })}
     </span>
   `;
 }
 
-/** A meta part's classes: later parts are units, time and column are named (a narrow dropdown drops the column first). */
+/** A meta part's classes: time and column are named (a narrow dropdown drops the column first). */
 function partClass(item, part, index, when) {
   return [
     'wew-row__part',
-    index > 0 ? 'wew-row__part--unit' : '',
-    index > 0 && part === when ? 'wew-row__part--time' : '',
-    index > 0 && item.colPosLabel && part === item.colPosLabel ? 'wew-row__part--column' : '',
+    'wew-row__part--unit',
+    part === when ? 'wew-row__part--time' : '',
+    item.colPosLabel && part === item.colPosLabel ? 'wew-row__part--column' : '',
   ].filter(Boolean).join(' ');
 }
 
 /**
- * Line 2: badges first, then type · column · part-of · time · author (time
- * before author, so it survives when the line is short). Every part after
- * the first carries its separator as one unit: a part that does not fit
+ * Line 2: what changed (its dot in the change colour), the language where
+ * it is not the one in view, then time · author · part-of · column · type.
+ * Every part carries its separator as one unit: a part that does not fit
  * leaves the line whole, never as a dangling "·…". The time names the
  * exact date on hover.
  */
@@ -268,9 +267,9 @@ export function renderMeta(host, item, row, parts) {
   const exact = when ? absoluteTime(timestamp) : '';
   return html`
     <span class="wew-row__meta" id=${`${row.id}-meta`}>
-      ${parts.changeBadge(host, item, row)}${parts.hiddenBadge(host, item, row)}${parts.languageTag(host, item, row)}
+      ${renderChangeWhat(host, item, row)}${parts.languageTag(host, item, row)}
       ${row.meta.length > 0 ? html`
-        <span class="wew-row__meta-text" title=${row.meta.join(' · ')}>${row.meta.map((part, index) => html`<span class=${partClass(item, part, index, when)} title=${part === when && exact ? exact : nothing}>${index > 0 ? html`<span class="wew-row__sep" aria-hidden="true"> · </span>` : nothing}${part}</span>`)}</span>` : nothing}
+        <span class="wew-row__meta-text" title=${row.meta.join(' · ')}>${row.meta.map((part, index) => html`<span class=${partClass(item, part, index, when)} title=${part === when && exact ? exact : nothing}><span class="wew-row__sep" aria-hidden="true"> · </span>${part}</span>`)}</span>` : nothing}
     </span>
   `;
 }
@@ -325,9 +324,9 @@ export function renderCompanionChip(host, item, chip, group) {
 }
 
 /**
- * "Übersetzungen unverändert: DE ✎ ZH ✎ HU ✎" — the answer to "did my
- * translations change?" right on the edited row. The label's title and the
- * hidden text carry the long explanation.
+ * "Gilt auch für die Übersetzungen (Startzeit): ZH ✎ HU ✎" — the answer to
+ * "did my translations change?" right on the edited row, only where they
+ * did. The label's title and the hidden text carry the long explanation.
  */
 export function renderCompanions(host, item, groups, ctx) {
   const { row } = ctx;
@@ -455,7 +454,7 @@ export function renderCleanup(host, group, ctx) {
                 aria-busy=${section.busy ? 'true' : 'false'}
                 data-wew-discard-copies
                 @click=${() => host.handleDiscardCopies?.(group)}>
-          <span class="wew-cleanup__icon" aria-hidden="true"><typo3-backend-icon identifier="wew-discard" size="small"></typo3-backend-icon></span>
+          <span class="wew-cleanup__icon" aria-hidden="true"><typo3-backend-icon identifier="actions-delete" size="small"></typo3-backend-icon></span>
           <span>${section.busy ? label(host, 'toolbar.cleanup.discarding') : discardText}</span>
         </button>
       </div>

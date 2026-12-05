@@ -247,9 +247,9 @@ export function renderCleanup(host, group) {
                   @click=${() => host.toggleSection(section.sectionId)}>
             ${chevron()}
             <span class="wew-section__title">${label(host, 'toolbar.cleanup.title')}</span>
-            <span class="wew-section__count wew-section__count--pill" title=${label(host, 'toolbar.summary.copies', { count: section.records })}>
+            <span class="wew-section__count wew-section__count--pill" title=${label(host, String(layoutFlag(host, 'copiesSummaryKey') || 'toolbar.summary.copies'), { count: section.records })}>
               <span aria-hidden="true">${section.records}</span>
-              <span class="visually-hidden">${label(host, 'toolbar.summary.copies', { count: section.records })}</span>
+              <span class="visually-hidden">${label(host, String(layoutFlag(host, 'copiesSummaryKey') || 'toolbar.summary.copies'), { count: section.records })}</span>
             </span>
           </button>
         </h4>
@@ -262,7 +262,7 @@ export function renderCleanup(host, group) {
                 aria-busy=${section.busy ? 'true' : 'false'}
                 data-wew-discard-copies
                 @click=${() => host.handleDiscardCopies?.(group)}>
-          <typo3-backend-icon identifier="wew-discard" size="small"></typo3-backend-icon>
+          <typo3-backend-icon identifier="actions-delete" size="small"></typo3-backend-icon>
           <span>${label(host, section.busy ? 'toolbar.cleanup.discarding' : 'toolbar.cleanup.discard')}</span>
         </button>
       </div>

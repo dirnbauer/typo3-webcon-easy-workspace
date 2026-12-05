@@ -34,12 +34,6 @@
     --wew-k-card-border-hover: color-mix(in srgb, var(--wew-text) 20%, transparent);
     --wew-k-flat: color-mix(in srgb, var(--wew-text) 2.5%, transparent);
     --wew-k-hairline: color-mix(in srgb, var(--wew-text) 9%, transparent);
-    --wew-k-shadow: var(--wew-shadow-card);
-    --wew-k-shadow-hover: var(--wew-shadow-card-hover);
-    /* Core's info callout surface for the explainer. */
-    --wew-k-info-surface: var(--wew-info-surface);
-    --wew-k-info-text: var(--wew-info-fg);
-    --wew-k-info-border: color-mix(in srgb, var(--wew-accent-changed) 26%, transparent);
     /* Accent bars: the change-type text colours; in light mode the dark ink of
        "changed" and "moved" is lifted towards its badge colour. */
     --wew-k-bar-new: var(--wew-accent-new);
@@ -118,11 +112,13 @@
     border: 1px solid var(--wew-k-card-border);
     border-radius: var(--wew-k-radius);
     background: var(--wew-k-card);
-    box-shadow: var(--wew-k-shadow);
+    /* The floating actions sit on the card's own surface. */
+    --wew-row-actions-bg: var(--wew-k-card);
+    --wew-row-actions-top: 7px;
+    --wew-row-actions-end: var(--wew-k-pad-end);
     transition:
         background-color var(--wew-motion) var(--wew-ease),
         border-color var(--wew-motion) var(--wew-ease),
-        box-shadow var(--wew-motion) var(--wew-ease),
         opacity var(--wew-motion) var(--wew-ease),
         translate var(--wew-motion) var(--wew-ease),
         height var(--wew-motion) var(--wew-ease),
@@ -140,22 +136,21 @@
     background: var(--wew-k-accent);
     transition: background-color var(--wew-motion) var(--wew-ease), opacity var(--wew-motion) var(--wew-ease);
 }
-.wew-menu[data-wew-layout="clarity"] .wew-row:hover {
+.wew-menu[data-wew-layout="clarity"] .wew-row:is(:hover, :has(:focus-visible)) {
     background: var(--wew-k-card);
     border-color: var(--wew-k-card-border-hover);
-    box-shadow: var(--wew-k-shadow-hover);
 }
-/* Stays in the workspace: the card lies flat, its bar loses the colour. */
+/* Stays in the workspace: the card lies flat, its bar and title step back. */
 .wew-menu[data-wew-layout="clarity"] .wew-row:not(.wew-row--selected) {
     background: var(--wew-k-flat);
-    box-shadow: none;
+    --wew-row-actions-bg: color-mix(in srgb, var(--wew-text) 4.5%, var(--wew-surface));
 }
+.wew-menu[data-wew-layout="clarity"] .wew-row:not(.wew-row--selected) .wew-row__title { color: var(--wew-text-muted); }
 .wew-menu[data-wew-layout="clarity"] .wew-row:not(.wew-row--selected)::before {
     background: var(--wew-k-card-border-hover);
 }
-.wew-menu[data-wew-layout="clarity"] .wew-row:not(.wew-row--selected):hover {
+.wew-menu[data-wew-layout="clarity"] .wew-row:not(.wew-row--selected):is(:hover, :has(:focus-visible)) {
     background: color-mix(in srgb, var(--wew-text) 4.5%, transparent);
-    box-shadow: none;
 }
 .wew-menu[data-wew-layout="clarity"] .wew-row:has(.wew-row__check:focus-visible) {
     outline-offset: 2px;
@@ -216,50 +211,6 @@
 .wew-menu[data-wew-layout="clarity"] .wew-companion typo3-backend-icon { border-radius: 2px; overflow: hidden; }
 .wew-menu[data-wew-layout="clarity"] .wew-companion--static { box-shadow: none; padding-inline: 2px 4px; }
 
-/* ---- The explainer: once, soft info surface, Core's info icon ---- */
-.wew-menu[data-wew-layout="clarity"] .wew-explainer {
-    display: grid;
-    grid-template-columns: var(--wew-col) minmax(0, 1fr) auto;
-    grid-template-areas: "icon title action" ".    text  text";
-    column-gap: var(--wew-gap); row-gap: 3px; align-items: center;
-    margin: var(--wew-space-2) var(--wew-k-inset) 2px;
-    padding: 9px var(--wew-space-2) 12px var(--wew-k-pad);
-    border: 1px solid var(--wew-k-info-border);
-    border-radius: var(--wew-k-radius);
-    background: var(--wew-k-info-surface);
-    color: var(--wew-k-info-text);
-    transition:
-        opacity var(--wew-motion) var(--wew-ease),
-        translate var(--wew-motion) var(--wew-ease),
-        height var(--wew-motion) var(--wew-ease),
-        margin var(--wew-motion) var(--wew-ease),
-        padding var(--wew-motion) var(--wew-ease);
-}
-@starting-style {
-    .wew-menu[data-wew-layout="clarity"] .wew-explainer { opacity: 0; translate: 0 4px; }
-}
-.wew-menu[data-wew-layout="clarity"] .wew-explainer.is-leaving {
-    height: 0; margin-block: 0; padding-block: 0; border-width: 0; overflow: hidden; opacity: 0; translate: 0 -4px;
-}
-.wew-menu[data-wew-layout="clarity"] .wew-explainer__icon {
-    grid-area: icon; display: grid; place-items: center; height: 20px;
-    color: var(--wew-accent-changed);
-}
-.wew-menu[data-wew-layout="clarity"] .wew-explainer__title {
-    grid-area: title; margin: 0;
-    font-size: var(--wew-font-size-title); font-weight: 650; line-height: 20px; text-wrap: balance;
-}
-.wew-menu[data-wew-layout="clarity"] .wew-explainer__text {
-    grid-area: text; margin: 0; max-width: 54ch; padding-inline-end: var(--wew-space-1);
-    font-size: var(--wew-font-size-sm); line-height: 1.5; text-wrap: pretty;
-}
-.wew-menu[data-wew-layout="clarity"] .wew-explainer__dismiss {
-    grid-area: action; align-self: start;
-    display: inline-flex; align-items: center; gap: .35em;
-    min-block-size: calc(var(--wew-target) + 4px);
-}
-.wew-menu[data-wew-layout="clarity"] .wew-explainer__dismiss:focus-visible { outline: var(--wew-focus-outline); outline-offset: 1px; }
-
 /* ---- Sections: quiet headings on the surface, aligned with the cards ---- */
 .wew-menu[data-wew-layout="clarity"] .wew-section {
     margin-top: var(--wew-space-2);
@@ -319,8 +270,7 @@
 .wew-menu[data-wew-layout="clarity"] .wew-menu__selectall { display: grid; grid-template-columns: var(--wew-col) auto; column-gap: var(--wew-gap); }
 .wew-menu[data-wew-layout="clarity"] .wew-menu__selectall .form-check-input { justify-self: center; margin: 0; }
 .wew-menu[data-wew-layout="clarity"] .wew-menu__foot .btn { min-block-size: calc(var(--wew-target) + 8px); }
-.wew-menu[data-wew-layout="clarity"] .wew-menu__publish { padding-inline: .875rem; box-shadow: var(--wew-k-shadow); }
-.wew-menu[data-wew-layout="clarity"] .wew-menu__publish:not(:disabled):hover { box-shadow: var(--wew-k-shadow-hover); }
+.wew-menu[data-wew-layout="clarity"] .wew-menu__publish { padding-inline: .875rem; }
 
 /* ---- States ---- */
 .wew-menu[data-wew-layout="clarity"] .wew-state { padding: 28px var(--wew-space-4) 30px; gap: 6px; }
@@ -328,35 +278,9 @@
     position: relative;
     width: 48px; height: 48px; margin-bottom: var(--wew-space-3);
 }
-/* Empty: a calm check in two soft rings, two small dots of colour around it. */
-.wew-menu[data-wew-layout="clarity"] .wew-state--empty .wew-state__icon {
-    box-shadow:
-        0 0 0 7px color-mix(in srgb, var(--wew-accent-new) 8%, transparent),
-        0 0 0 15px color-mix(in srgb, var(--wew-accent-new) 4%, transparent);
-    animation: wew-k-pop var(--wew-motion-slow) var(--wew-ease-spring) both;
-}
-.wew-menu[data-wew-layout="clarity"] .wew-state--empty .wew-state__icon::before,
-.wew-menu[data-wew-layout="clarity"] .wew-state--empty .wew-state__icon::after {
-    content: ""; position: absolute; border-radius: 50%;
-    animation: wew-k-fade var(--wew-motion-slow) var(--wew-ease) both;
-    animation-delay: var(--wew-motion);
-}
-.wew-menu[data-wew-layout="clarity"] .wew-state--empty .wew-state__icon::before {
-    width: 6px; height: 6px; inset-inline-start: -19px; inset-block-start: 4px;
-    background: color-mix(in srgb, var(--wew-accent-changed) 55%, transparent);
-}
-.wew-menu[data-wew-layout="clarity"] .wew-state--empty .wew-state__icon::after {
-    width: 5px; height: 5px; inset-inline-end: -18px; inset-block-end: 2px;
-    background: color-mix(in srgb, var(--wew-accent-moved) 65%, transparent);
-}
-.wew-menu[data-wew-layout="clarity"] .wew-state--error .wew-state__icon {
-    box-shadow: 0 0 0 7px color-mix(in srgb, var(--wew-accent-deleted) 7%, transparent);
-}
 .wew-menu[data-wew-layout="clarity"] .wew-state__title { font-size: var(--wew-font-size-head); letter-spacing: -.005em; }
 .wew-menu[data-wew-layout="clarity"] .wew-state__text { font-size: var(--wew-font-size-sm); }
 .wew-menu[data-wew-layout="clarity"] .wew-state__action { margin-top: var(--wew-space-3); }
-@keyframes wew-k-pop { from { opacity: 0; scale: .7; } }
-@keyframes wew-k-fade { from { opacity: 0; scale: .2; } }
 
 /* Loading: the skeleton takes the card's shape, so nothing jumps. */
 .wew-menu[data-wew-layout="clarity"] .wew-skeleton { gap: 6px; padding: var(--wew-space-3) var(--wew-k-inset); }
@@ -398,7 +322,6 @@
 /* ---- Forced colours: cards and the callout keep a visible frame ---- */
 @media (forced-colors: active) {
     .wew-menu[data-wew-layout="clarity"] .wew-row,
-    .wew-menu[data-wew-layout="clarity"] .wew-explainer,
     .wew-menu[data-wew-layout="clarity"] .wew-section--cleanup { border-color: CanvasText; }
     .wew-menu[data-wew-layout="clarity"] .wew-row::before { background: CanvasText; }
 }
@@ -407,7 +330,6 @@
 @media (prefers-reduced-motion: reduce) {
     .wew-menu[data-wew-layout="clarity"] .wew-row,
     .wew-menu[data-wew-layout="clarity"] .wew-row::before,
-    .wew-menu[data-wew-layout="clarity"] .wew-explainer,
     .wew-menu[data-wew-layout="clarity"] .wew-companion,
     .wew-menu[data-wew-layout="clarity"] .wew-cleanup__discard { transition: none; }
     .wew-menu[data-wew-layout="clarity"] .wew-companion:not(.wew-companion--static):hover { translate: none; }

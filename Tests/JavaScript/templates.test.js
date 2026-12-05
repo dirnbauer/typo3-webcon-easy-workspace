@@ -4,7 +4,7 @@ import { renderFooter } from '@webconsulting/webcon-easy-workspace/templates/foo
 import { renderHeader } from '@webconsulting/webcon-easy-workspace/templates/header.js';
 import { renderGroup } from '@webconsulting/webcon-easy-workspace/templates/group.js';
 import { renderRow } from '@webconsulting/webcon-easy-workspace/templates/row.js';
-import { renderEmpty, renderLoading, renderNoContext } from '@webconsulting/webcon-easy-workspace/templates/states.js';
+import { renderEmpty, renderError, renderLoading, renderNoContext } from '@webconsulting/webcon-easy-workspace/templates/states.js';
 import { groupRows } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
 import { WebconEasyWorkspaceMenu } from '@webconsulting/webcon-easy-workspace/components/wew-toolbar-menu.js';
 import { change, companion, copy, GERMAN, host } from './fixtures/items.js';
@@ -23,21 +23,30 @@ const hero = (extra = {}) => change(161266, {
 });
 
 describe('row template', () => {
-  it('gives the title its own line and starts line 2 with the change badge', () => {
-    const h = host([hero({ isHidden: true })]);
+  it('gives the title its own line and starts line 2 with what changed, in words', () => {
+    const h = host([hero({ isHidden: true, changedFields: ['Überschrift', 'Text'] }), hero({ workspaceUid: 7, kindKey: 'move' })]);
     const row = mount(renderRow(h, h.items[0])).querySelector('[data-wew-row]');
 
     expect(text(row.querySelector('.wew-row__title'))).toBe('Everything a TYPO3 client site needs');
     expect(row.querySelector('.wew-row__title .badge')).toBeNull();
     const meta = row.querySelector('.wew-row__meta');
-    expect(meta.firstElementChild.hasAttribute('data-wew-change-badge')).toBe(true);
-    expect(meta.firstElementChild.className).toContain('badge-info');
-    expect(text(meta.firstElementChild)).toBe('Geändert');
-    expect(text(meta.children[1])).toBe('Verborgen');
+    const what = meta.firstElementChild;
+    expect(what.getAttribute('data-wew-change-badge')).toBe('changed');
+    expect(what.querySelector('.wew-row__dot').getAttribute('aria-hidden')).toBe('true');
+    // Screen readers hear "Geändert:" before the field labels.
+    expect(text(what)).toBe('Geändert: Überschrift, Text · Verborgen');
+    expect(text(what.querySelector('.wew-row__what-text'))).toBe('Überschrift, Text');
+    expect(text(what.querySelector('[data-wew-hidden-badge]'))).toBe('Verborgen');
+    // The time, the author, the column and the type follow, muted.
+    expect(text(meta.querySelector('.wew-row__meta-text'))).toContain('Hero-Bereich');
+
+    const moved = mount(renderRow(h, h.items[1])).querySelector('.wew-row__what');
+    expect(moved.getAttribute('data-wew-change-badge')).toBe('moved');
+    expect(text(moved)).toBe('Verschoben');
   });
 
   it('tags the title with its language and describes the checkbox with the meta and translation lines', () => {
-    const h = host([hero(), change(5, { languageUid: 1 })], { viewLanguages: null });
+    const h = host([hero({ companions: [companion(1, 'moved')] }), change(5, { languageUid: 1 })], { viewLanguages: null });
     const row = mount(renderRow(h, h.items[0])).querySelector('[data-wew-row]');
     const checkbox = row.querySelector('[data-wew-row-check]');
 
@@ -75,20 +84,30 @@ describe('row template', () => {
     expect(discard.getAttribute('title')).toBe('Verwerfen ist per Konfiguration deaktiviert (enableRevert = 0)');
   });
 
-  it('folds the translations TYPO3 copied along into one line of chips', () => {
+  it('names no translation TYPO3 only copied: no line, no chip', () => {
+    // hero() carries three identical copies (DE ZH HU), as TYPO3 makes them
+    // on every save of the default-language element.
     const h = host([hero()]);
+    const row = mount(renderRow(h, h.items[0])).querySelector('[data-wew-row]');
+
+    expect(row.querySelector('[data-wew-companions]')).toBeNull();
+    expect(row.querySelectorAll('[data-wew-companion]')).toHaveLength(0);
+    expect(row.className).not.toContain('wew-row--has-companions');
+    expect(row.querySelector('[data-wew-row-check]').getAttribute('aria-describedby')).toBe('wew-row-tt_content-161266-meta');
+  });
+
+  it('lists a translation that changes along as editable chips, with the explanation for screen readers', () => {
+    const h = host([hero({ companions: [companion(1, 'synced', ['Startzeit']), companion(2), companion(3, 'synced', ['Startzeit'])] })]);
     const line = mount(renderRow(h, h.items[0])).querySelector('[data-wew-companions]');
 
-    expect(text(line.querySelector('.wew-row__companions-label'))).toBe('Übersetzungen unverändert:');
     const chips = Array.from(line.querySelectorAll('button[data-wew-companion]'));
     expect(chips.map((chip) => chip.getAttribute('aria-label'))).toEqual([
       'DE: Übersetzung „German“ bearbeiten',
-      'ZH: Übersetzung „Chinese (Simplified)“ bearbeiten',
       'HU: Übersetzung „Hungarian“ bearbeiten',
     ]);
-    expect(chips.map((chip) => text(chip))).toEqual(['DE', 'ZH', 'HU']);
+    expect(chips.map((chip) => text(chip))).toEqual(['DE', 'HU']);
     expect(chips.every((chip) => chip.getAttribute('tabindex') === '-1')).toBe(true);
-    expect(text(line.querySelector('.visually-hidden'))).toContain('Beim Speichern legt TYPO3 auch Arbeitskopien');
+    expect(text(line.querySelector('.visually-hidden'))).toContain('TYPO3 überträgt das auch auf die Übersetzungen');
   });
 
   it('names a shared field taken over, and shows moved or deleted translations as plain codes', () => {
@@ -98,7 +117,7 @@ describe('row template', () => {
       hero({ workspaceUid: 8, kindKey: 'move', companions: [companion(1, 'moved')] }),
     ]);
     const synced = mount(renderRow(h, h.items[0])).querySelector('[data-wew-companions]');
-    expect(text(synced.querySelector('.wew-row__companions-label'))).toBe('Gilt auch für die Übersetzungen (Veröffentlichungsdatum):');
+    expect(text(synced.querySelector('.wew-row__companions-label'))).toBe('Ändert sich auch in den Übersetzungen (Veröffentlichungsdatum):');
     expect(synced.querySelectorAll('button[data-wew-companion]')).toHaveLength(2);
 
     const deleted = mount(renderRow(h, h.items[1]));
@@ -282,8 +301,12 @@ describe('header template', () => {
     const summary = header.querySelector('[data-wew-count-chip]');
     expect(summary.hasAttribute('aria-live')).toBe(false);
     expect(summary.id).toBe('wew-summary-test');
-    expect(text(summary)).toBe('1 Änderung auf dieser Seite · 1 unveränderte Kopie · 3 weitere im Workspace');
-    expect(header.querySelector('[data-wew-open-module]')).not.toBeNull();
+    // Copies left behind are no change: the sentence does not count them.
+    expect(text(summary)).toBe('1 Änderung auf dieser Seite · 3 weitere im Workspace');
+    // "Open module" moved to the footer; the header holds View and refresh.
+    expect(header.querySelector('[data-wew-open-module]')).toBeNull();
+    expect(header.querySelector('[data-wew-view-toggle]').getAttribute('aria-haspopup')).toBe('menu');
+    expect(header.querySelector('[data-wew-refresh]')).not.toBeNull();
   });
 
   it('hides the summary line on error', () => {
@@ -298,8 +321,22 @@ describe('state templates', () => {
     const title = empty.querySelector('[data-wew-empty-title]');
     expect(title.tagName).toBe('H3');
     expect(title.getAttribute('tabindex')).toBe('-1');
-    expect(text(empty.querySelector('[data-wew-empty-elsewhere]'))).toBe('3 Änderungen an anderer Stelle ansehen');
-    expect(mount(renderEmpty(host([], { badgeCount: 0 }))).querySelector('[data-wew-empty-elsewhere]')).toBeNull();
+    expect(text(empty.querySelector('[data-wew-empty-title]'))).toBe('Auf dieser Seite gibt es nichts zu veröffentlichen');
+    expect(text(empty.querySelector('.wew-state__text'))).toBe('3 Änderungen warten auf anderen Seiten dieses Workspaces.');
+    expect(text(empty.querySelector('[data-wew-empty-elsewhere]'))).toBe('Im Modul anzeigen');
+    const live = mount(renderEmpty(host([], { badgeCount: 0 })));
+    expect(live.querySelector('[data-wew-empty-elsewhere]')).toBeNull();
+    expect(text(live.querySelector('.wew-state__text'))).toBe('Alles auf dieser Seite ist live.');
+    expect(text(mount(renderEmpty(host([], { newsUid: 4, badgeCount: 0 }))).querySelector('[data-wew-empty-title]'))).toBe('In diesem Artikel gibt es nichts zu veröffentlichen');
+  });
+
+  it('says in words what went wrong and what to do', () => {
+    const error = mount(renderError(host([], { state: 'error' })));
+    expect(error.querySelector('[data-wew-error]').getAttribute('role')).toBe('alert');
+    expect(text(error.querySelector('.wew-state__title'))).toBe('Die Liste konnte nicht geladen werden.');
+    expect(text(error.querySelector('.wew-state__text'))).toContain('versuchen Sie es erneut');
+    expect(text(error.querySelector('[data-wew-retry]'))).toBe('Erneut versuchen');
+    expect(text(error.querySelector('[data-wew-error-module]'))).toBe('Modul öffnen');
   });
 
   it('draws the skeleton on the row grid and gives the no-context state a module button', () => {
@@ -321,11 +358,11 @@ describe('discard confirmation', () => {
       dependents: [{ table: 'tt_content', workspaceUid: 9, languageUid: 3 }],
     }));
     const paragraphs = Array.from(content.querySelectorAll('p')).map((paragraph) => paragraph.textContent);
-    expect(paragraphs).toHaveLength(4);
-    expect(paragraphs[1]).toBe('Die unveränderten Übersetzungskopien (Chinese (Simplified)) werden mit verworfen. Die veröffentlichten Übersetzungen bleiben, wie sie sind.');
-    expect(paragraphs[2]).toBe('Die Übersetzungen (German) behalten ihre veröffentlichten Werte.');
-    expect(paragraphs[3]).toBe('Neue Übersetzungen dieses Elements werden ebenfalls entfernt: Hungarian.');
-    expect(content.querySelectorAll('*')).toHaveLength(4);
+    // The identical copy (Chinese) goes with it unnamed: nothing of it differs from live.
+    expect(paragraphs).toHaveLength(3);
+    expect(paragraphs[1]).toBe('Die Übersetzungen (German) behalten ihre veröffentlichten Werte.');
+    expect(paragraphs[2]).toBe('Neue Übersetzungen dieses Elements werden ebenfalls entfernt: Hungarian.');
+    expect(content.querySelectorAll('*')).toHaveLength(3);
   });
 
   it('names the translations Core discards with a move, their own edits included, apart from new ones', () => {

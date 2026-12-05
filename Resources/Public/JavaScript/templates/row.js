@@ -9,6 +9,7 @@ import {
   diffTitle,
   canRevert,
   companionGroups,
+  changeWords,
   metaParts,
   rowLanguage,
   isInView,
@@ -16,7 +17,7 @@ import {
   chipKey,
 } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
 
-export { metaParts };
+export { metaParts, changeWords };
 
 /** Core badge variant per change type — the same the backend module uses. */
 const BADGE_CLASS = { new: 'badge-success', changed: 'badge-info', deleted: 'badge-danger', moved: 'badge-warning' };
@@ -31,8 +32,20 @@ export function rowId(item) {
 }
 
 /**
+ * TYPO3 Core's icons for the row actions, the ones its Workspaces module and
+ * page module use for the same thing.
+ */
+export const ACTION_ICONS = Object.freeze({
+  edit: 'actions-open',
+  diff: 'actions-document-history-open',
+  preview: 'actions-eye',
+  discard: 'actions-delete',
+});
+
+/**
  * A row action: a Core borderless button, icon only, out of the tab order
- * until its row is the active one (menu-keyboard.js).
+ * until its row is the active one (menu-keyboard.js). Its title is its
+ * tooltip and its accessible name.
  */
 export function actionButton(host, item, action, icon, title, { danger = false, disabled = false, hover = null } = {}) {
   return html`
@@ -100,6 +113,7 @@ export function rowContext(host, item) {
     revert,
     locatable,
     editable: isEditable(item),
+    what: changeWords(host, item),
     meta: metaParts(host, item),
     // Related records TYPO3 only versioned along are not changes to name.
     children: showSubelements ? (item.childChanges || []).filter((child) => child.contentChanged !== false) : [],
@@ -157,14 +171,18 @@ export function renderRowTitle(host, item, row) {
 /** An empty action place, so the icons of all rows line up in columns. */
 const actionSlot = html`<span class="wew-row__action-slot" aria-hidden="true"></span>`;
 
-/** Edit, compare, locate — and discard last, set apart. */
+/**
+ * Edit, changes and history, locate — and discard last, set apart. With a
+ * mouse they show while the row is hovered or holds keyboard focus; on
+ * touch they always show (toolbar-menu.css).
+ */
 export function renderRowActions(host, item, row) {
   return html`
     <span class="wew-row__actions">
-      ${row.editable ? actionButton(host, item, 'edit', 'actions-open', label(host, 'toolbar.row.edit')) : actionSlot}
-      ${item.historyUrl ? actionButton(host, item, 'diff', 'wew-diff', diffTitle(host, item)) : actionSlot}
-      ${row.locatable ? actionButton(host, item, 'preview', 'wew-preview', label(host, 'toolbar.row.preview'), { hover: row.hoverLocate }) : actionSlot}
-      ${actionButton(host, item, 'discard', 'wew-discard', label(host, row.revert ? 'discard.button.title' : 'discard.button.disabledTitle'), { danger: true, disabled: !row.revert, hover: row.hoverDiscard })}
+      ${row.editable ? actionButton(host, item, 'edit', ACTION_ICONS.edit, label(host, 'toolbar.row.edit')) : actionSlot}
+      ${item.historyUrl ? actionButton(host, item, 'diff', ACTION_ICONS.diff, diffTitle(host, item)) : actionSlot}
+      ${row.locatable ? actionButton(host, item, 'preview', ACTION_ICONS.preview, label(host, 'toolbar.row.preview'), { hover: row.hoverLocate }) : actionSlot}
+      ${actionButton(host, item, 'discard', ACTION_ICONS.discard, label(host, row.revert ? 'discard.button.title' : 'discard.button.disabledTitle'), { danger: true, disabled: !row.revert, hover: row.hoverDiscard })}
     </span>
   `;
 }
@@ -203,11 +221,33 @@ export function renderMetaText(host, item, row) {
   return html`<span class="wew-row__meta-text" title=${row.meta.join(' · ')}>${row.meta.map((part, index) => html`<span class="wew-row__part">${index > 0 ? html`<span class="wew-row__sep" aria-hidden="true"> · </span>` : nothing}${part}</span>`)}</span>`;
 }
 
-/** Line 2: badges first (one scannable column), then the meta text. */
+/**
+ * What changed, in words, with a dot in the change type's colour: the
+ * field labels of an edit ("Überschrift, Text"; screen readers hear
+ * "Geändert:" first), "Neu", "Verschoben", "Gelöscht", then "Verborgen" or
+ * "Wieder sichtbar". `marker` puts the change-type test hook on it (the
+ * default line; a layout that shows a Core badge as well keeps the hook on
+ * the badge).
+ */
+export function renderChangeWhat(host, item, row, { marker = true } = {}) {
+  const { type, text, fields, visibility } = row.what || changeWords(host, item);
+  return html`
+    <span class="wew-row__what wew-row__what--${type}" data-wew-what=${type} data-wew-change-badge=${marker ? type : nothing}>
+      <span class="wew-row__dot" aria-hidden="true"></span>
+      ${fields.length > 0 ? html`<span class="visually-hidden">${label(host, 'toolbar.what.changedPrefix')} </span>` : nothing}<span class="wew-row__what-text">${text}</span>${visibility ? html`<span class="wew-row__sep" aria-hidden="true"> · </span><span class="wew-row__visibility" data-wew-hidden-badge>${visibility}</span>` : nothing}
+    </span>
+  `;
+}
+
+/**
+ * Line 2, one muted line: what changed, the language where it is not the
+ * one in view, then when, by whom, where and what (whole parts, see
+ * renderMetaText).
+ */
 export function renderRowMeta(host, item, row) {
   return html`
     <span class="wew-row__meta" id=${`${row.id}-meta`}>
-      ${renderChangeBadge(host, item, row)}${renderHiddenBadge(host, item)}${renderLanguageTag(host, item, row)}${renderMetaText(host, item, row)}
+      ${renderChangeWhat(host, item, row)}${renderLanguageTag(host, item, row)}${row.meta.length > 0 ? html`<span class="wew-row__sep wew-row__sep--lead" aria-hidden="true">·</span>` : nothing}${renderMetaText(host, item, row)}
     </span>
   `;
 }
@@ -225,9 +265,9 @@ export function renderRowChildren(host, item, row) {
 }
 
 /**
- * One chip per translation. Copies (identical or with a shared field taken
- * over) open that translation in the edit modal; translations moved or
- * deleted along are plain codes, there is nothing to edit.
+ * One chip per translation. A translation that took over a shared field
+ * opens in the edit modal; translations moved or deleted along are plain
+ * codes, there is nothing to edit.
  */
 export function renderCompanionChip(host, item, chip, group) {
   const { companion, language } = chip;
@@ -251,9 +291,11 @@ export function renderCompanionChip(host, item, chip, group) {
 }
 
 /**
- * The last line: the translations TYPO3 carried along with this edit, one
- * group per kind ("Übersetzungen unverändert: DE ZH HU"). The label is the
- * explanation; its long form is the label's title and screen-reader text.
+ * The last line, only where translations change too: one short group per
+ * kind ("Gilt auch für die Übersetzungen (Startzeit): ZH HU", "Übersetzungen
+ * werden mitverschoben: DE ZH HU"). Translations TYPO3 only copied, with
+ * nothing changed, are not named (companionGroups()). The label's title and
+ * a hidden sentence carry the explanation.
  */
 export function renderRowCompanions(host, item, row) {
   if (row.companions.length === 0) return nothing;
@@ -278,6 +320,7 @@ export const rowParts = Object.freeze({
   actions: renderRowActions,
   meta: renderRowMeta,
   changeBadge: renderChangeBadge,
+  what: renderChangeWhat,
   hiddenBadge: renderHiddenBadge,
   languageTag: renderLanguageTag,
   metaText: renderMetaText,

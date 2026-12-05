@@ -6,6 +6,8 @@ import {
   changeRowCount,
   copyRecordCount,
   companionGroups,
+  changeWords,
+  isVisibleCompanion,
   hasContentChange,
   isChangeRow,
   isCopyRow,
@@ -60,15 +62,15 @@ describe('formatting', () => {
     expect(relativeTime(h, 1_700_000_000 - 3 * 86400, now)).toBe('vor 3 Tagen');
   });
 
-  it('orders the meta line type · column · part-of · time · author, and names the editor "von Ihnen"', () => {
+  it('orders the meta line time · author · part-of · column · type, and names the editor "von Ihnen"', () => {
     const at = Math.floor(Date.now() / 1000) - 120;
     const h = host();
     const own = change(1, { latestChangeAt: at, latestChangeUser: 'Kurt Dirnbauer (admin)', latestChangeUserUid: 1, parent: { title: 'Drei Schritte' } });
-    expect(metaParts(h, own)).toEqual(['Hero-Bereich', 'Normal', 'in Drei Schritte', 'vor 2 Min.', 'von Ihnen']);
+    expect(metaParts(h, own)).toEqual(['vor 2 Min.', 'von Ihnen', 'in Drei Schritte', 'Normal', 'Hero-Bereich']);
     const other = { ...own, latestChangeUserUid: 7, latestChangeUser: 'Anna Berger' };
-    expect(metaParts(h, other).at(-1)).toBe('von Anna Berger');
+    expect(metaParts(h, other)[1]).toBe('von Anna Berger');
     // Without the acting user's id nobody is "you".
-    expect(metaParts({ ...h, userUid: 0 }, own).at(-1)).toBe('von Kurt Dirnbauer (admin)');
+    expect(metaParts({ ...h, userUid: 0 }, own)[1]).toBe('von Kurt Dirnbauer (admin)');
   });
 
   it('gives every language a short code, also when the server sends none', () => {
@@ -79,16 +81,50 @@ describe('formatting', () => {
     expect(rowLanguage(h, change(1, { languageUid: 7 }))).toBeNull();
   });
 
-  it('groups translations carried along by kind, chips ordered by language', () => {
-    const item = change(1, { companions: [companion(3), companion(1, 'synced', ['Veröffentlichungsdatum']), companion(2), companion(2, 'deleted')] });
+  it('groups the translations that change along by kind, chips ordered by language', () => {
+    const item = change(1, { companions: [companion(3, 'moved'), companion(1, 'synced', ['Veröffentlichungsdatum']), companion(2, 'moved'), companion(2, 'deleted')] });
     const groups = companionGroups(host(), item);
     expect(groups.map((group) => [group.kind, group.labelKey, group.editable, group.chips.map((chip) => chip.language.code)])).toEqual([
-      ['identical', 'toolbar.companions.identical', true, ['ZH', 'HU']],
       ['synced', 'toolbar.companions.synced', true, ['DE']],
+      ['moved', 'toolbar.companions.moved', false, ['ZH', 'HU']],
       ['deleted', 'toolbar.companions.deleted', false, ['ZH']],
     ]);
-    expect(groups[1].fields).toBe('Veröffentlichungsdatum');
+    expect(groups[0].fields).toBe('Veröffentlichungsdatum');
     expect(companionGroups(host(), change(2))).toEqual([]);
+  });
+
+  it('names no translation copy in which nothing differs from live: no line, no chip', () => {
+    // The owner's rule (1.12): TYPO3 versions every translation when the
+    // default-language element is saved; a copy that changes nothing is no
+    // change an editor made or needs to read.
+    const identicalOnly = change(1, { companions: [companion(1), companion(2), companion(3)] });
+    expect(companionGroups(host(), identicalOnly)).toEqual([]);
+    // A companion without a kind is an identical copy, as the server's 1.11 payload had it.
+    expect(companionGroups(host(), change(2, { companions: [{ ...companion(1), kind: undefined }] }))).toEqual([]);
+    expect(isVisibleCompanion(companion(1))).toBe(false);
+    expect(isVisibleCompanion(companion(1, 'synced'))).toBe(true);
+    expect(isVisibleCompanion(companion(1, 'moved'))).toBe(true);
+    expect(isVisibleCompanion(companion(1, 'deleted'))).toBe(true);
+    // Mixed: only the translations that change are named.
+    const mixed = change(3, { companions: [companion(1), companion(2, 'synced', ['Startzeit']), companion(3)] });
+    expect(companionGroups(host(), mixed).flatMap((group) => group.chips.map((chip) => chip.language.code))).toEqual(['ZH']);
+  });
+
+  it('says what changed in the words an editor uses', () => {
+    const h = host();
+    expect(changeWords(h, change(1, { changedFields: ['Überschrift', 'Text'] }))).toMatchObject({ type: 'changed', text: 'Überschrift, Text', visibility: '' });
+    expect(changeWords(h, change(1, { changedFields: ['A', 'B', 'C', 'D', 'E'] })).text).toBe('A, B, C +2 weitere');
+    expect(changeWords(h, change(1)).text).toBe('Geändert');
+    expect(changeWords(h, change(1, { kindKey: 'new' })).text).toBe('Neu');
+    expect(changeWords(h, change(1, { kindKey: 'move' })).text).toBe('Verschoben');
+    expect(changeWords(h, change(1, { kindKey: 'delete' })).text).toBe('Gelöscht');
+    // Hiding is the whole change, or follows the fields.
+    expect(changeWords(h, change(1, { visibilityChanged: true, isHidden: true }))).toMatchObject({ text: 'Verborgen', visibility: '' });
+    expect(changeWords(h, change(1, { visibilityChanged: true, isHidden: false })).text).toBe('Wieder sichtbar');
+    expect(changeWords(h, change(1, { changedFields: ['Text'], visibilityChanged: true, isHidden: true }))).toMatchObject({ text: 'Text', visibility: 'Verborgen' });
+    // Hidden already in live: said once, unless the hidden badge is switched off.
+    expect(changeWords(h, change(1, { changedFields: ['Text'], isHidden: true })).visibility).toBe('Verborgen');
+    expect(changeWords(host([], { config: { enableHiddenBadge: false } }), change(1, { changedFields: ['Text'], isHidden: true })).visibility).toBe('');
   });
 });
 
@@ -163,14 +199,14 @@ describe('summaryText', () => {
     expect(summaryText(host([], { state: 'no-context', badgeCount: 4 }))).toBe('4 ausstehend in diesem Workspace');
   });
 
-  it('names the edits, the share in other languages, leftover copies and what waits elsewhere', () => {
+  it('names the edits, the share in other languages and what waits elsewhere — never the copies', () => {
     const items = [
       change(1, { companions: [companion(1), companion(2), companion(3)] }),
       change(2, { languageUid: 1 }),
       copy(3, { companions: [companion(1)] }),
     ];
     expect(summaryText(host(items, { badgeCount: 5 })))
-      .toBe('2 Änderungen auf dieser Seite, 1 davon in einer anderen Sprache · 2 unveränderte Kopien · 3 weitere im Workspace');
+      .toBe('2 Änderungen auf dieser Seite, 1 davon in einer anderen Sprache · 3 weitere im Workspace');
     // The screenshot case: one edit, three translation copies — reads 1.
     expect(summaryText(host([items[0]], { badgeCount: 1 }))).toBe('1 Änderung auf dieser Seite');
   });

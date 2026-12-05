@@ -85,7 +85,7 @@ describe('layout hooks', () => {
       renderCopy: wrap('copy'),
       footerExtras: (h, state) => html`<p data-hook="footer">${state.total}</p>`,
     };
-    const h = host([change(1, { companions: [companion(1)] }), change(2, { languageUid: 1 }), copy(3)], { layoutProfile: profile });
+    const h = host([change(1, { companions: [companion(1, 'moved')] }), change(2, { languageUid: 1 }), copy(3)], { layoutProfile: profile });
     const group = mount(renderGroup(h, groupRows(h)[0]));
     for (const name of ['companions', 'head', 'section', 'cleanup', 'copy']) {
       expect(group.querySelector(`[data-hook="${name}"]`)?.children.length, name).toBeGreaterThan(0);
@@ -165,11 +165,12 @@ describe('labels', () => {
 });
 
 describe('shared extension points the layouts asked for', () => {
-  it('names the cleanup records with the layout\'s own word in the summary', async () => {
+  it('counts no copies in the summary, whatever the layout calls them', async () => {
     const { summaryText } = await import('@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js');
     const items = [change(1), copy(2, { companions: [companion(1), companion(2)] })];
-    expect(summaryText(host(items, { layoutProfile: LAYOUTS.clarity }))).toContain('3 unveränderte Kopien');
-    expect(summaryText(host(items, { layoutProfile: LAYOUTS.core }))).toContain('3 Entwürfe ohne Änderung');
+    for (const layout of Object.values(LAYOUTS)) {
+      expect(summaryText(host(items, { layoutProfile: layout })), layout.name).toBe('1 Änderung auf dieser Seite');
+    }
   });
 
   it('keeps every number of the header summary on the line of its noun', async () => {
@@ -177,7 +178,7 @@ describe('shared extension points the layouts asked for', () => {
     expect(bindNumbers('8 Änderungen auf dieser Seite · 4 unveränderte Kopien')).toBe('8 Änderungen auf dieser Seite · 4 unveränderte Kopien');
     const h = host([change(1), copy(2)], { layoutProfile: LAYOUTS.efficiency });
     const summary = mount(renderHeader(h)).querySelector('[data-wew-count-chip]');
-    expect(summary.textContent).toBe('1 Änderung auf dieser Seite · 1 unveränderte Kopie');
+    expect(summary.textContent).toBe('1\u00A0Änderung auf dieser Seite');
   });
 
   it('names a layout\'s publish shortcut on the button, and only there', () => {

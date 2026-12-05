@@ -1,12 +1,12 @@
 import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import Modal from '@typo3/backend/modal.js';
-import { SeverityEnum } from '@typo3/backend/enum/severity.js';
 import { label, configBool } from '@webconsulting/webcon-easy-workspace/menu-context.js';
 import { languageInfo, memberKey } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
-import { changeBadgeClass, rowTitle } from '@webconsulting/webcon-easy-workspace/templates/row.js';
+import { changeBadgeClass, rowTitle, renderChangeWhat } from '@webconsulting/webcon-easy-workspace/templates/row.js';
 import { renderCopyChip, renderCopyLine } from '@webconsulting/webcon-easy-workspace/templates/group.js';
-import { keepOpenAcrossModal, focusedControl } from '@webconsulting/webcon-easy-workspace/menu-dropdown.js';
+import { confirmDiscardCopies, copyRecordTotal } from '@webconsulting/webcon-easy-workspace/menu-cleanup.js';
+
+export { confirmDiscardCopies, copyRecordTotal };
 
 /**
  * "TYPO3 Core": the dropdown in the backend's own idiom, accessible first.
@@ -16,8 +16,8 @@ import { keepOpenAcrossModal, focusedControl } from '@webconsulting/webcon-easy-
  * same anatomy, so the eye finds things in the same place on every line:
  *
  *   [x] ▤  Title, up to two lines, lang-tagged          [Geändert]
- *          [Verborgen] DE · Hero-Bereich · vor 5 Min.   ✎ ⇄ ◎ │ ↺
- *       ⟁  Übersetzungen unverändert:  [⚑ DE] [⚑ ZH] [⚑ HU]
+ *          [Verborgen] DE · Überschrift · vor 5 Min.    ✎ ⟲ ◎ │ 🗑
+ *       ⟁  Übersetzungen werden mitverschoben:  DE ZH HU
  *
  * The title gets the full width of line 1 next to its change badge; the
  * badges end where the actions end, so they form one column above them.
@@ -26,8 +26,8 @@ import { keepOpenAcrossModal, focusedControl } from '@webconsulting/webcon-easy-
  * translate glyph in the icon column.
  *
  * The cleanup section is "Entwürfe ohne Änderung": a header action that
- * discards them all and one discard per element, both behind a Core confirm
- * modal (nothing differs from live, but a discard cannot be undone).
+ * discards them all and one discard per element, both behind Core's confirm
+ * modal, as in every layout (menu-cleanup.js).
  *
  * Styles: Css/layouts/core.css. Keyboard stops and test hooks follow the
  * contract in layouts/index.js; the checkbox stays the row's stop.
@@ -64,7 +64,7 @@ export function renderBadge(host, item, row) {
 }
 
 /**
- * Meta text as whole parts: type · column · part-of · time · author. Where
+ * Meta text as whole parts: time · author · part-of · column · type. Where
  * the line is short, the last parts give way entirely (they wrap onto a
  * hidden second line) instead of being cut mid-word; the separators are
  * drawn by CSS so a part and its "·" leave together. The full text stays
@@ -75,9 +75,14 @@ export function renderMetaText(host, item, row) {
   return html`<span class="wew-row__meta-text wew-row__meta-text--parts" title=${row.meta.join(' · ')}>${row.meta.map((part) => html`<span class="wew-row__part">${part}</span>`)}</span>`;
 }
 
-/** Line 2: hidden and language first (they change how the row is read), then the meta text. */
+/**
+ * Line 2: hidden and language first (they change how the row is read),
+ * then what an edit changed — the field labels; the badge on line 1
+ * already says new, moved or deleted — then the meta text.
+ */
 export function renderMeta(host, item, row, parts) {
-  return html`<span class="wew-row__meta" id=${`${row.id}-meta`}>${parts.hiddenBadge(host, item, row)}${parts.languageTag(host, item, row)}${renderMetaText(host, item, row)}</span>`;
+  const fields = row.what?.fields?.length > 0;
+  return html`<span class="wew-row__meta" id=${`${row.id}-meta`}>${parts.hiddenBadge(host, item, row)}${parts.languageTag(host, item, row)}${fields ? html`${renderChangeWhat(host, item, { ...row, what: { ...row.what, visibility: '' } }, { marker: false })}<span class="wew-row__sep wew-row__sep--lead" aria-hidden="true">·</span>` : nothing}${renderMetaText(host, item, row)}</span>`;
 }
 
 /** Core's translate glyph in the icon column of the translations line. */
@@ -94,11 +99,6 @@ export function renderTranslationsGlyph(row) {
 export function renderRow(host, item, ctx) {
   const { row, parts } = ctx;
   return ctx.shell(html`${renderCheck(host, item, row)}${parts.icon(host, item, row)}<span class="wew-row__head">${parts.title(host, item, row)}${renderBadge(host, item, row)}</span>${renderMeta(host, item, row, parts)}${parts.actions(host, item, row)}${parts.children(host, item, row)}${renderTranslationsGlyph(row)}${parts.companions(host, item, row)}`);
-}
-
-/** Records a set of cleanup lines stands for: each copy and the translations folded into it. */
-export function copyRecordTotal(copies) {
-  return (Array.isArray(copies) ? copies : []).reduce((sum, copy) => sum + (copy?.members?.length || copy?.records?.length || 0), 0);
 }
 
 /**
@@ -131,7 +131,7 @@ export function renderCopy(host, group, copy) {
                 data-wew-action="discard-copy"
                 data-wew-discard-copy
                 @click=${(event) => { event.stopPropagation(); host.handleDiscardCopies?.(group, [copy]); }}>
-          <typo3-backend-icon identifier="wew-discard" size="small"></typo3-backend-icon>
+          <typo3-backend-icon identifier="actions-delete" size="small"></typo3-backend-icon>
         </button>
       </span>
     </li>
@@ -184,7 +184,7 @@ export function renderCleanup(host, group, ctx) {
                 aria-busy=${section.busy ? 'true' : 'false'}
                 data-wew-discard-copies
                 @click=${() => host.handleDiscardCopies?.(group)}>
-          <typo3-backend-icon identifier="wew-discard" size="small"></typo3-backend-icon>
+          <typo3-backend-icon identifier="actions-delete" size="small"></typo3-backend-icon>
           <span>${section.busy ? label(host, 'toolbar.cleanup.discarding') : discard}</span>
         </button>
       </div>
@@ -195,35 +195,6 @@ export function renderCleanup(host, group, ctx) {
         </ul>` : nothing}
     </div>
   `;
-}
-
-/**
- * Ask before discarding drafts without changes: Core's confirm modal, info
- * severity (nothing on the website changes), the number of records named.
- * Resolves false when the editor cancels or closes the modal.
- */
-export function confirmDiscardCopies(host, group, copies) {
-  const count = copyRecordTotal(copies);
-  return new Promise((resolve) => {
-    let settled = false;
-    const settle = (value) => {
-      if (settled) return;
-      settled = true;
-      resolve(value);
-    };
-    const modal = Modal.confirm(
-      label(host, 'toolbar.cleanup.confirm.title'),
-      label(host, 'toolbar.cleanup.confirm.message', { count }),
-      SeverityEnum.info,
-      [
-        { text: label(host, 'discard.modal.cancel'), btnClass: 'btn-default', name: 'cancel', trigger: () => { settle(false); modal?.hideModal?.(); } },
-        { text: label(host, 'toolbar.cleanup.confirm.button'), btnClass: 'btn-info', name: 'discard', active: true, trigger: () => { settle(true); modal?.hideModal?.(); } },
-      ],
-    );
-    modal?.addEventListener?.('typo3-modal-hidden', () => settle(false));
-    // The modal hides the dropdown; it opens again when the modal is gone.
-    keepOpenAcrossModal(host, modal, focusedControl(host));
-  });
 }
 
 export default Object.freeze({

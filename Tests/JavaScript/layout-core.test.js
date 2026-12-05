@@ -84,7 +84,7 @@ describe('core row', () => {
   });
 
   it('describes the checkbox with the badge, the meta line and the translations, in reading order', () => {
-    const h = coreHost([hero()]);
+    const h = coreHost([hero({ companions: [companion(1, 'moved'), companion(2, 'moved'), companion(3, 'moved')] })]);
     const row = mount(renderRow(h, h.items[0])).querySelector('[data-wew-row]');
     const describedBy = row.querySelector('[data-wew-row-check]').getAttribute('aria-describedby').split(' ');
     expect(describedBy).toEqual(['wew-row-tt_content-161266-badge', 'wew-row-tt_content-161266-meta', 'wew-row-tt_content-161266-companions']);
@@ -96,18 +96,22 @@ describe('core row', () => {
   });
 
   it('starts line 2 with hidden and language, then the meta as whole parts', () => {
-    const h = coreHost([hero({ isHidden: true })], { viewLanguages: [0, 1] });
+    const h = coreHost([hero({ isHidden: true, changedFields: ['Überschrift'] })], { viewLanguages: [0, 1] });
     h.items.push(change(7, { languageUid: 1, title: 'Alles, was eine TYPO3-Kundenseite braucht' }));
     const meta = mount(renderRow(h, h.items[1])).querySelector('.wew-row__meta');
     expect(meta.firstElementChild.hasAttribute('data-wew-row-language')).toBe(true);
     const hidden = mount(renderRow(h, h.items[0])).querySelector('.wew-row__meta');
     expect(hidden.firstElementChild.hasAttribute('data-wew-hidden-badge')).toBe(true);
+    // What the edit changed follows, without the change marker (the badge on line 1 carries it).
+    const what = hidden.querySelector('.wew-row__what');
+    expect(what.textContent.replace(/\s+/g, ' ').trim()).toBe('Geändert: Überschrift');
+    expect(what.hasAttribute('data-wew-change-badge')).toBe(false);
     const parts = Array.from(hidden.querySelectorAll('.wew-row__part'), (part) => part.textContent);
-    expect(parts[0]).toBe('Hero-Bereich');
+    expect(parts[1]).toBe(GERMAN['toolbar.row.byYou']);
     expect(parts).toContain('Normal');
-    expect(parts.at(-1)).toBe(GERMAN['toolbar.row.byYou']);
-    // Separators are drawn by CSS, so a part and its "·" leave together.
-    expect(hidden.querySelector('.wew-row__sep')).toBeNull();
+    expect(parts.at(-1)).toBe('Hero-Bereich');
+    // Separators between parts are drawn by CSS, so a part and its "·" leave together.
+    expect(hidden.querySelectorAll('.wew-row__meta-text .wew-row__sep')).toHaveLength(0);
     expect(hidden.querySelector('.wew-row__meta-text').getAttribute('title')).toBe(parts.join(' · '));
   });
 
@@ -119,7 +123,8 @@ describe('core row', () => {
   });
 
   it('marks the translations line with the translate glyph and keeps the chips editable', () => {
-    const h = coreHost([hero()]);
+    const synced = (language) => companion(language, 'synced', ['Startzeit']);
+    const h = coreHost([hero({ companions: [synced(1), synced(2), synced(3)] })]);
     const row = mount(renderRow(h, h.items[0])).querySelector('[data-wew-row]');
     expect(row.querySelector('.wew-row__glyph typo3-backend-icon').getAttribute('identifier')).toBe('actions-translate');
     expect(row.querySelector('.wew-row__glyph').getAttribute('aria-hidden')).toBe('true');
@@ -137,7 +142,8 @@ describe('core row', () => {
   });
 
   it('leaves actions and chips in DOM order for the keyboard: actions first, then the translations', () => {
-    const h = coreHost([hero()]);
+    const synced = (language) => companion(language, 'synced', ['Startzeit']);
+    const h = coreHost([hero({ companions: [synced(1), synced(2), synced(3)] })]);
     const container = mount(renderRow(h, h.items[0]));
     const check = container.querySelector('[data-wew-row-check]');
     expect(actionsOf(check).map((node) => node.getAttribute('data-wew-action') || node.textContent.trim()))

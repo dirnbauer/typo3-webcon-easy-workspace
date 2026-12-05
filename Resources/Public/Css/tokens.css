@@ -25,15 +25,9 @@
     --wew-radius: var(--typo3-component-border-radius, .25rem);
     --wew-radius-sm: calc(var(--wew-radius) * .75);
     --wew-radius-pill: 999px;
+    /* Core's flyout shadow, for the dropdown and its small menus only: the
+       extension draws no elevation of its own. */
     --wew-shadow: var(--typo3-component-box-shadow-flyout);
-    --wew-shadow-soft: var(--typo3-shadow-2, 0 1px 2px rgba(0, 0, 0, .08));
-    /* Elevation Core has no token for: a one-sided edge while the list
-       scrolls under the header or footer, and a card raised on the dropdown
-       surface. With the fallbacks above, the only colour literals of the
-       extension's styles. */
-    --wew-shadow-ink: light-dark(rgba(0, 0, 0, .28), rgba(0, 0, 0, .7));
-    --wew-shadow-card: 0 1px 2px light-dark(rgba(0, 0, 0, .05), rgba(0, 0, 0, .28)), 0 2px 8px -3px light-dark(rgba(0, 0, 0, .08), rgba(0, 0, 0, .4));
-    --wew-shadow-card-hover: 0 1px 2px light-dark(rgba(0, 0, 0, .06), rgba(0, 0, 0, .3)), 0 6px 14px -6px light-dark(rgba(0, 0, 0, .14), rgba(0, 0, 0, .55));
     /* WCAG 2.2 target size (2.5.8) for every control in the dropdown. */
     --wew-target: 24px;
 

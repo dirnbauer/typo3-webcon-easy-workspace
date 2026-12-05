@@ -2,6 +2,7 @@ import { html, nothing } from 'lit';
 import { label, configBool } from '@webconsulting/webcon-easy-workspace/menu-context.js';
 import { footerState } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
 import { callLayout, layoutFlag, viaLayout } from '@webconsulting/webcon-easy-workspace/menu-layout.js';
+import { moduleHref } from '@webconsulting/webcon-easy-workspace/menu-actions.js';
 
 export function renderPreviewSplit(host) {
   const open = Boolean(host.splitOpen);
@@ -14,7 +15,7 @@ export function renderPreviewSplit(host) {
               aria-label=${openLabel}
               data-wew-preview-open
               @click=${() => host.handlePreviewOpen()}>
-        <typo3-backend-icon identifier="wew-preview" size="small"></typo3-backend-icon>
+        <typo3-backend-icon identifier="actions-eye" size="small"></typo3-backend-icon>
         <span>${openLabel}</span>
       </button>
       <button type="button"
@@ -36,6 +37,26 @@ export function renderPreviewSplit(host) {
         </li>
       </ul>
     </div>
+  `;
+}
+
+/**
+ * The way to the full review queue: quiet, beside Preview. The module
+ * opens for the page in view (menu-actions.js openModule()).
+ */
+export function renderModuleLink(host) {
+  const href = moduleHref(host);
+  if (!href) return nothing;
+  const name = label(host, 'toolbar.openModule');
+  return html`
+    <a class="btn btn-default btn-sm wew-menu__module"
+       href=${href}
+       title=${name}
+       aria-label=${name}
+       data-wew-open-module
+       @click=${(event) => host.handleOpenModule(event)}>
+      <typo3-backend-icon identifier="wew-module" size="small"></typo3-backend-icon>
+    </a>
   `;
 }
 
@@ -105,10 +126,12 @@ export function keyboardHintKey(host) {
 }
 
 /**
- * Footer: select-all (from two edits on: with one, the publish label
- * already carries the count), the preview split and the publish button.
- * Layout hook `footerExtras(host, state, ctx)` adds content before the
- * actions (shortcut hints).
+ * Footer, always in view below the scrolling list: select-all (from two
+ * edits on: with one, the publish label already carries the count), then
+ * the quiet ways out — the module, the preview — and the one strong
+ * element, the publish button with its number. Nothing destructive lives
+ * here. Layout hook `footerExtras(host, state, ctx)` adds content before
+ * the actions (shortcut hints).
  */
 export function renderFooter(host) {
   const state = footerState(host);
@@ -121,6 +144,7 @@ export function renderFooter(host) {
       ${showSelectAll ? renderSelectAll(host, state) : nothing}
       ${viaLayout(host, 'footerExtras', [state], {}, () => nothing)}
       <div class="wew-menu__foot-actions">
+        ${host.state === 'loaded' || host.state === 'empty' ? renderModuleLink(host) : nothing}
         ${showPreview ? renderPreviewSplit(host) : nothing}
         ${total > 0 ? renderPublishButton(host, state) : nothing}
       </div>

@@ -99,8 +99,8 @@
     </unit>
     <unit id="toolbar.loadError">
       <segment>
-        <source>Could not load pending changes.</source>
-        <target state="translated">Could not load pending changes.</target>
+        <source>The list could not be loaded.</source>
+        <target state="translated">The list could not be loaded.</target>
       </segment>
     </unit>
     <unit id="toolbar.column">
@@ -2055,14 +2055,14 @@
     </unit>
     <unit id="toolbar.empty.title">
       <segment>
-        <source>Nothing pending</source>
-        <target state="translated">Nothing pending</target>
+        <source>Nothing to publish on this page</source>
+        <target state="translated">Nothing to publish on this page</target>
       </segment>
     </unit>
     <unit id="toolbar.retry">
       <segment>
-        <source>Retry</source>
-        <target state="translated">Retry</target>
+        <source>Try again</source>
+        <target state="translated">Try again</target>
       </segment>
     </unit>
     <unit id="toolbar.openModule">
@@ -2323,16 +2323,10 @@
         <target state="translated">{count, plural, one {# draft without changes} other {# drafts without changes}}</target>
       </segment>
     </unit>
-    <unit id="toolbar.companions.identical">
-      <segment>
-        <source>Translations unchanged:</source>
-        <target state="translated">Translations unchanged:</target>
-      </segment>
-    </unit>
     <unit id="toolbar.companions.synced">
       <segment>
-        <source>Also applies to the translations ({fields}):</source>
-        <target state="translated">Also applies to the translations ({fields}):</target>
+        <source>Changes in the translations too ({fields}):</source>
+        <target state="translated">Changes in the translations too ({fields}):</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.moved">
@@ -2343,14 +2337,14 @@
     </unit>
     <unit id="toolbar.companions.deleted">
       <segment>
-        <source>Translations are deleted along:</source>
-        <target state="translated">Translations are deleted along:</target>
+        <source>Translations are deleted too:</source>
+        <target state="translated">Translations are deleted too:</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.help">
       <segment>
-        <source>When you save, TYPO3 also creates working copies of the translations. They carry no change of their own, go live with this change and are discarded with it. They do not count as changes.</source>
-        <target state="translated">When you save, TYPO3 also creates working copies of the translations. They carry no change of their own, go live with this change and are discarded with it. They do not count as changes.</target>
+        <source>TYPO3 applies this to the translations as well. They go live, are sent to review and are discarded together with this change.</source>
+        <target state="translated">TYPO3 applies this to the translations as well. They go live, are sent to review and are discarded together with this change.</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.edit">
@@ -2439,8 +2433,8 @@
     </unit>
     <unit id="toolbar.empty.elsewhere">
       <segment>
-        <source>{count, plural, one {View # change elsewhere} other {View # changes elsewhere}}</source>
-        <target state="translated">{count, plural, one {View # change elsewhere} other {View # changes elsewhere}}</target>
+        <source>Show in the module</source>
+        <target state="translated">Show in the module</target>
       </segment>
     </unit>
     <unit id="toolbar.status.refreshed">
@@ -2453,12 +2447,6 @@
       <segment>
         <source>Not published along because they were edited meanwhile: {languages}. These translations are now listed as changes of their own.</source>
         <target state="translated">Not published along because they were edited meanwhile: {languages}. These translations are now listed as changes of their own.</target>
-      </segment>
-    </unit>
-    <unit id="discard.modal.companions.identical">
-      <segment>
-        <source>The unchanged translation copies ({languages}) are discarded too. The published translations stay as they are.</source>
-        <target state="translated">The unchanged translation copies ({languages}) are discarded too. The published translations stay as they are.</target>
       </segment>
     </unit>
     <unit id="discard.modal.companions.synced">
@@ -2549,30 +2537,6 @@
       <segment>
         <source>TYPO3 Core — accessible, in the backend's style</source>
         <target state="translated">TYPO3 Core — accessible, in the backend's style</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.explainer.title">
-      <segment>
-        <source>Your translations stay as they are</source>
-        <target state="translated">Your translations stay as they are</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.explainer.text">
-      <segment>
-        <source>When you save, TYPO3 also copies the translations. Their content stays the same: on the website, only what was edited changes.</source>
-        <target state="translated">When you save, TYPO3 also copies the translations. Their content stays the same: on the website, only what was edited changes.</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.explainer.dismiss">
-      <segment>
-        <source>Got it</source>
-        <target state="translated">Got it</target>
-      </segment>
-    </unit>
-    <unit id="toolbar.explainer.dismissTitle">
-      <segment>
-        <source>Do not show this note again</source>
-        <target state="translated">Do not show this note again</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.publish">
@@ -2741,6 +2705,162 @@
       <segment>
         <source>Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
         <target state="translated">Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.new">
+      <segment>
+        <source>New</source>
+        <target state="translated">New</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.changed">
+      <segment>
+        <source>Changed</source>
+        <target state="translated">Changed</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.moved">
+      <segment>
+        <source>Moved</source>
+        <target state="translated">Moved</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.deleted">
+      <segment>
+        <source>Deleted</source>
+        <target state="translated">Deleted</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.hidden">
+      <segment>
+        <source>Hidden</source>
+        <target state="translated">Hidden</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.shown">
+      <segment>
+        <source>Visible again</source>
+        <target state="translated">Visible again</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.more">
+      <segment>
+        <source>+{count} more</source>
+        <target state="translated">+{count} more</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.what.changedPrefix">
+      <segment>
+        <source>Changed:</source>
+        <target state="translated">Changed:</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.title">
+      <segment>
+        <source>View</source>
+        <target state="translated">View</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.layout">
+      <segment>
+        <source>Layout</source>
+        <target state="translated">Layout</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.related">
+      <segment>
+        <source>Show related records</source>
+        <target state="translated">Show related records</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.layoutChanged">
+      <segment>
+        <source>Layout: {layout}</source>
+        <target state="translated">Layout: {layout}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.relatedOn">
+      <segment>
+        <source>Related records are shown.</source>
+        <target state="translated">Related records are shown.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.relatedOff">
+      <segment>
+        <source>Related records are hidden.</source>
+        <target state="translated">Related records are hidden.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.status.selection">
+      <segment>
+        <source>{selected} of {total} changes selected for publishing</source>
+        <target state="translated">{selected} of {total} changes selected for publishing</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.empty.titleNews">
+      <segment>
+        <source>Nothing to publish in this article</source>
+        <target state="translated">Nothing to publish in this article</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.empty.live">
+      <segment>
+        <source>Everything on this page is live.</source>
+        <target state="translated">Everything on this page is live.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.empty.liveNews">
+      <segment>
+        <source>Everything in this article is live.</source>
+        <target state="translated">Everything in this article is live.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.empty.elsewhereText">
+      <segment>
+        <source>{count, plural, one {# change waits on another page of this workspace.} other {# changes wait on other pages of this workspace.}}</source>
+        <target state="translated">{count, plural, one {# change waits on another page of this workspace.} other {# changes wait on other pages of this workspace.}}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.loadError.help">
+      <segment>
+        <source>Check the connection and try again. If it keeps failing, review and publish in the module.</source>
+        <target state="translated">Check the connection and try again. If it keeps failing, review and publish in the module.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.clarity">
+      <segment>
+        <source>Clear</source>
+        <target state="translated">Clear</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.clarityHint">
+      <segment>
+        <source>Explains what goes live</source>
+        <target state="translated">Explains what goes live</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.efficiency">
+      <segment>
+        <source>Efficient</source>
+        <target state="translated">Efficient</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.efficiencyHint">
+      <segment>
+        <source>Dense, with keyboard shortcuts</source>
+        <target state="translated">Dense, with keyboard shortcuts</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.core">
+      <segment>
+        <source>TYPO3 Core</source>
+        <target state="translated">TYPO3 Core</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.view.coreHint">
+      <segment>
+        <source>In the backend's own style</source>
+        <target state="translated">In the backend's own style</target>
       </segment>
     </unit>
   </file>

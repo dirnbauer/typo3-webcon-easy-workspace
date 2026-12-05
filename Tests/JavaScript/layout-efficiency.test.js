@@ -89,7 +89,7 @@ describe('efficiency row', () => {
     expect(locate.getAttribute('data-wew-action')).toBe('preview');
     expect(locate.getAttribute('aria-label')).toBe('In der Vorschau anzeigen');
     expect(locate.getAttribute('tabindex')).toBe('-1');
-    expect(locate.querySelector('.wew-row__eye typo3-backend-icon').getAttribute('identifier')).toBe('wew-preview');
+    expect(locate.querySelector('.wew-row__eye typo3-backend-icon').getAttribute('identifier')).toBe('actions-eye');
     // Locate comes first, so ArrowRight from the checkbox reaches it first.
     expect(Array.from(row.querySelectorAll('[data-wew-action]'), (el) => el.getAttribute('data-wew-action'))).toEqual(['preview', 'edit', 'diff', 'discard']);
     expect(row.querySelector('.wew-row__actions [data-wew-action="preview"]')).toBeNull();
@@ -127,10 +127,11 @@ describe('efficiency row', () => {
     expect(row.querySelector('.wew-row__title').nextElementSibling.className).toBe('wew-row__actions');
     const meta = row.querySelector('.wew-row__meta');
     expect(meta.firstElementChild.hasAttribute('data-wew-change-badge')).toBe(true);
-    expect(text(meta.querySelector('.wew-row__meta-text'))).toBe('Hero-Bereich · Normal · vor 5 Min. · von Ihnen');
-    // Later parts carry their separator, so the ellipsis drops whole parts.
+    expect(text(meta.firstElementChild)).toBe('Geändert');
+    expect(text(meta.querySelector('.wew-row__meta-text'))).toBe('· vor 5 Min. · von Ihnen · Normal · Hero-Bereich');
+    // Every part carries its separator, so the line drops whole parts.
     expect(Array.from(meta.querySelectorAll('.wew-row__part'), (part) => [text(part), part.classList.contains('wew-row__part--unit')]))
-      .toEqual([['Hero-Bereich', false], ['· Normal', true], ['· vor 5 Min.', true], ['· von Ihnen', true]]);
+      .toEqual([['· vor 5 Min.', true], ['· von Ihnen', true], ['· Normal', true], ['· Hero-Bereich', true]]);
     const time = meta.querySelector('.wew-row__part--time');
     expect(text(time)).toBe('· vor 5 Min.');
     expect(text(meta.querySelector('.wew-row__part--column'))).toBe('· Normal');
@@ -148,14 +149,15 @@ describe('efficiency row', () => {
 
   it('renders editable translation chips with a pencil, plain codes for deleted ones', () => {
     const edits = [];
-    const h = eff([hero({ companions: [companion(1), companion(2, 'deleted')] })], {
+    const h = eff([hero({ companions: [companion(1, 'synced', ['Startzeit']), companion(3), companion(2, 'deleted')] })], {
       handleCompanionEdit: (item, member) => edits.push(member.languageUid),
       handleRowClick: () => edits.push('row'),
     });
     const row = mount(renderRow(h, h.items[0])).querySelector('[data-wew-row]');
     const line = row.querySelector('[data-wew-companions]');
     expect(line.id).toBe(`${row.querySelector('[data-wew-row-check]').getAttribute('aria-describedby').split(' ')[1]}`);
-    expect(text(line.querySelector('[data-wew-companion-kind="identical"] .wew-row__companions-label'))).toBe('Übersetzungen unverändert:');
+    expect(line.querySelector('[data-wew-companion-kind="identical"]')).toBeNull();
+    expect(text(line.querySelector('[data-wew-companion-kind="synced"] .wew-row__companions-label'))).toBe('Ändert sich auch in den Übersetzungen (Startzeit):');
 
     const chip = line.querySelector('button[data-wew-companion]');
     expect(chip.getAttribute('aria-label')).toBe('DE: Übersetzung „German“ bearbeiten');

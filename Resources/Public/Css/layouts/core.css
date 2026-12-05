@@ -189,14 +189,12 @@
     gap: 5px; min-block-size: var(--wew-target); padding-inline: 5px 7px;
     border: 1px solid var(--wew-core-divider); border-radius: var(--wew-radius-sm);
     background: var(--wew-surface); color: var(--wew-text);
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--wew-text) 5%, transparent);
     font-size: var(--wew-font-size-xs); font-weight: 600; letter-spacing: .04em; line-height: 1;
     transition: border-color var(--wew-motion-fast) var(--wew-ease), background-color var(--wew-motion-fast) var(--wew-ease),
         box-shadow var(--wew-motion-fast) var(--wew-ease), translate var(--wew-motion-fast) var(--wew-ease);
 }
 .wew-menu[data-wew-layout="core"] .wew-companion:hover {
     border-color: var(--wew-border-strong); background: var(--wew-surface-hover);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--wew-text) 12%, transparent);
 }
 .wew-menu[data-wew-layout="core"] .wew-companion:active { translate: 0 1px; box-shadow: none; }
 .wew-menu[data-wew-layout="core"] .wew-companion--static {

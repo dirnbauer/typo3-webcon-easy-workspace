@@ -1,8 +1,8 @@
 import { html, nothing } from 'lit';
 import { label, configBool } from '@webconsulting/webcon-easy-workspace/menu-context.js';
 import { summaryText } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
-import { moduleHref } from '@webconsulting/webcon-easy-workspace/menu-actions.js';
 import { viaLayout } from '@webconsulting/webcon-easy-workspace/menu-layout.js';
+import { renderViewMenu } from '@webconsulting/webcon-easy-workspace/templates/view-menu.js';
 
 export { summaryText };
 
@@ -16,18 +16,17 @@ export function bindNumbers(text) {
 }
 
 /**
- * Compact header: one row with the workspace (Core's workspace icon names
- * what the title is), its stage and the two header actions, one line with
- * the numbers below. The summary describes the dialog; it is no live region
- * (it would re-announce on every refresh) — the footer's status region and
- * Core's notifications speak instead.
+ * Two lines: the workspace (Core's workspace icon names what the title
+ * is), its stage, the "View" menu and refresh; below, one sentence with the
+ * numbers. The summary describes the dialog; it is no live region (it would
+ * re-announce on every refresh) — the footer's status region and Core's
+ * notifications speak instead. "Open module" sits in the footer, beside
+ * the other ways out of the list.
  */
 export function renderHeader(host) {
   const showName = configBool(host, 'enableWorkspaceChip', true) && host.workspaceTitle;
   const refreshing = host.state === 'loading';
   const refreshLabel = label(host, refreshing ? 'toolbar.refreshing' : 'toolbar.refresh');
-  const moduleLabel = label(host, 'toolbar.openModule');
-  const href = moduleHref(host);
   const stage = host.stage?.label || '';
   const summary = bindNumbers(summaryText(host));
 
@@ -45,15 +44,7 @@ export function renderHeader(host) {
         <p class="wew-menu__summary" id=${host.summaryId || nothing} ?hidden=${summary === ''} data-wew-count-chip>${viaLayout(host, 'renderSummary', [summary], {}, () => summary)}</p>
       </div>
       <div class="wew-menu__head-side">
-        ${href ? html`
-          <a class="btn btn-borderless btn-sm wew-menu__module"
-             href=${href}
-             title=${moduleLabel}
-             aria-label=${moduleLabel}
-             data-wew-open-module
-             @click=${(event) => host.handleOpenModule(event)}>
-            <typo3-backend-icon identifier="wew-module" size="small"></typo3-backend-icon>
-          </a>` : nothing}
+        ${renderViewMenu(host)}
         <button type="button"
                 class="btn btn-borderless btn-sm wew-menu__refresh ${refreshing ? 'is-busy' : ''}"
                 title=${refreshLabel}

@@ -51,7 +51,8 @@ import core from '@webconsulting/webcon-easy-workspace/layouts/core.js';
  *   the Delete and Ctrl/Cmd+Enter shortcuts). A help that depends on the
  *   configuration comes from the `keyboardHint` hook instead.
  * - `copiesSummaryKey` ('toolbar.summary.copies'): label that names the
- *   cleanup records in the header summary ("4 unveränderte Kopien"). A
+ *   cleanup records by number ("4 unveränderte Kopien", the count of the
+ *   cleanup section; the header summary counts edits only since 1.12). A
  *   layout that gives its cleanup section another name uses the same word
  *   here ('toolbar.summary.drafts' in core) and in the three keys below.
  * - `copyEditKey` ('toolbar.cleanup.edit'): the name of a cleanup line's
@@ -71,9 +72,10 @@ import core from '@webconsulting/webcon-easy-workspace/layouts/core.js';
  * - `renderRow(host, item, ctx)` — a change row. `ctx.row` is the row
  *   context (templates/row.js rowContext(): key, id, type, selected,
  *   inView, language, revert, locatable, editable, meta, children,
- *   companions, hoverLocate, hoverDiscard); `ctx.parts` the part renderers
- *   (check, icon, title, actions, meta, changeBadge, hiddenBadge,
- *   languageTag, metaText, children, companions — each `(host, item, row)`);
+ *   what, companions, hoverLocate, hoverDiscard); `ctx.parts` the part
+ *   renderers (check, icon, title, actions, meta, changeBadge, what,
+ *   hiddenBadge, languageTag, metaText, children, companions — each
+ *   `(host, item, row)`);
  *   `ctx.shell(content)` the `<li>` with every data attribute and the row
  *   click. Called once per row per render.
  * - `rowClasses(host, item, row)` → string[] — extra classes on the `<li>`
@@ -87,7 +89,8 @@ import core from '@webconsulting/webcon-easy-workspace/layouts/core.js';
  * - `renderGroupHead(host, group, ctx)` — icon, h3 title, path, count;
  *   `ctx.groupCount`, `ctx.index`.
  * - `renderGroupExtras(host, group, ctx)` — after the rows of the view,
- *   before the other languages (default: nothing).
+ *   before the other languages (default: nothing; no built-in layout uses
+ *   it since 1.12 dropped the clarity explainer).
  * - `renderSection(host, group, ctx)` — the other-languages section;
  *   `ctx.section` = otherLanguagesContext() (sectionId, domId, open, rows,
  *   selected, title, hint, shortHint).
@@ -101,7 +104,8 @@ import core from '@webconsulting/webcon-easy-workspace/layouts/core.js';
  *   nothing).
  * - `renderHeader(host, ctx)` — the whole header (templates/header.js
  *   renderHeader(); keep `id=host.titleId` on the title and
- *   `id=host.summaryId` on the summary, the dialog points at both).
+ *   `id=host.summaryId` on the summary, the dialog points at both, and
+ *   the View menu, templates/view-menu.js renderViewMenu()).
  * - `renderSummary(host, summary, ctx)` — the content of the header summary
  *   `<p id=host.summaryId data-wew-count-chip>`. `summary` = summaryText()
  *   with bound numbers; `ctx.render()` returns it unchanged. Keep the
@@ -123,8 +127,9 @@ import core from '@webconsulting/webcon-easy-workspace/layouts/core.js';
  *   Useful host methods: handlePublish(), handleRowAction(event, action,
  *   item), toggleSection(sectionId), setStatus(message).
  * - `beforeDiscardCopies(host, group, copies)` → boolean | Promise<boolean>
- *   — asked before a cleanup discard; false cancels (default: true, no
- *   confirmation). A Core modal opened here hides the dropdown: pass it to
+ *   — asked before a cleanup discard; false cancels (default: Core's
+ *   confirmation, menu-cleanup.js confirmDiscardCopies(), as in every
+ *   layout since 1.12). A Core modal opened here hides the dropdown: pass it to
  *   keepOpenAcrossModal() (menu-dropdown.js) so it opens again afterwards.
  * - `publishShortcut(host)` → {text, keys} | null — the publish button's
  *   shortcut: `text` goes into its tooltip ('toolbar.shortcut.publishTitle'),

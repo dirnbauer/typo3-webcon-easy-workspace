@@ -417,7 +417,7 @@ describe('a translation edited from its chip', () => {
 
   it('moves focus to the translation\'s own row when the save made it an edit of its own', async () => {
     const { menu } = toolbar();
-    const element = await renderedMenu(menu, [change(161266, { companions: [companion(1)] })], (host) => {
+    const element = await renderedMenu(menu, [change(161266, { companions: [companion(1, 'synced', ['Startzeit'])] })], (host) => {
       host.items = [change(161266), change(161267, { languageUid: 1 })];
     });
     const chip = element.querySelector('[data-wew-companion="tt_content:161267"]');
@@ -441,8 +441,9 @@ describe('a translation edited from its chip', () => {
 
   it('gives focus back to the chip when the translation is still a copy after the save', async () => {
     const { menu } = toolbar();
-    const element = await renderedMenu(menu, [change(161266, { companions: [companion(1), companion(2)] })], (host) => {
-      host.items = [change(161266, { companions: [companion(1), companion(2)] })];
+    const synced = (language) => companion(language, 'synced', ['Startzeit']);
+    const element = await renderedMenu(menu, [change(161266, { companions: [synced(1), synced(2)] })], (host) => {
+      host.items = [change(161266, { companions: [synced(1), synced(2)] })];
     });
     element.querySelector('[data-wew-companion="tt_content:161268"]').focus();
     const modal = document.createElement('div');
@@ -479,6 +480,8 @@ describe('a translation edited from its chip', () => {
 describe('one-shot requests without a list to use them', () => {
   it('drops the focus request of a cleanup the server refused', async () => {
     const element = menuElement(null, { items: [change(1), copy(3)], listVersion: 1 });
+    // The editor confirmed the cleanup (every layout asks, see menu-cleanup.js).
+    element.layoutProfile = { ...element.layoutProfile, beforeDiscardCopies: () => true };
     __respond(async (request) => {
       if (request.url.includes('discard-copies')) throw new Error('HTTP 400');
       return {};
@@ -521,7 +524,7 @@ describe('the Visual Editor\'s decline button', () => {
   it('asks for the current list before the confirmation, so it names the translations discarded along', async () => {
     const source = preview();
     const element = menuElement(null, { items: [] });
-    const hero = change(161266, { liveUid: 158035, companions: [companion(1), companion(2)] });
+    const hero = change(161266, { liveUid: 158035, kindKey: 'move', companions: [companion(1, 'moved'), companion(2, 'moved')] });
     element.badge = {};
     const refresh = vi.spyOn(element, '_refreshList').mockImplementation(async () => { element.items = [hero]; });
     const confirm = vi.spyOn(element, '_confirmAndDiscard').mockResolvedValue(true);

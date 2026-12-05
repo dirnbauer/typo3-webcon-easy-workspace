@@ -28,14 +28,21 @@ export function renderLoading(host) {
   `;
 }
 
-/** Nothing pending here; edits elsewhere are one click away in the module. */
+/**
+ * Nothing to publish here. When the workspace has changes on other pages,
+ * the way to them is the module; otherwise the editor hears that this page
+ * is as live as it gets.
+ */
 export function renderEmpty(host) {
   const elsewhere = Math.max(0, (Number(host.badgeCount) || 0) - changeRowCount(host.items));
+  const isNews = host.newsUid > 0;
   return html`
     <div class="wew-state wew-state--empty" data-wew-empty>
       <span class="wew-state__icon" aria-hidden="true"><typo3-backend-icon identifier="actions-check" size="small"></typo3-backend-icon></span>
-      <h3 class="wew-state__title" tabindex="-1" data-wew-empty-title>${label(host, 'toolbar.empty.title')}</h3>
-      <p class="wew-state__text">${label(host, 'toolbar.empty.changed')}</p>
+      <h3 class="wew-state__title" tabindex="-1" data-wew-empty-title>${label(host, isNews ? 'toolbar.empty.titleNews' : 'toolbar.empty.title')}</h3>
+      <p class="wew-state__text">${elsewhere > 0
+        ? label(host, 'toolbar.empty.elsewhereText', { count: elsewhere })
+        : label(host, isNews ? 'toolbar.empty.liveNews' : 'toolbar.empty.live')}</p>
       ${elsewhere > 0 ? html`
         <button type="button" class="btn btn-default btn-sm wew-state__action" data-wew-empty-elsewhere @click=${(event) => host.handleOpenModule(event)}>
           <typo3-backend-icon identifier="wew-module" size="small"></typo3-backend-icon>
@@ -58,15 +65,26 @@ export function renderNoContext(host) {
   `;
 }
 
+/**
+ * The list could not be loaded: what happened, what to do — try again, or
+ * work in the module, which loads on its own.
+ */
 export function renderError(host) {
   return html`
     <div class="wew-state wew-state--error" role="alert" data-wew-error>
       <span class="wew-state__icon" aria-hidden="true"><typo3-backend-icon identifier="actions-exclamation" size="small"></typo3-backend-icon></span>
       <p class="wew-state__title">${label(host, 'toolbar.loadError')}</p>
-      <button type="button" class="btn btn-default btn-sm wew-state__action" data-wew-retry @click=${() => host.handleRefresh()}>
-        <typo3-backend-icon identifier="actions-refresh" size="small"></typo3-backend-icon>
-        <span>${label(host, 'toolbar.retry')}</span>
-      </button>
+      <p class="wew-state__text">${label(host, 'toolbar.loadError.help')}</p>
+      <span class="wew-state__actions">
+        <button type="button" class="btn btn-default btn-sm wew-state__action" data-wew-retry @click=${() => host.handleRefresh()}>
+          <typo3-backend-icon identifier="actions-refresh" size="small"></typo3-backend-icon>
+          <span>${label(host, 'toolbar.retry')}</span>
+        </button>
+        <button type="button" class="btn btn-default btn-sm wew-state__action" data-wew-error-module @click=${(event) => host.handleOpenModule(event)}>
+          <typo3-backend-icon identifier="wew-module" size="small"></typo3-backend-icon>
+          <span>${label(host, 'toolbar.openModule')}</span>
+        </button>
+      </span>
     </div>
   `;
 }
