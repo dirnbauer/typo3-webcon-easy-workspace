@@ -108,8 +108,40 @@ function init(container) {
     updateSelectionSummary(container);
   });
 
+  // Publishing, requesting review and approving post the form and reload
+  // the frame: one post only, and the bar says it is busy until then.
+  container.addEventListener('submit', (event) => {
+    const form = event.target.closest('[data-wew-publish-form]');
+    if (form) guardSubmit(form, event);
+  });
+
   updateSelectionSummary(container);
   initRelatedChangeControls(container);
+}
+
+/**
+ * The first submit of the publish form goes through; any further one
+ * (a double click, Enter held down) is stopped. Its buttons are disabled
+ * and marked busy one task later — disabling the clicked button at once
+ * would drop its `_action` from the form data — and the primary button
+ * says "Wird veröffentlicht …". The rows stay as they are: the reload
+ * after the post shows the result.
+ */
+export function guardSubmit(form, event) {
+  if (form.dataset.wewSubmitting === '1') {
+    event.preventDefault();
+    return false;
+  }
+  form.dataset.wewSubmitting = '1';
+  form.setAttribute('aria-busy', 'true');
+  window.setTimeout(() => {
+    for (const button of form.querySelectorAll('[data-wew-publish-submit], [data-wew-secondary-submit], [data-wew-deselect-all], [data-wew-row-check]')) {
+      button.disabled = true;
+    }
+    const submitLabel = form.querySelector('[data-wew-publish-label]');
+    if (submitLabel && event.submitter?.matches?.('[data-wew-publish-submit]')) submitLabel.textContent = label('toolbar.publishing');
+  }, 0);
+  return true;
 }
 
 function initDocHeader(container) {
@@ -423,7 +455,7 @@ function updateRelatedChangeControls(scope) {
   });
 }
 
-function updateSelectionSummary(container) {
+export function updateSelectionSummary(container) {
   const publishbar = container.querySelector('[data-wew-publishbar]');
   const total = parseInt(
     publishbar?.dataset.wewTotal || '0',

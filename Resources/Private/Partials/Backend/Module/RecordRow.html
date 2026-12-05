@@ -58,13 +58,14 @@
                         <span class="fw-semibold text-truncate d-block" title="{item.title}">{item.title}</span>
                     </f:else>
                 </f:if>
-                <f:if condition="{item.companionText}">
-                    <span class="d-block text-muted small" data-wew-companions="">
-                        <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{item.companionLabelKey}"
-                                     arguments="{fields: item.companionFields}" />
-                        {item.companionText}
+                <f:comment>Translations that change along, one line per kind. Copies in which nothing differs from live are named in the expanded view only.</f:comment>
+                <f:for each="{item.companionLines}" as="line">
+                    <span class="d-block text-muted small" data-wew-companions="" data-wew-companion-kind="{line.kind}">
+                        <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{line.labelKey}"
+                                     arguments="{fields: line.fields}" />
+                        {line.codes}
                     </span>
-                </f:if>
+                </f:for>
                 <f:if condition="{config.enableTypeLabels}">
                     <span class="d-block text-muted small">
                         {item.tableLabel}<f:if condition="{item.typeLabel} && '{item.typeLabel}' != '{item.tableLabel}'"> · {item.typeLabel}</f:if>
@@ -93,6 +94,12 @@
                             <f:for each="{item.childChanges}" as="child">
                                 <f:render partial="Backend/Module/ChildChange" arguments="{child: child}" />
                             </f:for>
+                            <f:if condition="{item.copyCodes}">
+                                <li class="list-group-item text-muted small wew-related-thread__copies" data-wew-copies-along="">
+                                    <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.copiesAlong"
+                                                 arguments="{languages: item.copyCodes}" />
+                                </li>
+                            </f:if>
                         </ul>
                     </details>
                 </f:if>
@@ -154,7 +161,7 @@
                                 data-wew-dependent-edits="{item.dependentEditText}"
                                 title="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:discard.button.title')}"
                                 aria-label="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:discard.button.aria')}">
-                            <core:icon identifier="actions-undo" size="small" />
+                            <core:icon identifier="actions-delete" size="small" />
                         </button>
                     </f:then>
                     <f:else>
@@ -163,7 +170,7 @@
                                 disabled="disabled"
                                 title="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:discard.button.disabledTitle')}"
                                 aria-label="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:discard.button.disabledAria')}">
-                            <core:icon identifier="actions-undo" size="small" />
+                            <core:icon identifier="actions-delete" size="small" />
                         </button>
                     </f:else>
                 </f:if>

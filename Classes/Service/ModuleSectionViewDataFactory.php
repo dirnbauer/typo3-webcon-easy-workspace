@@ -15,6 +15,12 @@ use Webconsulting\WebconEasyWorkspace\Utility\Value;
  */
 final readonly class ModuleSectionViewDataFactory
 {
+    /**
+     * Companion kinds a row names: translations that differ from live. An
+     * identical copy is named in the expanded view only.
+     */
+    private const array NAMED_COMPANION_KINDS = ['synced', 'moved', 'deleted'];
+
     public function __construct(
         private PendingItemsService $pendingItemsService,
         private WorkspaceDiagnosticsService $workspaceDiagnosticsService,
@@ -96,10 +102,16 @@ final readonly class ModuleSectionViewDataFactory
     }
 
     /**
-     * The line below a change's title naming its translation copies:
-     * `companionText` lists their languages ("DE, ZH, HU"), `companionLabelKey`
-     * says how they follow the change (by the first one), `companionFields`
-     * the synchronized fields a synced copy carries.
+     * What a change's row says about its translations, as the dropdown does
+     * since 1.12: `companionLines` names the translations that change along
+     * with it, one line per kind ("Ändert sich auch in den Übersetzungen
+     * (Startzeit): ZH, HU", "Übersetzungen werden mitverschoben: DE, ZH, HU"),
+     * each with `labelKey`, `fields` and `codes`. A translation copy in which
+     * nothing differs from live (kind `identical`) is no line on the row,
+     * no count and no selection of its own: `copyCodes` lists their
+     * languages for the change's expanded view only ("Arbeitskopien, die mit
+     * dieser Änderung live gehen: DE, ZH, HU"). Publishing, review and
+     * discard take them along on the server, whatever the row shows.
      *
      * The discard confirmation names the change's dependents, the other
      * translations core's discard removes along: `dependentText` the new
@@ -113,14 +125,33 @@ final readonly class ModuleSectionViewDataFactory
     private function withCompanionText(array $item, array $languages): array
     {
         $companions = array_values(array_filter(is_array($item['companions'] ?? null) ? $item['companions'] : [], is_array(...)));
-        $codes = [];
-        $fields = [];
+        usort($companions, static fn(array $a, array $b): int => Value::int($a['languageUid'] ?? null) <=> Value::int($b['languageUid'] ?? null));
+        $byKind = [];
+        $copyCodes = [];
         foreach ($companions as $companion) {
             $languageUid = Value::int($companion['languageUid'] ?? null);
-            $codes[] = $languages[$languageUid]['code'] ?? (string)$languageUid;
-            foreach (is_array($companion['fields'] ?? null) ? $companion['fields'] : [] as $field) {
-                $fields[] = Value::string($field);
+            $code = $languages[$languageUid]['code'] ?? (string)$languageUid;
+            $kind = Value::string($companion['kind'] ?? '');
+            if (!in_array($kind, self::NAMED_COMPANION_KINDS, true)) {
+                $copyCodes[$code] = $code;
+                continue;
             }
+            $byKind[$kind]['codes'][$code] = $code;
+            foreach (is_array($companion['fields'] ?? null) ? $companion['fields'] : [] as $field) {
+                $byKind[$kind]['fields'][Value::string($field)] = Value::string($field);
+            }
+        }
+        $lines = [];
+        foreach (self::NAMED_COMPANION_KINDS as $kind) {
+            if (!isset($byKind[$kind])) {
+                continue;
+            }
+            $lines[] = [
+                'kind' => $kind,
+                'labelKey' => 'toolbar.companions.' . $kind,
+                'fields' => implode(', ', $byKind[$kind]['fields'] ?? []),
+                'codes' => implode(', ', $byKind[$kind]['codes']),
+            ];
         }
         $dependentTitles = ['new' => [], 'edited' => []];
         foreach (is_array($item['dependents'] ?? null) ? $item['dependents'] : [] as $dependent) {
@@ -133,9 +164,8 @@ final readonly class ModuleSectionViewDataFactory
         }
 
         return $item + [
-            'companionText' => implode(', ', $codes),
-            'companionLabelKey' => $companions !== [] ? 'toolbar.companions.' . Value::string($companions[0]['kind'] ?? 'identical') : '',
-            'companionFields' => implode(', ', array_unique($fields)),
+            'companionLines' => $lines,
+            'copyCodes' => implode(', ', $copyCodes),
             'dependentText' => implode(', ', $dependentTitles['new']),
             'dependentEditText' => implode(', ', $dependentTitles['edited']),
         ];

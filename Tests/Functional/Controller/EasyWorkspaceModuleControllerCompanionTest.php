@@ -16,9 +16,11 @@ use Webconsulting\WebconEasyWorkspace\Controller\Backend\EasyWorkspaceModuleCont
 use Webconsulting\WebconEasyWorkspace\Tests\Functional\Service\TranslationCompanionScenario;
 
 /**
- * The module lists a change once, with its translation copies named below
- * the title, and its checkbox publishes them along; an unchanged copy is
- * listed for what it is, without a checkbox.
+ * The module lists a change once and its checkbox publishes its
+ * translation copies along. Since 1.12 a copy in which nothing differs from
+ * live is no line on the row (the change's expanded view names it once);
+ * translations that change along are named on the row. An unchanged copy
+ * left behind by no edit is listed for what it is, without a checkbox.
  */
 final class EasyWorkspaceModuleControllerCompanionTest extends FunctionalTestCase
 {
@@ -71,16 +73,47 @@ final class EasyWorkspaceModuleControllerCompanionTest extends FunctionalTestCas
     }
 
     #[Test]
-    public function aChangeIsListedOnceWithItsTranslationCopiesNamed(): void
+    public function aChangeIsListedOnceAndItsUnchangedCopiesOnlyInItsExpandedView(): void
     {
         $this->editInWorkspace(['tt_content' => [100 => ['header' => 'Hero (edited)']]]);
 
         $html = $this->render('webcon_easy_workspace_pending');
 
-        self::assertSame(1, substr_count($html, 'data-wew-row-check=""'));
-        self::assertMatchesRegularExpression('/data-wew-companions="">.*?DE, ZH, HU\s*</s', $html);
-        self::assertMatchesRegularExpression('/data-wew-publishbar-summary="">\s*1 record selected for approval\s*</', $html);
+        self::assertSame(1, substr_count($html, 'data-wew-row-check=""'), 'the copies are no selection of their own');
+        self::assertStringNotContainsString('data-wew-companions=""', $html, 'no line on the row');
+        self::assertStringNotContainsString('Translations unchanged', $html);
+        // The expanded view of the change (its related records) names them once.
+        self::assertMatchesRegularExpression('/<details[^>]*data-wew-related-changes="".*?data-wew-copies-along="">\s*Workspace copies that go live with it: DE, ZH, HU\s*</s', $html);
+        self::assertMatchesRegularExpression('/data-wew-publishbar-summary="">\s*1 change selected for approval\s*</', $html);
         self::assertStringNotContainsString('Held', $html, 'the German copy is no row of its own');
+    }
+
+    #[Test]
+    public function translationsThatChangeAlongAreNamedOnTheRow(): void
+    {
+        $this->editInWorkspace(['tt_content' => [100 => ['starttime' => 1767225600]]]);
+
+        $html = $this->render('webcon_easy_workspace_pending');
+
+        self::assertMatchesRegularExpression('/data-wew-companions="" data-wew-companion-kind="synced">\s*Changes in the translations too \(Publish Date\):\s*DE, ZH, HU\s*</s', $html);
+        self::assertStringNotContainsString('data-wew-copies-along', $html);
+    }
+
+    #[Test]
+    public function requestingAReviewFromTheModuleTakesTheUnlistedCopiesAlong(): void
+    {
+        $this->editInWorkspace(['tt_content' => [100 => ['header' => 'Hero (edited)']]]);
+
+        $response = $this->get(EasyWorkspaceModuleController::class)->handleRequest($this->request(
+            'webcon_easy_workspace_pending',
+            ['id' => 2],
+            ['_action' => 'request-review', 'selections' => ['tt_content:' . $this->versionOf('tt_content', 100)]],
+        ));
+
+        self::assertSame(303, $response->getStatusCode());
+        foreach ([100, 101, 102, 103] as $liveUid) {
+            self::assertSame(1, (int)$this->liveRow('tt_content', $this->versionOf('tt_content', $liveUid))['t3ver_stage'], 'stage of ' . $liveUid);
+        }
     }
 
     #[Test]
@@ -107,7 +140,7 @@ final class EasyWorkspaceModuleControllerCompanionTest extends FunctionalTestCas
 
         self::assertSame(1, substr_count($html, 'data-wew-row-check=""'), 'only the change can be selected');
         self::assertSame(1, substr_count($html, 'data-wew-copy-badge=""'));
-        self::assertMatchesRegularExpression('/data-wew-publishbar-summary="">\s*1 record selected for approval\s*</', $html);
+        self::assertMatchesRegularExpression('/data-wew-publishbar-summary="">\s*1 change selected for approval\s*</', $html);
     }
 
     #[Test]
