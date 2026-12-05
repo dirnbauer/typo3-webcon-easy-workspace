@@ -120,9 +120,24 @@ an event a module raises only inside its own frame, and — opt-in —
 publishing from the dropdown.
 
 ``dropdown.spec.js`` covers the dropdown itself: light and dark scheme,
-keyboard navigation, accessible names, the dialog/live-region roles and the
-loading, empty and error states. It writes the screenshots to
+keyboard navigation, accessible names, the dialog/live-region roles, the
+loading, empty and error states, the translation copies (unchanged ones
+are not named but discarded along, a shared start time is named with
+editable chips, the cleanup asks first) and the View menu (the layout
+switches and survives a reload). It writes the screenshots to
 ``Build/Reports/screenshots`` (``WEW_E2E_SHOT_DIR``).
+
+``gallery.spec.js`` (opt-in, ``WEW_E2E_GALLERY=1``) only looks: every layout
+in the light and the dark scheme for whatever the test page holds, named by
+``WEW_E2E_GALLERY_STATE`` (``one``, ``dozen``, ``empty``; ``empty`` also
+captures loading and error, ``dozen`` a hovered row and the open View
+menu). ``WEW_E2E_LAYOUTS`` limits the layouts. The documentation's
+screenshots come from it.
+
+``Tests/JavaScript/dropdown-features.test.js`` checks in jsdom that every
+feature of the dropdown is reachable by its accessible name in each of the
+three layouts, that no unchanged translation copy is named, and the View
+menu, the cleanup confirmation and the announcements.
 
 The event-driven cases allow 15 seconds; there is no poll that could make
 them pass by accident. The idle check watches for ``WEW_E2E_IDLE_MS``

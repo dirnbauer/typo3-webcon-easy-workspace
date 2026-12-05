@@ -12,8 +12,16 @@ attribute and fetches ``/items`` for the current page or news context.
 Every number in the dropdown counts **edits**: one edited content element is
 one change in the badge, the header, the select-all and the publish button,
 however many translation copies TYPO3 made along with it (see
-:ref:`toolbar-copies`). Each editor picks one of three layouts for the same
-list (see :ref:`toolbar-layouts`).
+:ref:`toolbar-copies`). Since 1.12 a translation copy in which nothing
+differs from live is not named at all; it still goes live, to review and
+is discarded with its edit. Each editor picks one of three layouts for the
+same list in the dropdown's **View** menu (see :ref:`toolbar-layouts`).
+
+..  figure:: Images/dropdown-clarity-light.png
+    :alt: The dropdown in the "Clear" layout, light scheme, with a dozen changes of mixed kinds
+
+    "Clear" layout: one line per change says what changed; only translations
+    that change too are named.
 
 ..  _toolbar-anatomy:
 
@@ -21,57 +29,94 @@ Anatomy
 =======
 
 Header
-    Core's workspace icon, the workspace name as the title
-    (``enableWorkspaceChip``; "Workspace" without it), the stage of the
-    listed edits as a Core badge ("Mixed stages" when they differ) and two
-    icon buttons: open the Easy Workspace module for the current page, and
-    refresh. Below, across the full width, one sentence with the numbers:
-    "8 changes on this page, 2 of them in other languages · 4 unchanged
-    copies · 3 more in this workspace", or "No changes on this page" when
-    there are none. A number never wraps away from its noun.
+    Two lines. Line one: Core's workspace icon, the workspace name as the
+    title (``enableWorkspaceChip``; "Workspace" without it), the stage of
+    the listed edits as a Core badge ("Mixed stages" when they differ), the
+    **View** menu and refresh. Line two, across the full width, one
+    sentence with the numbers: "8 changes on this page, 2 of them in other
+    languages · 3 more in this workspace". Copies are not counted there. A
+    number never wraps away from its noun. In the empty state the body says
+    it, and the sentence stays out of sight as the dialog's description.
+
+View menu
+    The options an editor sets once, out of the working area: the layout
+    ("Clear", "Efficient", "TYPO3 Core", each with a short hint) and "Show
+    related records". A WAI-ARIA menu button (``menuitemradio``,
+    ``menuitemcheckbox``); arrows move, Escape and Tab close it and focus
+    returns to its button. The choice applies at once and is stored in the
+    editor's User Settings (``webconEasyWorkspaceLayout``,
+    ``webconEasyWorkspaceShowSubelementsToolbar``) through Core's persistent
+    storage; User Settings keeps the same two fields.
+
+    ..  figure:: Images/dropdown-view-menu.png
+        :alt: The View menu open under its button in the dropdown header
 
 Groups
     One group for the page or news article (record icon, title and
     rootline path) and, when present, one for workspace-wide file metadata.
     The group's edit count shows when there are two groups. Within a group
     the edits of the current view come first, then the other languages and
-    the unchanged copies, see :ref:`toolbar-languages`.
+    the cleanup of copies left behind, see :ref:`toolbar-languages`.
 
 Rows
-    One row per edit. Column one is the selection checkbox (a Core
-    ``.form-check``), column two the record icon or thumbnail. Line one
-    holds the title (``lang``-tagged with the record's language, the full
-    title in its tooltip); line two starts with the change type as a Core
-    badge (new / changed / deleted / moved, so the badges form one column),
-    then the hidden badge, the language code where it is not obvious, and
-    the meta text: type · column · the element a collection item or file
-    reference belongs to · time · author ("by you" for the editor's own
-    edits). The meta text shows whole parts only: a part that does not fit
-    leaves the line, it is never cut mid-word. Below follow, optionally, the
-    related child changes (``showSubelementsInToolbar``) and the
-    translations line (see :ref:`toolbar-copies`).
+    One row per edit, the whole row is the click target for the selection.
+    Column one is the selection checkbox (a Core ``.form-check``, 18 px),
+    column two the record icon or thumbnail. Line one holds the title
+    (``lang``-tagged with the record's language, the full title in its
+    tooltip). Line two is one muted line that says **what changed** in the
+    editor's words, behind a dot in the change type's colour: the labels of
+    the changed fields ("Header, Text", three at most and "+2 more"; screen
+    readers hear "Changed:" first), or "New", "Moved", "Deleted", then
+    "Hidden" or "Visible again"; then the language code where it is not
+    obvious, and time · author ("by you" for the editor's own edits) ·
+    the element a collection item or file reference belongs to · column ·
+    type. The line shows whole parts only: a part that does not fit leaves
+    the line, it is never cut mid-word; the full text is its tooltip.
+    Below follow, optionally, the related child changes ("Show related
+    records") and the line of translations that change along (see
+    :ref:`toolbar-copies`).
 
-    The actions are Core borderless buttons: edit, changes and history,
-    show in preview (``enableHoverHighlight``; only for a row the page shows
-    in the current language) and, last and set apart, discard
-    (``enableRevert``). Clicking anywhere on a row that is not a button
-    toggles its checkbox.
+    The actions are Core borderless buttons with Core's icons, each with a
+    tooltip and an accessible name: edit (``actions-open``), changes and
+    history (``actions-document-history-open``), show in preview
+    (``actions-eye``; ``enableHoverHighlight``; only for a row the page
+    shows in the current language) and, last and set apart, discard
+    (``actions-delete``; ``enableRevert``; always confirmed). With a mouse
+    they appear over the end of line one while the row is hovered or holds
+    keyboard focus; on touch they always show. Clicking anywhere on a row
+    that is not a button toggles its checkbox.
+
+    ..  figure:: Images/dropdown-efficiency-dark-hover.png
+        :alt: A hovered row in the "Efficient" layout, dark scheme, with its actions
 
 Footer
-    Select-all from two edits on ("All (5)" when everything is selected,
-    "2 of 5" otherwise; with one edit the publish label carries the count),
-    the Preview split button (open in a new tab or copy the preview link,
-    ``enablePreviewLink``) and the primary "Publish 1 change" button. With
-    nothing selected the button reads "Publish to live", disabled, and
+    Always in view below the scrolling list. Select-all from two edits on
+    ("All (5)" when everything is selected, "2 of 5" otherwise; with one
+    edit the publish label carries the count), then the quiet ways out —
+    "Open module" (the Easy Workspace module for this page) and the Preview
+    split button (open in a new tab or copy the preview link,
+    ``enablePreviewLink``) — and the one strong element, the primary
+    "Publish 13 changes" button. Nothing destructive sits in the footer.
+    With nothing selected the button reads "Publish to live", disabled, and
     names why to screen readers. A visually hidden status region announces
-    silent outcomes ("List updated").
+    silent outcomes: "List updated" with the new sentence, a changed number
+    of changes after a refresh, the selection count once a run of clicks
+    has settled ("3 of 13 changes selected for publishing"), a layout
+    switched in the View menu.
 
 States
-    Loading skeleton in the shape of the rows, empty ("Nothing pending",
-    with "View 3 changes elsewhere" when the workspace has more), no context
-    (with a button to the module) and error with a retry button.
+    Loading skeleton in the shape of the rows (the body keeps the height of
+    three rows, so nothing jumps), empty ("Nothing to publish on this page";
+    "Everything on this page is live." or "3 changes wait on other pages of
+    this workspace." with a button to the module), no context (with a
+    button to the module) and error ("The list could not be loaded." with
+    what to do, "Try again" and "Open module").
 
-The checkbox carries the selection; rows are not tinted.
+    ..  figure:: Images/dropdown-empty.png
+        :alt: The empty state: nothing to publish on this page
+
+The checkbox carries the selection; a row that stays in the workspace is
+quieter (its title muted in "Clear" and "Efficient").
 
 ..  _toolbar-copies:
 ..  _toolbar-unchanged:
@@ -84,9 +129,37 @@ translations too: Core's ``DataMapProcessor`` writes the fields that
 translations share with their parent (``l10n_mode=exclude``; for
 ``tt_content`` ``CType``, ``colPos``, ``starttime``, ``endtime``) into every
 translation on every save, without comparing values, and DataHandler
-versions each translation and its file references. The translations' content
-does not change. The Workspaces module lists every copy as a change; up to
-1.10 the dropdown did as well, so one edit read as "4".
+versions each translation and its file references. The Workspaces module
+lists every copy as a change; up to 1.10 the dropdown did as well, so one
+edit read as "4".
+
+Measured on TYPO3 14.3.12 (a Desiderio hero with its image and a core text
+element, each translated into German, Chinese and Hungarian):
+
+..  list-table::
+    :header-rows: 1
+
+    * - Edit of the default-language element
+      - Versions TYPO3 makes of the translations
+      - What differs from live in them
+    * - A text field (header, body text)
+      - every translation and its file references
+      - nothing
+    * - A shared field (start time)
+      - every translation
+      - the start time
+    * - Move
+      - every translation and its file references
+      - the position (moved along)
+    * - Hide
+      - every translation and its file references
+      - nothing (``hidden`` is not shared)
+    * - Delete
+      - every translation and its file references
+      - deleted along
+
+So TYPO3 changes a translation's content only for a shared field, a move or
+a delete; for everything else it makes copies that equal live.
 
 Since 1.11 the server classifies the workspace once per revision
 (``CompanionClassifier``, inside the cached core scan):
@@ -101,17 +174,20 @@ Since 1.11 the server classifies the workspace once per revision
   example after saving without changes or after its owner was discarded in
   the Workspaces module.
 
-Companions ride on their owner's row as one line per kind, with a chip per
-language:
+Since 1.12 the dropdown names only the companions that change something in
+their translation, on their owner's row, one short line per kind:
 
-- "Translations unchanged: DE ZH HU" — identical copies; a chip opens that
-  translation for editing.
-- "Also applies to the translations (Start time): DE ZH HU" — synced fields,
-  named by their TCA labels; chips edit.
-- "Translations move along: DE ZH HU" and "Translations are deleted along:
+- "Changes in the translations too (Publish Date): ZH HU" — synced fields,
+  named by their TCA labels; a chip opens that translation for editing.
+- "Translations move along: DE ZH HU" and "Translations are deleted too:
   DE ZH HU" — plain codes.
 
-They do not count, they are not rows of their own, and they cannot be
+An **identical** companion — a copy in which nothing differs from live —
+is not named: no line, no chip, no count, and the discard confirmation does
+not mention it. It is still in the ``/items`` payload (kind ``identical``),
+and the server treats it exactly as before.
+
+Companions do not count, they are not rows of their own, and they cannot be
 selected apart from their owner. The server takes them along: publishing,
 requesting review and approving the owner include its companions after
 re-checking them on fresh rows (a translation edited in the meantime is left
@@ -206,9 +282,10 @@ another page, news article or workspace.
 Layouts
 =======
 
-Every editor chooses how the dropdown presents the same list under
-**User Settings → Easy Workspace → Dropdown layout**
-(``webconEasyWorkspaceLayout``). Its first choice, "Site default", follows
+Every editor chooses how the dropdown presents the same list in the
+dropdown's **View** menu or under **User Settings → Easy Workspace →
+Dropdown layout** (``webconEasyWorkspaceLayout``; both write the same
+setting). Its first choice, "Site default", follows
 User TSconfig ``options.webcon_easy_workspace.layout`` (``clarity`` when
 unset; a value no layout answers to falls back to it). Data, counts, selection, publish,
 discard and the cleanup behave the same in all three; colours come from
@@ -220,12 +297,9 @@ Core's tokens, light and dark, and every motion stops under
     ink. Every edit is a small card with a slim bar in its change-type
     colour; the translations line is the card's foot, behind Core's
     translate icon. Selected cards stand raised, an unselected card lies
-    flat and its bar turns grey. Once, a callout explains in plain words why
-    TYPO3 made the copies ("Your translations stay as they are");
-    "Got it" hides it for good — stored in the editor's ``uc`` under
-    ``webconEasyWorkspace.copiesNoteSeen`` through Core's persistent storage
-    (remove that key to show it again). The cleanup discards without a
-    confirmation, since nothing on the website changes.
+    flat and its bar and title step back. Cards draw no shadow of their own:
+    Core's surface and border tokens set them apart. (The callout of 1.11
+    that explained the unchanged copies is gone with the copies' line.)
 
 ``efficiency`` — "Efficient"
     Dense, a mail-client list. The title has line one to itself; with a
@@ -247,8 +321,14 @@ Core's tokens, light and dark, and every motion stops under
     one column; on hover a rail in the change colour slides in at the row's
     edge. The checkbox's description reads the badge, the meta line and the
     translations in order. The cleanup is called "Drafts without changes";
-    the section and each element have their own discard, and both ask first
-    in Core's confirmation dialog.
+    the section and each element have their own discard.
+
+Every layout asks before it discards copies left behind (Core's
+confirmation dialog, ``menu-cleanup.js``): nothing on the website changes,
+but a discard cannot be undone.
+
+..  figure:: Images/dropdown-core-light.png
+    :alt: The dropdown in the "TYPO3 Core" layout, light scheme
 
 The toolbar item loads the three stylesheets after ``toolbar-menu.css``;
 each is scoped to ``.wew-menu[data-wew-layout="<name>"]``, so a layout can be
@@ -269,7 +349,8 @@ move between stops; :kbd:`Space` toggles the checkbox; :kbd:`Enter` on a
 checkbox opens the editor. :kbd:`ArrowRight` steps from a row into its
 actions and its translation chips, and opens a folded section;
 :kbd:`ArrowLeft` steps back and folds the section. :kbd:`Escape` closes the
-split menu, then the dropdown.
+View menu or the split menu, then the dropdown; focus returns to the
+toolbar button.
 
 A row's checkbox is described by its meta line and its translations line,
 which carries the full explanation of the copies as hidden text; the stage
@@ -297,9 +378,10 @@ Styles live under ``Resources/Public/Css/``:
     (``--typo3-dropdown-*``, ``--typo3-surface-*``, ``--typo3-badge-*``,
     ``--typo3-state-*``), so light and dark schemes and site themes apply
     automatically. The toolbar's styles only read ``--wew-*``; the module's
-    selected-row colours come from Core's table tokens.
+    selected-row colours come from Core's table tokens. Since 1.12 the only
+    shadow is Core's flyout shadow on the dropdown and its small menus.
 ``toolbar-menu.css``
-    The shared dropdown: width (460 px, at least 320 px), the viewport's
+    The shared dropdown: width (464 px, at least 320 px), the viewport's
     height below the top bar, the narrow layout below 25 rem (a container
     query), row enter and exit transitions with ``@starting-style``,
     forced-colours and reduced-motion rules. Badges, buttons and checkboxes
@@ -313,10 +395,9 @@ Styles live under ``Resources/Public/Css/``:
 
 Override tokens in your own backend stylesheet, for example
 ``:root { --wew-accent: var(--typo3-state-primary-bg); }``. Colour values
-appear only in ``tokens.css``: Core's tokens, plus the shadow inks for the
-elevation Core has no token for (the scroll edge under the header and
-footer, the raised cards of the "clarity" layout, ``--wew-shadow-*``). No
-file draws a gradient. The outline and the discard tag that the
+appear only in ``tokens.css``, and they are Core's tokens. No file draws a
+gradient or an elevation of its own (1.12 removed the scroll edge under
+the header and footer and the raised cards of the "clarity" layout). The outline and the discard tag that the
 toolbar draws into preview frames (whose documents do not load the backend
 stylesheet) use the backend's primary, success and danger colours, resolved
 in the toolbar's own document and handed over as computed values.

@@ -75,9 +75,10 @@ All keys live below ``options.webcon_easy_workspace``.
     same changes and actions. ``clarity`` ("Clear") explains what goes live,
     ``efficiency`` ("Efficient") is dense and has keyboard shortcuts,
     ``core`` ("TYPO3 Core") follows the backend's own lists. An editor's own
-    choice wins; "Site default" (the setting's first choice, and what an
-    editor who never chose one has) and an unknown value follow this
-    default, then ``clarity``. See :ref:`toolbar-layouts`.
+    choice wins — made in User Settings or in the dropdown's View menu,
+    which writes the same setting; "Site default" (the setting's first
+    choice, and what an editor who never chose one has) and an unknown value
+    follow this default, then ``clarity``. See :ref:`toolbar-layouts`.
 
     ..  code-block:: typoscript
 
@@ -92,7 +93,7 @@ All keys live below ``options.webcon_easy_workspace``.
     badges in the top-right toolbar.
     **Off** by default so the compact toolbar dropdown stays readable;
     editors who want subelement details visible there opt in through their
-    User Settings. Disabling this only hides the details and badges;
+    User Settings or the dropdown's View menu ("Show related records"). Disabling this only hides the details and badges;
     publishing still includes the related records collected by the server.
 
 ..  confval:: showSubelementsInModule

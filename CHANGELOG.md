@@ -2,6 +2,72 @@
 
 All notable changes to Easy Workspace are documented in this file.
 
+## [1.12.0] — unreleased
+
+The dropdown is easier to read and to use, with every feature kept, and it
+no longer names translation copies in which nothing changed.
+
+### Changed
+
+- **Translations TYPO3 only copied are no longer listed.** Saving a
+  default-language element makes TYPO3 version every translation; measured
+  on TYPO3 14.3.12, nothing in those versions differs from live after a
+  text edit or after hiding the element, while a shared field (start time),
+  a move or a delete does reach the translations. The dropdown now names
+  only the latter, in one short line ("Ändert sich auch in den
+  Übersetzungen (Startzeit): ZH HU", "Übersetzungen werden mitverschoben",
+  "Übersetzungen werden mitgelöscht"). An identical copy has no line, no
+  chip, no count, and the discard confirmation does not mention it; the
+  server still takes it along on publish, review and discard, as in 1.11
+  (`DropdownTranslationCopiesTest`). The header sentence no longer counts
+  copies left behind; the cleanup section counts them.
+- **A row says what changed.** Line two starts with the changed fields'
+  labels ("Überschrift, Text", three at most), or "Neu", "Verschoben",
+  "Gelöscht", then "Verborgen" / "Wieder sichtbar", behind a dot in the
+  change colour; then time, author, column and type. `/items` rows carry
+  `changedFields` and `visibilityChanged`.
+- **Row actions** use TYPO3 Core's icons (`actions-open`,
+  `actions-document-history-open`, `actions-eye`, `actions-delete`), have a
+  tooltip and an accessible name each, and appear on hover and keyboard
+  focus with a mouse, always on touch — in all three layouts. The row
+  checkbox is 18 px; the whole row still toggles it.
+- **Header** of two lines: the workspace, its stage, a new **View** menu and
+  refresh; one sentence with the numbers. **Footer**: select-all, then the
+  quiet "Open module" (moved from the header) and "Vorschau", and the
+  publish button with its number, always in view.
+- **Every cleanup discard asks first**, in every layout (Core's
+  confirmation; "Klar" and "Effizient" discarded without a question).
+- **States**: "Auf dieser Seite gibt es nichts zu veröffentlichen" with the
+  way to the module when other pages have changes, else "Alles auf dieser
+  Seite ist live."; the error says what to do ("Erneut versuchen",
+  "Modul öffnen"); loading keeps the height of three rows.
+- **Screen readers** hear the selection count once a run of clicks settles
+  and a changed number of changes after a refresh.
+- **Calmer look**: no shadows of the extension's own (the scroll edges and
+  the raised cards of "Klar" are gone; only Core's flyout shadow remains),
+  no decorative rings in the empty state, a dropdown of 464 px.
+
+### Added
+
+- **View** menu in the header: the layout ("Klar", "Effizient",
+  "TYPO3 Core", each with a hint) and "Zugehörige Datensätze zeigen". It
+  applies at once and stores the editor's User Settings
+  (`webconEasyWorkspaceLayout`, `webconEasyWorkspaceShowSubelementsToolbar`)
+  through Core's persistent storage; a WAI-ARIA menu button with arrow
+  keys, Escape and Tab.
+- `Tests/E2E/gallery.spec.js` captures every layout, scheme and state;
+  `Tests/JavaScript/dropdown-features.test.js` checks every feature by its
+  accessible name in each layout.
+
+### Removed
+
+- The "Klar" layout's explainer callout (it explained the unchanged copies,
+  which are no longer named) and its uc key
+  `webconEasyWorkspace.copiesNoteSeen`; the labels
+  `toolbar.companions.identical`, `toolbar.explainer.*` and
+  `discard.modal.companions.identical`; the tokens `--wew-shadow-ink`,
+  `--wew-shadow-card`, `--wew-shadow-card-hover`, `--wew-shadow-soft`.
+
 ## 1.11.2 — 2026-10-24
 
 - Refresh the jsdom support dependencies and run JavaScript checks on Node 26.12.1 with npm 12.2.1.

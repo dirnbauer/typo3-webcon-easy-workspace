@@ -8,6 +8,39 @@ This extension targets TYPO3 14.3 LTS. The minimum Core version is now
 14.3.6, the security and maintenance release of 11 August 2026. Earlier
 TYPO3 major versions are not supported by this codebase.
 
+Upgrading to 1.12.0
+===================
+
+Flush the caches after the update (labels and JavaScript changed). Nothing
+to migrate; things to know:
+
+- The dropdown names no translation copy in which nothing differs from live
+  (companion kind ``identical``): the line "Translations unchanged: …", its
+  chips and the copies count in the header sentence are gone. Such copies
+  still go live, are sent to review and are discarded with their edit, on
+  the server, as in 1.11. Translations that take over a shared value, move
+  along or are deleted along are still named in one short line.
+- ``/items`` rows carry ``changedFields`` (labels of the changed fields) and
+  ``visibilityChanged``. Line two of a row says what changed in these words.
+- The header has a **View** menu (layout, related records). It writes the
+  existing User Settings ``webconEasyWorkspaceLayout`` and
+  ``webconEasyWorkspaceShowSubelementsToolbar`` through Core's persistent
+  storage. "Open module" moved from the header to the footer.
+- Row actions use Core's icons (``actions-open``,
+  ``actions-document-history-open``, ``actions-eye``, ``actions-delete``)
+  and show on hover and keyboard focus (always on touch), in all layouts.
+- Every layout asks before it discards copies left behind; "Clear" and
+  "Efficient" discarded them without a question before.
+- Removed: the "Clear" layout's explainer callout and its uc key
+  ``webconEasyWorkspace.copiesNoteSeen`` (an editor's stored value is simply
+  no longer read), the labels ``toolbar.companions.identical``,
+  ``toolbar.explainer.*`` and ``discard.modal.companions.identical``, and the
+  tokens ``--wew-shadow-ink``, ``--wew-shadow-card``,
+  ``--wew-shadow-card-hover`` and ``--wew-shadow-soft``. A site stylesheet
+  that used them falls back to no shadow.
+- New JavaScript modules ``menu-cleanup.js`` and ``templates/view-menu.js``
+  (import map, no build step).
+
 Upgrading to 1.11.0
 ===================
 
