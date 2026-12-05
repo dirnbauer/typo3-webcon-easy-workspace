@@ -2,2847 +2,2847 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
   <file id="EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf">
     <unit id="discardTag.title">
-      <segment>
+      <segment state="final">
         <source>Decline the changes</source>
-        <target state="translated">Änderungen verwerfen</target>
+        <target>Änderungen verwerfen</target>
       </segment>
     </unit>
     <unit id="discardTag.subtitle">
-      <segment>
+      <segment state="final">
         <source>Back to the last published version</source>
-        <target state="translated">Zurück zur zuletzt veröffentlichten Version</target>
+        <target>Zurück zur zuletzt veröffentlichten Version</target>
       </segment>
     </unit>
     <unit id="discardTag.title.modified">
-      <segment>
+      <segment state="final">
         <source>Discard unpublished changes for "{title}"?</source>
-        <target state="translated">Unveröffentlichte Änderungen an "{title}" verwerfen?</target>
+        <target>Unveröffentlichte Änderungen an "{title}" verwerfen?</target>
       </segment>
     </unit>
     <unit id="discardTag.subtitle.modified">
-      <segment>
+      <segment state="final">
         <source>Removes the draft and shows the last published version again.</source>
-        <target state="translated">Entfernt den Entwurf und zeigt die zuletzt veröffentlichte Version wieder.</target>
+        <target>Entfernt den Entwurf und zeigt die zuletzt veröffentlichte Version wieder.</target>
       </segment>
     </unit>
     <unit id="discardTag.title.new">
-      <segment>
+      <segment state="final">
         <source>Discard this new unpublished record?</source>
-        <target state="translated">Diesen neuen unveröffentlichten Datensatz verwerfen?</target>
+        <target>Diesen neuen unveröffentlichten Datensatz verwerfen?</target>
       </segment>
     </unit>
     <unit id="discardTag.subtitle.new">
-      <segment>
+      <segment state="final">
         <source>It will be removed from the workspace.</source>
-        <target state="translated">Er wird aus dem Workspace entfernt.</target>
+        <target>Er wird aus dem Workspace entfernt.</target>
       </segment>
     </unit>
     <unit id="discardTag.title.delete">
-      <segment>
+      <segment state="final">
         <source>Cancel the pending deletion?</source>
-        <target state="translated">Vorgemerkte Löschung aufheben?</target>
+        <target>Vorgemerkte Löschung aufheben?</target>
       </segment>
     </unit>
     <unit id="discardTag.subtitle.delete">
-      <segment>
+      <segment state="final">
         <source>The published record remains available.</source>
-        <target state="translated">Der veröffentlichte Datensatz bleibt verfügbar.</target>
+        <target>Der veröffentlichte Datensatz bleibt verfügbar.</target>
       </segment>
     </unit>
     <unit id="discardTag.title.move">
-      <segment>
+      <segment state="final">
         <source>Cancel the pending move?</source>
-        <target state="translated">Vorgemerkte Verschiebung aufheben?</target>
+        <target>Vorgemerkte Verschiebung aufheben?</target>
       </segment>
     </unit>
     <unit id="discardTag.subtitle.move">
-      <segment>
+      <segment state="final">
         <source>The published position remains unchanged.</source>
-        <target state="translated">Die veröffentlichte Position bleibt unverändert.</target>
+        <target>Die veröffentlichte Position bleibt unverändert.</target>
       </segment>
     </unit>
     <unit id="toolbar.title">
-      <segment>
+      <segment state="final">
         <source>Workspace</source>
-        <target state="translated">Workspace</target>
+        <target>Workspace</target>
       </segment>
     </unit>
     <unit id="toolbar.item.title">
-      <segment>
+      <segment state="final">
         <source>Workspace publish</source>
-        <target state="translated">Workspace veröffentlichen</target>
+        <target>Workspace veröffentlichen</target>
       </segment>
     </unit>
     <unit id="toolbar.activeWorkspace">
-      <segment>
+      <segment state="final">
         <source>Active workspace</source>
-        <target state="translated">Aktiver Workspace</target>
+        <target>Aktiver Workspace</target>
       </segment>
     </unit>
     <unit id="toolbar.loading">
-      <segment>
+      <segment state="final">
         <source>Loading changes…</source>
-        <target state="translated">Änderungen werden geladen …</target>
+        <target>Änderungen werden geladen …</target>
       </segment>
     </unit>
     <unit id="toolbar.noContext">
-      <segment>
+      <segment state="final">
         <source>Open a page or a news record to review its changes here. The badge counts the whole workspace.</source>
-        <target state="translated">Öffnen Sie eine Seite oder einen News-Datensatz, um dessen Änderungen hier zu prüfen. Der Zähler umfasst den gesamten Workspace.</target>
+        <target>Öffnen Sie eine Seite oder einen News-Datensatz, um dessen Änderungen hier zu prüfen. Der Zähler umfasst den gesamten Workspace.</target>
       </segment>
     </unit>
     <unit id="toolbar.loadError">
-      <segment>
+      <segment state="final">
         <source>The list could not be loaded.</source>
-        <target state="translated">Die Liste konnte nicht geladen werden.</target>
+        <target>Die Liste konnte nicht geladen werden.</target>
       </segment>
     </unit>
     <unit id="toolbar.column">
-      <segment>
+      <segment state="final">
         <source>Column {number}</source>
-        <target state="translated">Spalte {number}</target>
+        <target>Spalte {number}</target>
       </segment>
     </unit>
     <unit id="toolbar.hidden.title">
-      <segment>
+      <segment state="final">
         <source>Record is hidden and will not show on the live site</source>
-        <target state="translated">Datensatz ist verborgen und wird auf der Live-Seite nicht angezeigt</target>
+        <target>Datensatz ist verborgen und wird auf der Live-Seite nicht angezeigt</target>
       </segment>
     </unit>
     <unit id="toolbar.hidden">
-      <segment>
+      <segment state="final">
         <source>Hidden</source>
-        <target state="translated">Verborgen</target>
+        <target>Verborgen</target>
       </segment>
     </unit>
     <unit id="toolbar.allSelected">
-      <segment>
+      <segment state="final">
         <source>Deselect all</source>
-        <target state="translated">Alle abwählen</target>
+        <target>Alle abwählen</target>
       </segment>
     </unit>
     <unit id="toolbar.someSelected">
-      <segment>
+      <segment state="final">
         <source>Select all</source>
-        <target state="translated">Alle auswählen</target>
+        <target>Alle auswählen</target>
       </segment>
     </unit>
     <unit id="toolbar.selectAll">
-      <segment>
+      <segment state="final">
         <source>Select all</source>
-        <target state="translated">Alle auswählen</target>
+        <target>Alle auswählen</target>
       </segment>
     </unit>
     <unit id="toolbar.deselectAll">
-      <segment>
+      <segment state="final">
         <source>Deselect all</source>
-        <target state="translated">Alle abwählen</target>
+        <target>Alle abwählen</target>
       </segment>
     </unit>
     <unit id="toolbar.selectAllChanges">
-      <segment>
+      <segment state="final">
         <source>Select all changes</source>
-        <target state="translated">Alle Änderungen auswählen</target>
+        <target>Alle Änderungen auswählen</target>
       </segment>
     </unit>
     <unit id="toolbar.deselectAllChanges">
-      <segment>
+      <segment state="final">
         <source>Deselect all changes</source>
-        <target state="translated">Alle Änderungen abwählen</target>
+        <target>Alle Änderungen abwählen</target>
       </segment>
     </unit>
     <unit id="toolbar.selected">
-      <segment>
+      <segment state="final">
         <source>selected</source>
-        <target state="translated">ausgewählt</target>
+        <target>ausgewählt</target>
       </segment>
     </unit>
     <unit id="toolbar.selectedOf">
-      <segment>
+      <segment state="final">
         <source>{selected} of {total}</source>
-        <target state="translated">{selected} von {total}</target>
+        <target>{selected} von {total}</target>
       </segment>
     </unit>
     <unit id="toolbar.of">
-      <segment>
+      <segment state="final">
         <source>of</source>
-        <target state="translated">von</target>
+        <target>von</target>
       </segment>
     </unit>
     <unit id="toolbar.publishing">
-      <segment>
+      <segment state="final">
         <source>Publishing…</source>
-        <target state="translated">Wird veröffentlicht …</target>
+        <target>Wird veröffentlicht …</target>
       </segment>
     </unit>
     <unit id="toolbar.publishToLive">
-      <segment>
+      <segment state="final">
         <source>Publish to live</source>
-        <target state="translated">Live veröffentlichen</target>
+        <target>Live veröffentlichen</target>
       </segment>
     </unit>
     <unit id="approval.publishSelected">
-      <segment>
+      <segment state="final">
         <source>Approve and publish selected</source>
-        <target state="translated">Auswahl freigeben und veröffentlichen</target>
+        <target>Auswahl freigeben und veröffentlichen</target>
       </segment>
     </unit>
     <unit id="review.requestSelected">
-      <segment>
+      <segment state="final">
         <source>Mark for review</source>
-        <target state="translated">Zur Prüfung markieren</target>
+        <target>Zur Prüfung markieren</target>
       </segment>
     </unit>
     <unit id="toolbar.badge.pendingHere">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# pending change on this page} other {# pending changes on this page}}</source>
-        <target state="translated">{count, plural, one {# ausstehende Änderung auf dieser Seite} other {# ausstehende Änderungen auf dieser Seite}}</target>
+        <target>{count, plural, one {# ausstehende Änderung auf dieser Seite} other {# ausstehende Änderungen auf dieser Seite}}</target>
       </segment>
     </unit>
     <unit id="toolbar.badge.pending">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# pending workspace change} other {# pending workspace changes}}</source>
-        <target state="translated">{count, plural, one {# ausstehende Workspace-Änderung} other {# ausstehende Workspace-Änderungen}}</target>
+        <target>{count, plural, one {# ausstehende Workspace-Änderung} other {# ausstehende Workspace-Änderungen}}</target>
       </segment>
     </unit>
     <unit id="module.title">
-      <segment>
+      <segment state="final">
         <source>Easy Workspace</source>
-        <target state="translated">Easy Workspace</target>
+        <target>Easy Workspace</target>
       </segment>
     </unit>
     <unit id="module.description">
-      <segment>
+      <segment state="final">
         <source>Review and publish the current page's workspace changes with their related records.</source>
-        <target state="translated">Workspace-Änderungen der aktuellen Seite mit zugehörigen Datensätzen prüfen und veröffentlichen.</target>
+        <target>Workspace-Änderungen der aktuellen Seite mit zugehörigen Datensätzen prüfen und veröffentlichen.</target>
       </segment>
     </unit>
     <unit id="module.pending">
-      <segment>
+      <segment state="final">
         <source>pending</source>
-        <target state="translated">ausstehend</target>
+        <target>ausstehend</target>
       </segment>
     </unit>
     <unit id="module.disabledBySettings">
-      <segment>
+      <segment state="final">
         <source>Easy Workspace is disabled in your user settings or by administrator configuration.</source>
-        <target state="translated">Easy Workspace ist in Ihren Benutzereinstellungen oder durch die Administrationskonfiguration deaktiviert.</target>
+        <target>Easy Workspace ist in Ihren Benutzereinstellungen oder durch die Administrationskonfiguration deaktiviert.</target>
       </segment>
     </unit>
     <unit id="module.liveWorkspace">
-      <segment>
+      <segment state="final">
         <source>Switch to a workspace to use Easy Workspace.</source>
-        <target state="translated">Wechseln Sie in einen Workspace, um Easy Workspace zu verwenden.</target>
+        <target>Wechseln Sie in einen Workspace, um Easy Workspace zu verwenden.</target>
       </segment>
     </unit>
     <unit id="module.section.pending">
-      <segment>
+      <segment state="final">
         <source>Review queue</source>
-        <target state="translated">Freigabeprüfung</target>
+        <target>Freigabeprüfung</target>
       </segment>
     </unit>
     <unit id="module.section.all">
-      <segment>
+      <segment state="final">
         <source>All records</source>
-        <target state="translated">Alle Datensätze</target>
+        <target>Alle Datensätze</target>
       </segment>
     </unit>
     <unit id="module.section.testsDiagnostics">
-      <segment>
+      <segment state="final">
         <source>Checks and diagnostics</source>
-        <target state="translated">Prüfungen und Diagnose</target>
+        <target>Prüfungen und Diagnose</target>
       </segment>
     </unit>
     <unit id="module.kpi.openChanges">
-      <segment>
+      <segment state="final">
         <source>Ready to publish</source>
-        <target state="translated">Zur Veröffentlichung bereit</target>
+        <target>Zur Veröffentlichung bereit</target>
       </segment>
     </unit>
     <unit id="module.kpi.contentElements">
-      <segment>
+      <segment state="final">
         <source>Content element count</source>
-        <target state="translated">Anzahl Inhaltselemente</target>
+        <target>Anzahl Inhaltselemente</target>
       </segment>
     </unit>
     <unit id="module.kpi.contentElements.hint">
-      <segment>
+      <segment state="final">
         <source>Elements on this page.</source>
-        <target state="translated">Elemente auf dieser Seite.</target>
+        <target>Elemente auf dieser Seite.</target>
       </segment>
     </unit>
     <unit id="module.kpi.lastChanged">
-      <segment>
+      <segment state="final">
         <source>Last changed on page</source>
-        <target state="translated">Zuletzt geändert auf der Seite</target>
+        <target>Zuletzt geändert auf der Seite</target>
       </segment>
     </unit>
     <unit id="module.kpi.lastChanged.hint">
-      <segment>
+      <segment state="final">
         <source>Newest workspace change in this queue.</source>
-        <target state="translated">Neueste Workspace-Änderung in dieser Liste.</target>
+        <target>Neueste Workspace-Änderung in dieser Liste.</target>
       </segment>
     </unit>
     <unit id="module.kpi.affectedTables">
-      <segment>
+      <segment state="final">
         <source>Affected tables</source>
-        <target state="translated">Betroffene Tabellen</target>
+        <target>Betroffene Tabellen</target>
       </segment>
     </unit>
     <unit id="module.kpi.affectedTables.hint">
-      <segment>
+      <segment state="final">
         <source>Tables with publishable workspace changes.</source>
-        <target state="translated">Tabellen mit veröffentlichbaren Workspace-Änderungen.</target>
+        <target>Tabellen mit veröffentlichbaren Workspace-Änderungen.</target>
       </segment>
     </unit>
     <unit id="module.kpi.recordsInScope">
-      <segment>
+      <segment state="final">
         <source>Records in scope</source>
-        <target state="translated">Datensätze im Prüfbereich</target>
+        <target>Datensätze im Prüfbereich</target>
       </segment>
     </unit>
     <unit id="module.kpi.recordsInScope.hint">
-      <segment>
+      <segment state="final">
         <source>Records checked on this page.</source>
-        <target state="translated">Geprüfte Datensätze auf dieser Seite.</target>
+        <target>Geprüfte Datensätze auf dieser Seite.</target>
       </segment>
     </unit>
     <unit id="module.pending.subtitle">
-      <segment>
+      <segment state="final">
         <source>Chief editors can preview, compare and approve selected workspace changes before they go live.</source>
-        <target state="translated">Chefredakteure können ausgewählte Workspace-Änderungen ansehen, vergleichen und freigeben, bevor sie live gehen.</target>
+        <target>Chefredakteure können ausgewählte Workspace-Änderungen ansehen, vergleichen und freigeben, bevor sie live gehen.</target>
       </segment>
     </unit>
     <unit id="module.pending.empty">
-      <segment>
+      <segment state="final">
         <source>Nothing to publish on this page</source>
-        <target state="translated">Auf dieser Seite gibt es nichts zu veröffentlichen</target>
+        <target>Auf dieser Seite gibt es nichts zu veröffentlichen</target>
       </segment>
     </unit>
     <unit id="module.pending.emptyHint">
-      <segment>
+      <segment state="final">
         <source>Everything on this page is live. New edits appear here.</source>
-        <target state="translated">Alles auf dieser Seite ist live. Neue Bearbeitungen erscheinen hier.</target>
+        <target>Alles auf dieser Seite ist live. Neue Bearbeitungen erscheinen hier.</target>
       </segment>
     </unit>
     <unit id="module.all.subtitle">
-      <segment>
+      <segment state="final">
         <source>Review every record on this page with its workspace state, changes and quick actions.</source>
-        <target state="translated">Prüfe alle Datensätze dieser Seite mit Workspace-Status, Änderungen und Schnellaktionen.</target>
+        <target>Prüfe alle Datensätze dieser Seite mit Workspace-Status, Änderungen und Schnellaktionen.</target>
       </segment>
     </unit>
     <unit id="module.all.empty">
-      <segment>
+      <segment state="final">
         <source>This page has no records yet.</source>
-        <target state="translated">Diese Seite enthält noch keine Datensätze.</target>
+        <target>Diese Seite enthält noch keine Datensätze.</target>
       </segment>
     </unit>
     <unit id="module.all.emptyHint">
-      <segment>
+      <segment state="final">
         <source>Add content elements to populate this list.</source>
-        <target state="translated">Fügen Sie Inhaltselemente hinzu, um diese Liste zu füllen.</target>
+        <target>Fügen Sie Inhaltselemente hinzu, um diese Liste zu füllen.</target>
       </segment>
     </unit>
     <unit id="module.testsDiagnostics.subtitle">
-      <segment>
+      <segment state="final">
         <source>Check workspace health, inspect database issues, and review what needs attention before publishing.</source>
-        <target state="translated">Workspace-Status prüfen, Datenbankprobleme erkennen und vor der Veröffentlichung prüfen, was Aufmerksamkeit braucht.</target>
+        <target>Workspace-Status prüfen, Datenbankprobleme erkennen und vor der Veröffentlichung prüfen, was Aufmerksamkeit braucht.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.subtitle">
-      <segment>
+      <segment state="final">
         <source>Find broken, stalled, or risky workspace records that need closer review.</source>
-        <target state="translated">Kaputte, blockierte oder riskante Workspace-Datensätze finden, die genauer geprüft werden müssen.</target>
+        <target>Kaputte, blockierte oder riskante Workspace-Datensätze finden, die genauer geprüft werden müssen.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.total">
-      <segment>
+      <segment state="final">
         <source>Detected issues</source>
-        <target state="translated">Gefundene Probleme</target>
+        <target>Gefundene Probleme</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.total.hint">
-      <segment>
+      <segment state="final">
         <source>Automatic database checks for the active workspace.</source>
-        <target state="translated">Automatische Datenbankprüfungen für den aktiven Workspace.</target>
+        <target>Automatische Datenbankprüfungen für den aktiven Workspace.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.critical">
-      <segment>
+      <segment state="final">
         <source>Critical</source>
-        <target state="translated">Kritisch</target>
+        <target>Kritisch</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.critical.hint">
-      <segment>
+      <segment state="final">
         <source>Likely blocks publishing or breaks overlay behavior.</source>
-        <target state="translated">Blockiert wahrscheinlich das Veröffentlichen oder stört das Overlay-Verhalten.</target>
+        <target>Blockiert wahrscheinlich das Veröffentlichen oder stört das Overlay-Verhalten.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.warning">
-      <segment>
+      <segment state="final">
         <source>Warnings</source>
-        <target state="translated">Warnungen</target>
+        <target>Warnungen</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.warning.hint">
-      <segment>
+      <segment state="final">
         <source>Needs review before publishing or cleanup.</source>
-        <target state="translated">Vor Veröffentlichung oder Bereinigung prüfen.</target>
+        <target>Vor Veröffentlichung oder Bereinigung prüfen.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.records">
-      <segment>
+      <segment state="final">
         <source>Workspace records checked</source>
-        <target state="translated">Geprüfte Workspace-Datensätze</target>
+        <target>Geprüfte Workspace-Datensätze</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.records.hint">
-      <segment>
+      <segment state="final">
         <source>{activeTables} of {tables} workspace-aware tables contain rows in this workspace.</source>
-        <target state="translated">{activeTables} von {tables} workspace-fähigen Tabellen enthalten Datensätze in diesem Workspace.</target>
+        <target>{activeTables} von {tables} workspace-fähigen Tabellen enthalten Datensätze in diesem Workspace.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.detected">
-      <segment>
+      <segment state="final">
         <source>Issues needing attention</source>
-        <target state="translated">Probleme mit Handlungsbedarf</target>
+        <target>Probleme mit Handlungsbedarf</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.column.problem">
-      <segment>
+      <segment state="final">
         <source>Problem</source>
-        <target state="translated">Problem</target>
+        <target>Problem</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.column.record">
-      <segment>
+      <segment state="final">
         <source>Record</source>
-        <target state="translated">Datensatz</target>
+        <target>Datensatz</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.column.solve">
-      <segment>
+      <segment state="final">
         <source>Next step</source>
-        <target state="translated">Nächster Schritt</target>
+        <target>Nächster Schritt</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.sql">
-      <segment>
+      <segment state="final">
         <source>Inspection SQL</source>
-        <target state="translated">Prüf-SQL</target>
+        <target>Prüf-SQL</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.empty">
-      <segment>
+      <segment state="final">
         <source>No broken workspace records found.</source>
-        <target state="translated">Keine kaputten Workspace-Datensätze gefunden.</target>
+        <target>Keine kaputten Workspace-Datensätze gefunden.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.emptyHint">
-      <segment>
+      <segment state="final">
         <source>The automatic checks are clean. Review the manual-only risks below if behavior is still wrong.</source>
-        <target state="translated">Die automatischen Prüfungen sind sauber. Prüfen Sie die manuellen Risiken unten, wenn das Verhalten trotzdem falsch ist.</target>
+        <target>Die automatischen Prüfungen sind sauber. Prüfen Sie die manuellen Risiken unten, wenn das Verhalten trotzdem falsch ist.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual">
-      <segment>
+      <segment state="final">
         <source>Manual checks</source>
-        <target state="translated">Manuelle Prüfungen</target>
+        <target>Manuelle Prüfungen</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.severity.critical">
-      <segment>
+      <segment state="final">
         <source>Critical</source>
-        <target state="translated">Kritisch</target>
+        <target>Kritisch</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.severity.warning">
-      <segment>
+      <segment state="final">
         <source>Warning</source>
-        <target state="translated">Warnung</target>
+        <target>Warnung</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.severity.info">
-      <segment>
+      <segment state="final">
         <source>Information</source>
-        <target state="translated">Information</target>
+        <target>Information</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.record.workspaceId">
-      <segment>
+      <segment state="final">
         <source>Workspace #{workspaceId}</source>
-        <target state="translated">Workspace #{workspaceId}</target>
+        <target>Workspace #{workspaceId}</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.record.workspaceUid">
-      <segment>
+      <segment state="final">
         <source>WS ID #{uid}</source>
-        <target state="translated">WS-ID #{uid}</target>
+        <target>WS-ID #{uid}</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.record.liveUid">
-      <segment>
+      <segment state="final">
         <source>Live ID #{uid}</source>
-        <target state="translated">Live-ID #{uid}</target>
+        <target>Live-ID #{uid}</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.record.pid">
-      <segment>
+      <segment state="final">
         <source>Page ID #{pid}</source>
-        <target state="translated">Seiten-ID #{pid}</target>
+        <target>Seiten-ID #{pid}</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.detail.parentContentElementUid">
-      <segment>
+      <segment state="final">
         <source>parent tt_content uid {parentUid}</source>
-        <target state="translated">übergeordnete tt_content-UID {parentUid}</target>
+        <target>übergeordnete tt_content-UID {parentUid}</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.detail.ownerField">
-      <segment>
+      <segment state="final">
         <source>{ownerTable}:{ownerUid} field {fieldName}</source>
-        <target state="translated">{ownerTable}:{ownerUid} Feld {fieldName}</target>
+        <target>{ownerTable}:{ownerUid} Feld {fieldName}</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.liveRowVersionFields.title">
-      <segment>
+      <segment state="final">
         <source>Live record carries workspace version fields.</source>
-        <target state="translated">Live-Datensatz enthält Workspace-Versionsfelder.</target>
+        <target>Live-Datensatz enthält Workspace-Versionsfelder.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.liveRowVersionFields.impact">
-      <segment>
+      <segment state="final">
         <source>TYPO3 may treat a live row as a versioned row or skip it in workspace overlays.</source>
-        <target state="translated">TYPO3 kann einen Live-Datensatz als versionierten Datensatz behandeln oder ihn in Workspace-Overlays überspringen.</target>
+        <target>TYPO3 kann einen Live-Datensatz als versionierten Datensatz behandeln oder ihn in Workspace-Overlays überspringen.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.liveRowVersionFields.solve">
-      <segment>
+      <segment state="final">
         <source>Inspect the row and reset t3ver_oid=0 and t3ver_state=0 only after confirming that it is the real live record.</source>
-        <target state="translated">Prüfen Sie den Datensatz und setzen Sie t3ver_oid=0 und t3ver_state=0 erst zurück, nachdem bestätigt wurde, dass es der echte Live-Datensatz ist.</target>
+        <target>Prüfen Sie den Datensatz und setzen Sie t3ver_oid=0 und t3ver_state=0 erst zurück, nachdem bestätigt wurde, dass es der echte Live-Datensatz ist.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.unsupportedVersionState.title">
-      <segment>
+      <segment state="final">
         <source>Workspace row uses an unsupported t3ver_state.</source>
-        <target state="translated">Workspace-Datensatz verwendet einen nicht unterstützten t3ver_state.</target>
+        <target>Workspace-Datensatz verwendet einen nicht unterstützten t3ver_state.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.unsupportedVersionState.impact">
-      <segment>
+      <segment state="final">
         <source>Publish, discard, and preview logic only support TYPO3 v14 states 0, 1, 2, and 4.</source>
-        <target state="translated">Veröffentlichen, Verwerfen und Vorschau unterstützen nur die TYPO3-v14-Statuswerte 0, 1, 2 und 4.</target>
+        <target>Veröffentlichen, Verwerfen und Vorschau unterstützen nur die TYPO3-v14-Statuswerte 0, 1, 2 und 4.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.unsupportedVersionState.solve">
-      <segment>
+      <segment state="final">
         <source>Decide whether this is a modified, new, delete-placeholder, or move-placeholder row; then fix t3ver_state or discard the row through DataHandler.</source>
-        <target state="translated">Entscheiden Sie, ob dies ein geänderter, neuer, Lösch-Platzhalter- oder Verschiebe-Platzhalter-Datensatz ist; korrigieren Sie anschließend t3ver_state oder verwerfen Sie den Datensatz über DataHandler.</target>
+        <target>Entscheiden Sie, ob dies ein geänderter, neuer, Lösch-Platzhalter- oder Verschiebe-Platzhalter-Datensatz ist; korrigieren Sie anschließend t3ver_state oder verwerfen Sie den Datensatz über DataHandler.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.workspaceRowWithoutLiveIdentity.title">
-      <segment>
+      <segment state="final">
         <source>Workspace row has no live identity but is not marked as new.</source>
-        <target state="translated">Workspace-Datensatz hat keine Live-Identität, ist aber nicht als neu markiert.</target>
+        <target>Workspace-Datensatz hat keine Live-Identität, ist aber nicht als neu markiert.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.workspaceRowWithoutLiveIdentity.impact">
-      <segment>
+      <segment state="final">
         <source>DataHandler cannot know whether to publish this as a new record or swap an existing live record.</source>
-        <target state="translated">DataHandler kann nicht erkennen, ob dieser Datensatz als neuer Datensatz veröffentlicht oder mit einem bestehenden Live-Datensatz getauscht werden soll.</target>
+        <target>DataHandler kann nicht erkennen, ob dieser Datensatz als neuer Datensatz veröffentlicht oder mit einem bestehenden Live-Datensatz getauscht werden soll.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.workspaceRowWithoutLiveIdentity.solve">
-      <segment>
+      <segment state="final">
         <source>If it is a workspace-only new record, set t3ver_state=1 through a controlled repair. Otherwise reconnect t3ver_oid to the live uid or discard the broken workspace row.</source>
-        <target state="translated">Wenn es ein nur im Workspace neuer Datensatz ist, setzen Sie t3ver_state=1 über eine kontrollierte Reparatur. Andernfalls verbinden Sie t3ver_oid wieder mit der Live-UID oder verwerfen den fehlerhaften Workspace-Datensatz.</target>
+        <target>Wenn es ein nur im Workspace neuer Datensatz ist, setzen Sie t3ver_state=1 über eine kontrollierte Reparatur. Andernfalls verbinden Sie t3ver_oid wieder mit der Live-UID oder verwerfen den fehlerhaften Workspace-Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.orphanWorkspaceVersion.title">
-      <segment>
+      <segment state="final">
         <source>Workspace row points to a missing live record.</source>
-        <target state="translated">Workspace-Datensatz verweist auf einen fehlenden Live-Datensatz.</target>
+        <target>Workspace-Datensatz verweist auf einen fehlenden Live-Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.orphanWorkspaceVersion.impact">
-      <segment>
+      <segment state="final">
         <source>Publish cannot swap into a live row that no longer exists; preview overlays may also silently lose the record.</source>
-        <target state="translated">Veröffentlichen kann nicht in einen nicht mehr vorhandenen Live-Datensatz tauschen; Vorschau-Overlays können den Datensatz außerdem still verlieren.</target>
+        <target>Veröffentlichen kann nicht in einen nicht mehr vorhandenen Live-Datensatz tauschen; Vorschau-Overlays können den Datensatz außerdem still verlieren.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.orphanWorkspaceVersion.solve">
-      <segment>
+      <segment state="final">
         <source>Restore the live row from backup, reconnect t3ver_oid to the correct live uid, or discard the workspace row with DataHandler after editorial review.</source>
-        <target state="translated">Stellen Sie den Live-Datensatz aus einem Backup wieder her, verbinden Sie t3ver_oid mit der korrekten Live-UID oder verwerfen Sie den Workspace-Datensatz nach redaktioneller Prüfung mit DataHandler.</target>
+        <target>Stellen Sie den Live-Datensatz aus einem Backup wieder her, verbinden Sie t3ver_oid mit der korrekten Live-UID oder verwerfen Sie den Workspace-Datensatz nach redaktioneller Prüfung mit DataHandler.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.duplicateWorkspaceVersion.title">
-      <segment>
+      <segment state="final">
         <source>Multiple workspace rows point to the same live record.</source>
-        <target state="translated">Mehrere Workspace-Datensätze verweisen auf denselben Live-Datensatz.</target>
+        <target>Mehrere Workspace-Datensätze verweisen auf denselben Live-Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.duplicateWorkspaceVersion.impact">
-      <segment>
+      <segment state="final">
         <source>The overlay can pick a different row than the editor expects; publishing one row may leave another stale row behind.</source>
-        <target state="translated">Das Overlay kann einen anderen Datensatz wählen als von der Redaktion erwartet; beim Veröffentlichen eines Datensatzes kann ein weiterer veralteter Datensatz zurückbleiben.</target>
+        <target>Das Overlay kann einen anderen Datensatz wählen als von der Redaktion erwartet; beim Veröffentlichen eines Datensatzes kann ein weiterer veralteter Datensatz zurückbleiben.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.duplicateWorkspaceVersion.solve">
-      <segment>
+      <segment state="final">
         <source>Compare the listed workspace rows, keep the newest intended version, and discard or merge the others through DataHandler.</source>
-        <target state="translated">Vergleichen Sie die aufgelisteten Workspace-Datensätze, behalten Sie die neueste beabsichtigte Version und verwerfen oder führen Sie die anderen über DataHandler zusammen.</target>
+        <target>Vergleichen Sie die aufgelisteten Workspace-Datensätze, behalten Sie die neueste beabsichtigte Version und verwerfen oder führen Sie die anderen über DataHandler zusammen.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.inlineChildMissingParent.title">
-      <segment>
+      <segment state="final">
         <source>Inline child row points to a missing parent content element.</source>
-        <target state="translated">Inline-Kinddatensatz verweist auf ein fehlendes übergeordnetes Inhaltselement.</target>
+        <target>Inline-Kinddatensatz verweist auf ein fehlendes übergeordnetes Inhaltselement.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.inlineChildMissingParent.impact">
-      <segment>
+      <segment state="final">
         <source>The child can remain publishable in the database but invisible in page-scoped review screens.</source>
-        <target state="translated">Der Kinddatensatz kann in der Datenbank veröffentlichbar bleiben, aber in seitenbezogenen Prüfoberflächen unsichtbar sein.</target>
+        <target>Der Kinddatensatz kann in der Datenbank veröffentlichbar bleiben, aber in seitenbezogenen Prüfoberflächen unsichtbar sein.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.inlineChildMissingParent.solve">
-      <segment>
+      <segment state="final">
         <source>Restore or identify the intended parent content element, update foreign_table_parent_uid, or discard the orphan child row.</source>
-        <target state="translated">Stellen Sie das vorgesehene übergeordnete Inhaltselement wieder her oder identifizieren Sie es, aktualisieren Sie foreign_table_parent_uid oder verwerfen Sie den verwaisten Kinddatensatz.</target>
+        <target>Stellen Sie das vorgesehene übergeordnete Inhaltselement wieder her oder identifizieren Sie es, aktualisieren Sie foreign_table_parent_uid oder verwerfen Sie den verwaisten Kinddatensatz.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.fileReferenceMissingOwner.title">
-      <segment>
+      <segment state="final">
         <source>Workspace file reference points to a missing owner record.</source>
-        <target state="translated">Workspace-Dateireferenz verweist auf einen fehlenden Besitzer-Datensatz.</target>
+        <target>Workspace-Dateireferenz verweist auf einen fehlenden Besitzer-Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.fileReferenceMissingOwner.impact">
-      <segment>
+      <segment state="final">
         <source>The reference can appear in the publish list but cannot be applied cleanly because the owning page or content record is gone.</source>
-        <target state="translated">Die Referenz kann in der Veröffentlichungsliste erscheinen, aber nicht sauber angewendet werden, weil die besitzende Seite oder der besitzende Inhaltsdatensatz fehlt.</target>
+        <target>Die Referenz kann in der Veröffentlichungsliste erscheinen, aber nicht sauber angewendet werden, weil die besitzende Seite oder der besitzende Inhaltsdatensatz fehlt.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.fileReferenceMissingOwner.solve">
-      <segment>
+      <segment state="final">
         <source>Restore the owner record, reconnect uid_foreign to the intended owner, or discard the orphan file reference through DataHandler.</source>
-        <target state="translated">Stellen Sie den Besitzer-Datensatz wieder her, verbinden Sie uid_foreign wieder mit dem vorgesehenen Besitzer oder verwerfen Sie die verwaiste Dateireferenz über DataHandler.</target>
+        <target>Stellen Sie den Besitzer-Datensatz wieder her, verbinden Sie uid_foreign wieder mit dem vorgesehenen Besitzer oder verwerfen Sie die verwaiste Dateireferenz über DataHandler.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.overwrittenFalFiles.title">
-      <segment>
+      <segment state="final">
         <source>Overwritten FAL files</source>
-        <target state="translated">Überschriebene FAL-Dateien</target>
+        <target>Überschriebene FAL-Dateien</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.overwrittenFalFiles.risk">
-      <segment>
+      <segment state="final">
         <source>TYPO3 workspaces version file references, not the physical file in storage. A replaced file can leak into live immediately.</source>
-        <target state="translated">TYPO3-Workspaces versionieren Dateireferenzen, nicht die physische Datei im Speicher. Eine ersetzte Datei kann sofort live sichtbar werden.</target>
+        <target>TYPO3-Workspaces versionieren Dateireferenzen, nicht die physische Datei im Speicher. Eine ersetzte Datei kann sofort live sichtbar werden.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.overwrittenFalFiles.solve">
-      <segment>
+      <segment state="final">
         <source>Upload a new filename, restore the old file from backup if needed, and replace references through DataHandler instead of overwriting in place.</source>
-        <target state="translated">Laden Sie einen neuen Dateinamen hoch, stellen Sie die alte Datei bei Bedarf aus dem Backup wieder her und ersetzen Sie Referenzen über DataHandler, statt Dateien direkt zu überschreiben.</target>
+        <target>Laden Sie einen neuen Dateinamen hoch, stellen Sie die alte Datei bei Bedarf aus dem Backup wieder her und ersetzen Sie Referenzen über DataHandler, statt Dateien direkt zu überschreiben.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.folderFileCollectionDrift.title">
-      <segment>
+      <segment state="final">
         <source>Folder-based file collection drift</source>
-        <target state="translated">Abweichungen bei ordnerbasierten Dateisammlungen</target>
+        <target>Abweichungen bei ordnerbasierten Dateisammlungen</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.folderFileCollectionDrift.risk">
-      <segment>
+      <segment state="final">
         <source>Folder collections resolve live folder contents at runtime; there is no workspace relation row to scan.</source>
-        <target state="translated">Ordnersammlungen lösen Live-Ordnerinhalte zur Laufzeit auf; es gibt keinen Workspace-Relationsdatensatz, der geprüft werden kann.</target>
+        <target>Ordnersammlungen lösen Live-Ordnerinhalte zur Laufzeit auf; es gibt keinen Workspace-Relationsdatensatz, der geprüft werden kann.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.folderFileCollectionDrift.solve">
-      <segment>
+      <segment state="final">
         <source>Use static file collections for workspace-controlled lists, or use separate folders per change set and clean old folders after publish.</source>
-        <target state="translated">Verwenden Sie statische Dateisammlungen für workspace-gesteuerte Listen oder separate Ordner pro Änderungssatz und bereinigen Sie alte Ordner nach der Veröffentlichung.</target>
+        <target>Verwenden Sie statische Dateisammlungen für workspace-gesteuerte Listen oder separate Ordner pro Änderungssatz und bereinigen Sie alte Ordner nach der Veröffentlichung.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.externalCacheIndexDrift.title">
-      <segment>
+      <segment state="final">
         <source>External cache or index drift</source>
-        <target state="translated">Abweichungen in externen Caches oder Indizes</target>
+        <target>Abweichungen in externen Caches oder Indizes</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.externalCacheIndexDrift.risk">
-      <segment>
+      <segment state="final">
         <source>Search indexes, CDN caches, and rendered HTML caches can serve old or premature content even after workspace records are correct.</source>
-        <target state="translated">Suchindizes, CDN-Caches und gerenderte HTML-Caches können alte oder vorzeitig veröffentlichte Inhalte ausliefern, auch wenn die Workspace-Datensätze korrekt sind.</target>
+        <target>Suchindizes, CDN-Caches und gerenderte HTML-Caches können alte oder vorzeitig veröffentlichte Inhalte ausliefern, auch wenn die Workspace-Datensätze korrekt sind.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.externalCacheIndexDrift.solve">
-      <segment>
+      <segment state="final">
         <source>Rebuild affected indexes, flush page/CDN caches, and compare rendered preview/live output after the database diagnostics are clean.</source>
-        <target state="translated">Erstellen Sie betroffene Indizes neu, leeren Sie Seiten- und CDN-Caches und vergleichen Sie die gerenderte Vorschau- und Live-Ausgabe, nachdem die Datenbankdiagnose sauber ist.</target>
+        <target>Erstellen Sie betroffene Indizes neu, leeren Sie Seiten- und CDN-Caches und vergleichen Sie die gerenderte Vorschau- und Live-Ausgabe, nachdem die Datenbankdiagnose sauber ist.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.editorIntentConflicts.title">
-      <segment>
+      <segment state="final">
         <source>Editor intent conflicts</source>
-        <target state="translated">Konflikte mit redaktioneller Absicht</target>
+        <target>Konflikte mit redaktioneller Absicht</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.editorIntentConflicts.risk">
-      <segment>
+      <segment state="final">
         <source>A scanner can find duplicate or stale rows, but it cannot know which draft text, media, or relation is editorially correct.</source>
-        <target state="translated">Ein Scanner kann doppelte oder veraltete Datensätze finden, aber nicht wissen, welcher Entwurfstext, welches Medium oder welche Relation redaktionell korrekt ist.</target>
+        <target>Ein Scanner kann doppelte oder veraltete Datensätze finden, aber nicht wissen, welcher Entwurfstext, welches Medium oder welche Relation redaktionell korrekt ist.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.editorIntentConflicts.solve">
-      <segment>
+      <segment state="final">
         <source>Open the row history, compare changed fields with the editor, then publish, discard, or repair only the chosen record.</source>
-        <target state="translated">Öffnen Sie den Datensatzverlauf, vergleichen Sie geänderte Felder mit der Redaktion und veröffentlichen, verwerfen oder reparieren Sie anschließend nur den gewählten Datensatz.</target>
+        <target>Öffnen Sie den Datensatzverlauf, vergleichen Sie geänderte Felder mit der Redaktion und veröffentlichen, verwerfen oder reparieren Sie anschließend nur den gewählten Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.title">
-      <segment>
+      <segment state="final">
         <source>Health checks</source>
-        <target state="translated">Statusprüfungen</target>
+        <target>Statusprüfungen</target>
       </segment>
     </unit>
     <unit id="module.testing.subtitle">
-      <segment>
+      <segment state="final">
         <source>Grouped checks show the current workspace status and suggested next steps.</source>
-        <target state="translated">Gruppierte Prüfungen zeigen den aktuellen Workspace-Status und empfohlene nächste Schritte.</target>
+        <target>Gruppierte Prüfungen zeigen den aktuellen Workspace-Status und empfohlene nächste Schritte.</target>
       </segment>
     </unit>
     <unit id="module.testing.summary.statusCount">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# check} other {# checks}}</source>
-        <target state="translated">{count, plural, one {# Prüfung} other {# Prüfungen}}</target>
+        <target>{count, plural, one {# Prüfung} other {# Prüfungen}}</target>
       </segment>
     </unit>
     <unit id="module.testing.summary.issueCount">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# needs review} other {# need review}}</source>
-        <target state="translated">{count, plural, one {# muss geprüft werden} other {# müssen geprüft werden}}</target>
+        <target>{count, plural, one {# muss geprüft werden} other {# müssen geprüft werden}}</target>
       </segment>
     </unit>
     <unit id="module.testing.group.statusCount">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# item} other {# items}}</source>
-        <target state="translated">{count, plural, one {# Eintrag} other {# Einträge}}</target>
+        <target>{count, plural, one {# Eintrag} other {# Einträge}}</target>
       </segment>
     </unit>
     <unit id="module.testing.solve">
-      <segment>
+      <segment state="final">
         <source>Next step</source>
-        <target state="translated">Nächster Schritt</target>
+        <target>Nächster Schritt</target>
       </segment>
     </unit>
     <unit id="module.testing.severity.ok">
-      <segment>
+      <segment state="final">
         <source>OK</source>
-        <target state="translated">OK</target>
+        <target>OK</target>
       </segment>
     </unit>
     <unit id="module.testing.severity.warning">
-      <segment>
+      <segment state="final">
         <source>Warning</source>
-        <target state="translated">Warnung</target>
+        <target>Warnung</target>
       </segment>
     </unit>
     <unit id="module.testing.severity.error">
-      <segment>
+      <segment state="final">
         <source>Error</source>
-        <target state="translated">Fehler</target>
+        <target>Fehler</target>
       </segment>
     </unit>
     <unit id="module.testing.severity.info">
-      <segment>
+      <segment state="final">
         <source>Info</source>
-        <target state="translated">Info</target>
+        <target>Info</target>
       </segment>
     </unit>
     <unit id="module.testing.severity.notice">
-      <segment>
+      <segment state="final">
         <source>Notice</source>
-        <target state="translated">Hinweis</target>
+        <target>Hinweis</target>
       </segment>
     </unit>
     <unit id="module.testing.group.databaseIntegrity.title">
-      <segment>
+      <segment state="final">
         <source>Database integrity checks</source>
-        <target state="translated">Datenbankintegritätsprüfungen</target>
+        <target>Datenbankintegritätsprüfungen</target>
       </segment>
     </unit>
     <unit id="module.testing.group.databaseIntegrity.description">
-      <segment>
+      <segment state="final">
         <source>Automatic tests for version metadata, live identity, duplicate overlays, and publish-blocking workspace rows.</source>
-        <target state="translated">Automatische Prüfungen für Versionsmetadaten, Live-Identität, doppelte Overlays und Workspace-Datensätze, die Veröffentlichungen blockieren.</target>
+        <target>Automatische Prüfungen für Versionsmetadaten, Live-Identität, doppelte Overlays und Workspace-Datensätze, die Veröffentlichungen blockieren.</target>
       </segment>
     </unit>
     <unit id="module.testing.group.inlinePublishing.title">
-      <segment>
+      <segment state="final">
         <source>Inline child publishing checks</source>
-        <target state="translated">Prüfungen für Inline-Kindveröffentlichung</target>
+        <target>Prüfungen für Inline-Kindveröffentlichung</target>
       </segment>
     </unit>
     <unit id="module.testing.group.inlinePublishing.description">
-      <segment>
+      <segment state="final">
         <source>Guards against cases where a visible parent is published but hidden Content Blocks or inline children stay pending.</source>
-        <target state="translated">Schützt vor Fällen, in denen ein sichtbarer Elterndatensatz veröffentlicht wird, versteckte Content Blocks oder Inline-Kinddatensätze aber ausstehend bleiben.</target>
+        <target>Schützt vor Fällen, in denen ein sichtbarer Elterndatensatz veröffentlicht wird, versteckte Content Blocks oder Inline-Kinddatensätze aber ausstehend bleiben.</target>
       </segment>
     </unit>
     <unit id="module.testing.group.seedCoverage.title">
-      <segment>
+      <segment state="final">
         <source>Seed fixture coverage</source>
-        <target state="translated">Abdeckung durch Seed-Fixtures</target>
+        <target>Abdeckung durch Seed-Fixtures</target>
       </segment>
     </unit>
     <unit id="module.testing.group.seedCoverage.description">
-      <segment>
+      <segment state="final">
         <source>Confirms which deliberate failure cases can be generated in a local or demo system.</source>
-        <target state="translated">Bestätigt, welche absichtlich erzeugten Fehlerfälle in einem lokalen oder Demo-System generiert werden können.</target>
+        <target>Bestätigt, welche absichtlich erzeugten Fehlerfälle in einem lokalen oder Demo-System generiert werden können.</target>
       </segment>
     </unit>
     <unit id="module.testing.group.manualOnly.title">
-      <segment>
+      <segment state="final">
         <source>Manual-only checks</source>
-        <target state="translated">Nur manuelle Prüfungen</target>
+        <target>Nur manuelle Prüfungen</target>
       </segment>
     </unit>
     <unit id="module.testing.group.manualOnly.description">
-      <segment>
+      <segment state="final">
         <source>Real workspace failures that cannot be proven from database metadata alone.</source>
-        <target state="translated">Reale Workspace-Fehler, die sich nicht allein aus Datenbankmetadaten nachweisen lassen.</target>
+        <target>Reale Workspace-Fehler, die sich nicht allein aus Datenbankmetadaten nachweisen lassen.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.liveRowVersionFields.title">
-      <segment>
+      <segment state="final">
         <source>Live rows have clean workspace fields</source>
-        <target state="translated">Live-Datensätze haben saubere Workspace-Felder</target>
+        <target>Live-Datensätze haben saubere Workspace-Felder</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.liveRowVersionFields.ok">
-      <segment>
+      <segment state="final">
         <source>No live rows contain workspace version metadata.</source>
-        <target state="translated">Keine Live-Datensätze enthalten Workspace-Versionsmetadaten.</target>
+        <target>Keine Live-Datensätze enthalten Workspace-Versionsmetadaten.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.liveRowVersionFields.fail">
-      <segment>
+      <segment state="final">
         <source>Live rows carry workspace version fields.</source>
-        <target state="translated">Live-Datensätze enthalten Workspace-Versionsfelder.</target>
+        <target>Live-Datensätze enthalten Workspace-Versionsfelder.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.liveRowVersionFields.solve">
-      <segment>
+      <segment state="final">
         <source>Confirm the row is the real live record, then reset t3ver_oid=0 and t3ver_state=0 with a controlled repair.</source>
-        <target state="translated">Bestätigen Sie, dass der Datensatz der echte Live-Datensatz ist, und setzen Sie anschließend t3ver_oid=0 und t3ver_state=0 mit einer kontrollierten Reparatur zurück.</target>
+        <target>Bestätigen Sie, dass der Datensatz der echte Live-Datensatz ist, und setzen Sie anschließend t3ver_oid=0 und t3ver_state=0 mit einer kontrollierten Reparatur zurück.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.unsupportedVersionState.title">
-      <segment>
+      <segment state="final">
         <source>Workspace rows use TYPO3 v14 version states</source>
-        <target state="translated">Workspace-Datensätze verwenden TYPO3-v14-Versionsstatus</target>
+        <target>Workspace-Datensätze verwenden TYPO3-v14-Versionsstatus</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.unsupportedVersionState.ok">
-      <segment>
+      <segment state="final">
         <source>All workspace rows use t3ver_state 0, 1, 2, or 4.</source>
-        <target state="translated">Alle Workspace-Datensätze verwenden t3ver_state 0, 1, 2 oder 4.</target>
+        <target>Alle Workspace-Datensätze verwenden t3ver_state 0, 1, 2 oder 4.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.unsupportedVersionState.fail">
-      <segment>
+      <segment state="final">
         <source>Workspace rows use unsupported t3ver_state values.</source>
-        <target state="translated">Workspace-Datensätze verwenden nicht unterstützte t3ver_state-Werte.</target>
+        <target>Workspace-Datensätze verwenden nicht unterstützte t3ver_state-Werte.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.unsupportedVersionState.solve">
-      <segment>
+      <segment state="final">
         <source>Decide whether the row is modified, new, delete-placeholder, or move-placeholder; then fix t3ver_state or discard it through DataHandler.</source>
-        <target state="translated">Entscheiden Sie, ob der Datensatz geändert, neu, ein Lösch-Platzhalter oder ein Verschiebe-Platzhalter ist; korrigieren Sie anschließend t3ver_state oder verwerfen Sie ihn über DataHandler.</target>
+        <target>Entscheiden Sie, ob der Datensatz geändert, neu, ein Lösch-Platzhalter oder ein Verschiebe-Platzhalter ist; korrigieren Sie anschließend t3ver_state oder verwerfen Sie ihn über DataHandler.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.workspaceRowWithoutLiveIdentity.title">
-      <segment>
+      <segment state="final">
         <source>Workspace rows have a publishable identity</source>
-        <target state="translated">Workspace-Datensätze haben eine veröffentlichbare Identität</target>
+        <target>Workspace-Datensätze haben eine veröffentlichbare Identität</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.workspaceRowWithoutLiveIdentity.ok">
-      <segment>
+      <segment state="final">
         <source>Workspace rows without live identity are marked as new records.</source>
-        <target state="translated">Workspace-Datensätze ohne Live-Identität sind als neue Datensätze markiert.</target>
+        <target>Workspace-Datensätze ohne Live-Identität sind als neue Datensätze markiert.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.workspaceRowWithoutLiveIdentity.fail">
-      <segment>
+      <segment state="final">
         <source>Workspace rows have no live identity but are not marked as new.</source>
-        <target state="translated">Workspace-Datensätze haben keine Live-Identität, sind aber nicht als neu markiert.</target>
+        <target>Workspace-Datensätze haben keine Live-Identität, sind aber nicht als neu markiert.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.workspaceRowWithoutLiveIdentity.solve">
-      <segment>
+      <segment state="final">
         <source>For a workspace-only new record, set t3ver_state=1; otherwise reconnect t3ver_oid to the intended live uid or discard the row.</source>
-        <target state="translated">Setzen Sie bei einem nur im Workspace neuen Datensatz t3ver_state=1; andernfalls verbinden Sie t3ver_oid wieder mit der vorgesehenen Live-UID oder verwerfen den Datensatz.</target>
+        <target>Setzen Sie bei einem nur im Workspace neuen Datensatz t3ver_state=1; andernfalls verbinden Sie t3ver_oid wieder mit der vorgesehenen Live-UID oder verwerfen den Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.orphanWorkspaceVersion.title">
-      <segment>
+      <segment state="final">
         <source>Workspace versions point to existing live records</source>
-        <target state="translated">Workspace-Versionen verweisen auf vorhandene Live-Datensätze</target>
+        <target>Workspace-Versionen verweisen auf vorhandene Live-Datensätze</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.orphanWorkspaceVersion.ok">
-      <segment>
+      <segment state="final">
         <source>No workspace version points to a missing live row.</source>
-        <target state="translated">Keine Workspace-Version verweist auf einen fehlenden Live-Datensatz.</target>
+        <target>Keine Workspace-Version verweist auf einen fehlenden Live-Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.orphanWorkspaceVersion.fail">
-      <segment>
+      <segment state="final">
         <source>Workspace versions point to missing live records.</source>
-        <target state="translated">Workspace-Versionen verweisen auf fehlende Live-Datensätze.</target>
+        <target>Workspace-Versionen verweisen auf fehlende Live-Datensätze.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.orphanWorkspaceVersion.solve">
-      <segment>
+      <segment state="final">
         <source>Restore the live row, reconnect t3ver_oid to the correct live uid, or discard the orphan workspace row after editorial review.</source>
-        <target state="translated">Stellen Sie den Live-Datensatz wieder her, verbinden Sie t3ver_oid mit der korrekten Live-UID oder verwerfen Sie den verwaisten Workspace-Datensatz nach redaktioneller Prüfung.</target>
+        <target>Stellen Sie den Live-Datensatz wieder her, verbinden Sie t3ver_oid mit der korrekten Live-UID oder verwerfen Sie den verwaisten Workspace-Datensatz nach redaktioneller Prüfung.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.duplicateWorkspaceVersion.title">
-      <segment>
+      <segment state="final">
         <source>Only one workspace version exists per live record</source>
-        <target state="translated">Pro Live-Datensatz existiert nur eine Workspace-Version</target>
+        <target>Pro Live-Datensatz existiert nur eine Workspace-Version</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.duplicateWorkspaceVersion.ok">
-      <segment>
+      <segment state="final">
         <source>No live record has duplicate workspace versions in the active workspace.</source>
-        <target state="translated">Kein Live-Datensatz hat doppelte Workspace-Versionen im aktiven Workspace.</target>
+        <target>Kein Live-Datensatz hat doppelte Workspace-Versionen im aktiven Workspace.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.duplicateWorkspaceVersion.fail">
-      <segment>
+      <segment state="final">
         <source>Multiple workspace rows point to the same live record.</source>
-        <target state="translated">Mehrere Workspace-Datensätze verweisen auf denselben Live-Datensatz.</target>
+        <target>Mehrere Workspace-Datensätze verweisen auf denselben Live-Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.duplicateWorkspaceVersion.solve">
-      <segment>
+      <segment state="final">
         <source>Compare history and changed fields, keep the intended version, then discard or merge stale workspace rows through DataHandler.</source>
-        <target state="translated">Vergleichen Sie Verlauf und geänderte Felder, behalten Sie die vorgesehene Version und verwerfen oder führen Sie veraltete Workspace-Datensätze anschließend über DataHandler zusammen.</target>
+        <target>Vergleichen Sie Verlauf und geänderte Felder, behalten Sie die vorgesehene Version und verwerfen oder führen Sie veraltete Workspace-Datensätze anschließend über DataHandler zusammen.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.title">
-      <segment>
+      <segment state="final">
         <source>Inline child rows still belong to an existing parent</source>
-        <target state="translated">Inline-Kinddatensätze gehören weiterhin zu einem vorhandenen Elterndatensatz</target>
+        <target>Inline-Kinddatensätze gehören weiterhin zu einem vorhandenen Elterndatensatz</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.ok">
-      <segment>
+      <segment state="final">
         <source>No workspace inline child points to a missing parent content element.</source>
-        <target state="translated">Kein Workspace-Inline-Kind verweist auf ein fehlendes übergeordnetes Inhaltselement.</target>
+        <target>Kein Workspace-Inline-Kind verweist auf ein fehlendes übergeordnetes Inhaltselement.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.fail">
-      <segment>
+      <segment state="final">
         <source>Inline child rows point to missing parent content elements.</source>
-        <target state="translated">Inline-Kinddatensätze verweisen auf fehlende übergeordnete Inhaltselemente.</target>
+        <target>Inline-Kinddatensätze verweisen auf fehlende übergeordnete Inhaltselemente.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.solve">
-      <segment>
+      <segment state="final">
         <source>Restore or identify the parent tt_content row, update the child relation, or discard the orphan child row.</source>
-        <target state="translated">Stellen Sie den übergeordneten tt_content-Datensatz wieder her oder identifizieren Sie ihn, aktualisieren Sie die Kindrelation oder verwerfen Sie den verwaisten Kinddatensatz.</target>
+        <target>Stellen Sie den übergeordneten tt_content-Datensatz wieder her oder identifizieren Sie ihn, aktualisieren Sie die Kindrelation oder verwerfen Sie den verwaisten Kinddatensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.fileReferenceMissingOwner.title">
-      <segment>
+      <segment state="final">
         <source>Workspace file references still belong to an existing owner</source>
-        <target state="translated">Workspace-Dateireferenzen gehören weiterhin zu einem vorhandenen Besitzer</target>
+        <target>Workspace-Dateireferenzen gehören weiterhin zu einem vorhandenen Besitzer</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.fileReferenceMissingOwner.ok">
-      <segment>
+      <segment state="final">
         <source>No workspace file reference points to a missing page or content record.</source>
-        <target state="translated">Keine Workspace-Dateireferenz verweist auf eine fehlende Seite oder einen fehlenden Inhaltsdatensatz.</target>
+        <target>Keine Workspace-Dateireferenz verweist auf eine fehlende Seite oder einen fehlenden Inhaltsdatensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.fileReferenceMissingOwner.fail">
-      <segment>
+      <segment state="final">
         <source>Workspace file references point to missing owner records.</source>
-        <target state="translated">Workspace-Dateireferenzen verweisen auf fehlende Besitzer-Datensätze.</target>
+        <target>Workspace-Dateireferenzen verweisen auf fehlende Besitzer-Datensätze.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.fileReferenceMissingOwner.solve">
-      <segment>
+      <segment state="final">
         <source>Restore the owner record, reconnect uid_foreign to the intended owner, or discard the orphan file reference through DataHandler.</source>
-        <target state="translated">Stellen Sie den Besitzer-Datensatz wieder her, verbinden Sie uid_foreign wieder mit dem vorgesehenen Besitzer oder verwerfen Sie die verwaiste Dateireferenz über DataHandler.</target>
+        <target>Stellen Sie den Besitzer-Datensatz wieder her, verbinden Sie uid_foreign wieder mit dem vorgesehenen Besitzer oder verwerfen Sie die verwaiste Dateireferenz über DataHandler.</target>
       </segment>
     </unit>
     <unit id="module.testing.hiddenInlineTables.title">
-      <segment>
+      <segment state="final">
         <source>Workspace-aware hidden inline tables are known</source>
-        <target state="translated">Workspace-fähige versteckte Inline-Tabellen sind bekannt</target>
+        <target>Workspace-fähige versteckte Inline-Tabellen sind bekannt</target>
       </segment>
     </unit>
     <unit id="module.testing.hiddenInlineTables.ok">
-      <segment>
+      <segment state="final">
         <source>No hidden workspace inline tables were found in TCA.</source>
-        <target state="translated">In der TCA wurden keine versteckten Workspace-Inline-Tabellen gefunden.</target>
+        <target>In der TCA wurden keine versteckten Workspace-Inline-Tabellen gefunden.</target>
       </segment>
     </unit>
     <unit id="module.testing.hiddenInlineTables.found">
-      <segment>
+      <segment state="final">
         <source>Hidden inline child tables are visible to the publish and diagnostics logic.</source>
-        <target state="translated">Versteckte Inline-Kindtabellen sind für die Veröffentlichungs- und Diagnoselogik sichtbar.</target>
+        <target>Versteckte Inline-Kindtabellen sind für die Veröffentlichungs- und Diagnoselogik sichtbar.</target>
       </segment>
     </unit>
     <unit id="module.testing.hiddenInlineTables.solve.ok">
-      <segment>
+      <segment state="final">
         <source>No action needed unless this project uses custom inline child tables that are not configured as TCA inline relations.</source>
-        <target state="translated">Keine Aktion erforderlich, außer dieses Projekt verwendet eigene Inline-Kindtabellen, die nicht als TCA-Inline-Relationen konfiguriert sind.</target>
+        <target>Keine Aktion erforderlich, außer dieses Projekt verwendet eigene Inline-Kindtabellen, die nicht als TCA-Inline-Relationen konfiguriert sind.</target>
       </segment>
     </unit>
     <unit id="module.testing.hiddenInlineTables.solve.found">
-      <segment>
+      <segment state="final">
         <source>When publishing a selected parent, keep checking that related hidden child rows are also selected or published by DataHandler.</source>
-        <target state="translated">Prüfen Sie beim Veröffentlichen eines ausgewählten Elterndatensatzes weiterhin, dass zugehörige versteckte Kinddatensätze ebenfalls ausgewählt oder von DataHandler veröffentlicht werden.</target>
+        <target>Prüfen Sie beim Veröffentlichen eines ausgewählten Elterndatensatzes weiterhin, dass zugehörige versteckte Kinddatensätze ebenfalls ausgewählt oder von DataHandler veröffentlicht werden.</target>
       </segment>
     </unit>
     <unit id="module.testing.seed.covered">
-      <segment>
+      <segment state="final">
         <source>Covered by the diagnostics seed command and by the automatic scanner.</source>
-        <target state="translated">Durch den Diagnose-Seed-Befehl und den automatischen Scanner abgedeckt.</target>
+        <target>Durch den Diagnose-Seed-Befehl und den automatischen Scanner abgedeckt.</target>
       </segment>
     </unit>
     <unit id="module.testing.seed.articleGridItems.title">
-      <segment>
+      <segment state="final">
         <source>Optional article_grid_items child fixture</source>
-        <target state="translated">Optionales article_grid_items-Kindfixture</target>
+        <target>Optionales article_grid_items-Kindfixture</target>
       </segment>
     </unit>
     <unit id="module.testing.seed.articleGridItems.notInstalled">
-      <segment>
+      <segment state="final">
         <source>The optional Content Blocks demo table is not installed in this TYPO3 instance.</source>
-        <target state="translated">Die optionale Content-Blocks-Demotabelle ist in dieser TYPO3-Instanz nicht installiert.</target>
+        <target>Die optionale Content-Blocks-Demotabelle ist in dieser TYPO3-Instanz nicht installiert.</target>
       </segment>
     </unit>
     <unit id="module.testing.seed.articleGridItems.available">
-      <segment>
+      <segment state="final">
         <source>The seed command can create a broken inline child row for article_grid_items.</source>
-        <target state="translated">Der Seed-Befehl kann einen fehlerhaften Inline-Kinddatensatz für article_grid_items erzeugen.</target>
+        <target>Der Seed-Befehl kann einen fehlerhaften Inline-Kinddatensatz für article_grid_items erzeugen.</target>
       </segment>
     </unit>
     <unit id="module.testing.seed.articleGridItems.solve.notInstalled">
-      <segment>
+      <segment state="final">
         <source>Install the demo Content Block table if you want to reproduce that exact child-record failure locally.</source>
-        <target state="translated">Installieren Sie die Demo-Content-Block-Tabelle, wenn Sie genau diesen Kinddatensatz-Fehler lokal reproduzieren möchten.</target>
+        <target>Installieren Sie die Demo-Content-Block-Tabelle, wenn Sie genau diesen Kinddatensatz-Fehler lokal reproduzieren möchten.</target>
       </segment>
     </unit>
     <unit id="module.testing.seed.articleGridItems.solve.available">
-      <segment>
+      <segment state="final">
         <source>Run webcon-easy-workspace:seed-diagnostics --execute in a local DDEV database, then open Checks and diagnostics.</source>
-        <target state="translated">Führen Sie webcon-easy-workspace:seed-diagnostics --execute in einer lokalen DDEV-Datenbank aus und öffnen Sie anschließend Prüfungen und Diagnose.</target>
+        <target>Führen Sie webcon-easy-workspace:seed-diagnostics --execute in einer lokalen DDEV-Datenbank aus und öffnen Sie anschließend Prüfungen und Diagnose.</target>
       </segment>
     </unit>
     <unit id="module.testing.value.zeroTables">
-      <segment>
+      <segment state="final">
         <source>0 tables</source>
-        <target state="translated">0 Tabellen</target>
+        <target>0 Tabellen</target>
       </segment>
     </unit>
     <unit id="module.testing.value.notInstalled">
-      <segment>
+      <segment state="final">
         <source>not installed</source>
-        <target state="translated">nicht installiert</target>
+        <target>nicht installiert</target>
       </segment>
     </unit>
     <unit id="module.testing.value.available">
-      <segment>
+      <segment state="final">
         <source>available</source>
-        <target state="translated">verfügbar</target>
+        <target>verfügbar</target>
       </segment>
     </unit>
     <unit id="module.testing.value.found">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# found} other {# found}}</source>
-        <target state="translated">{count, plural, one {# gefunden} other {# gefunden}}</target>
+        <target>{count, plural, one {# gefunden} other {# gefunden}}</target>
       </segment>
     </unit>
     <unit id="module.testing.value.more">
-      <segment>
+      <segment state="final">
         <source>+{count, plural, one {# more} other {# more}}</source>
-        <target state="translated">+{count, plural, one {# weiterer} other {# weitere}}</target>
+        <target>+{count, plural, one {# weiterer} other {# weitere}}</target>
       </segment>
     </unit>
     <unit id="module.testing.detail.liveUid">
-      <segment>
+      <segment state="final">
         <source>live {uid}</source>
-        <target state="translated">Live {uid}</target>
+        <target>Live {uid}</target>
       </segment>
     </unit>
     <unit id="module.testing.detail.withDetail">
-      <segment>
+      <segment state="final">
         <source>{record} - {detail}</source>
-        <target state="translated">{record} - {detail}</target>
+        <target>{record} - {detail}</target>
       </segment>
     </unit>
     <unit id="module.column.record">
-      <segment>
+      <segment state="final">
         <source>Record</source>
-        <target state="translated">Datensatz</target>
+        <target>Datensatz</target>
       </segment>
     </unit>
     <unit id="module.column.state">
-      <segment>
+      <segment state="final">
         <source>Changes</source>
-        <target state="translated">Änderungen</target>
+        <target>Änderungen</target>
       </segment>
     </unit>
     <unit id="module.column.actions">
-      <segment>
+      <segment state="final">
         <source>Actions</source>
-        <target state="translated">Aktionen</target>
+        <target>Aktionen</target>
       </segment>
     </unit>
     <unit id="module.relatedRecords">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {related change} other {related changes}}</source>
-        <target state="translated">{count, plural, one {zugehörige Änderung} other {zugehörige Änderungen}}</target>
+        <target>{count, plural, one {zugehörige Änderung} other {zugehörige Änderungen}}</target>
       </segment>
     </unit>
     <unit id="module.relatedChanges.belongsTo">
-      <segment>
+      <segment state="final">
         <source>Belongs to record</source>
-        <target state="translated">Gehört zu Datensatz</target>
+        <target>Gehört zu Datensatz</target>
       </segment>
     </unit>
     <unit id="module.relatedChanges.toggleAll">
-      <segment>
+      <segment state="final">
         <source>Related changes</source>
-        <target state="translated">Zugehörige Änderungen</target>
+        <target>Zugehörige Änderungen</target>
       </segment>
     </unit>
     <unit id="module.relatedChanges.showAll">
-      <segment>
+      <segment state="final">
         <source>Show related changes</source>
-        <target state="translated">Zugehörige Änderungen anzeigen</target>
+        <target>Zugehörige Änderungen anzeigen</target>
       </segment>
     </unit>
     <unit id="module.relatedChanges.hideAll">
-      <segment>
+      <segment state="final">
         <source>Hide related changes</source>
-        <target state="translated">Zugehörige Änderungen ausblenden</target>
+        <target>Zugehörige Änderungen ausblenden</target>
       </segment>
     </unit>
     <unit id="module.publishBar.summary">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change selected} other {# changes selected}}</source>
-        <target state="translated">{count, plural, one {# Änderung ausgewählt} other {# Änderungen ausgewählt}}</target>
+        <target>{count, plural, one {# Änderung ausgewählt} other {# Änderungen ausgewählt}}</target>
       </segment>
     </unit>
     <unit id="module.publishBar.deselect">
-      <segment>
+      <segment state="final">
         <source>Deselect</source>
-        <target state="translated">Auswahl aufheben</target>
+        <target>Auswahl aufheben</target>
       </segment>
     </unit>
     <unit id="module.publishBar.unselected">
-      <segment>
+      <segment state="final">
         <source>Select the changes you want to publish.</source>
-        <target state="translated">Wählen Sie die Änderungen aus, die Sie veröffentlichen möchten.</target>
+        <target>Wählen Sie die Änderungen aus, die Sie veröffentlichen möchten.</target>
       </segment>
     </unit>
     <unit id="module.publish.empty">
-      <segment>
+      <segment state="final">
         <source>No records were changed.</source>
-        <target state="translated">Es wurden keine Datensätze geändert.</target>
+        <target>Es wurden keine Datensätze geändert.</target>
       </segment>
     </unit>
     <unit id="module.approvalBar.summary">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change selected for approval} other {# changes selected for approval}}</source>
-        <target state="translated">{count, plural, one {# Änderung für die Freigabe ausgewählt} other {# Änderungen für die Freigabe ausgewählt}}</target>
+        <target>{count, plural, one {# Änderung für die Freigabe ausgewählt} other {# Änderungen für die Freigabe ausgewählt}}</target>
       </segment>
     </unit>
     <unit id="module.approvalBar.unselected">
-      <segment>
+      <segment state="final">
         <source>Select the changes you want to approve and publish.</source>
-        <target state="translated">Wählen Sie die Änderungen aus, die Sie freigeben und veröffentlichen möchten.</target>
+        <target>Wählen Sie die Änderungen aus, die Sie freigeben und veröffentlichen möchten.</target>
       </segment>
     </unit>
     <unit id="userSettings.tab">
-      <segment>
+      <segment state="final">
         <source>Easy Workspace</source>
-        <target state="translated">Easy Workspace</target>
+        <target>Easy Workspace</target>
       </segment>
     </unit>
     <unit id="userSettings.enabled">
-      <segment>
+      <segment state="final">
         <source>Use Easy Workspace</source>
-        <target state="translated">Easy Workspace verwenden</target>
+        <target>Easy Workspace verwenden</target>
       </segment>
     </unit>
     <unit id="userSettings.showSubelementsToolbar">
-      <segment>
+      <segment state="final">
         <source>Show subelement details in the toolbar menu</source>
-        <target state="translated">Details zu Unterelementen im Toolbar-Menü anzeigen</target>
+        <target>Details zu Unterelementen im Toolbar-Menü anzeigen</target>
       </segment>
     </unit>
     <unit id="userSettings.showSubelementsModule">
-      <segment>
+      <segment state="final">
         <source>Show subelement details in the Easy Workspace module</source>
-        <target state="translated">Details zu Unterelementen im Easy-Workspace-Modul anzeigen</target>
+        <target>Details zu Unterelementen im Easy-Workspace-Modul anzeigen</target>
       </segment>
     </unit>
     <unit id="context.page">
-      <segment>
+      <segment state="final">
         <source>Page #{uid}</source>
-        <target state="translated">Seite #{uid}</target>
+        <target>Seite #{uid}</target>
       </segment>
     </unit>
     <unit id="context.news">
-      <segment>
+      <segment state="final">
         <source>News #{uid}</source>
-        <target state="translated">News #{uid}</target>
+        <target>News #{uid}</target>
       </segment>
     </unit>
     <unit id="record.pageRecord">
-      <segment>
+      <segment state="final">
         <source>Page properties</source>
-        <target state="translated">Seiteneigenschaften</target>
+        <target>Seiteneigenschaften</target>
       </segment>
     </unit>
     <unit id="record.newsRecord">
-      <segment>
+      <segment state="final">
         <source>News article</source>
-        <target state="translated">News-Artikel</target>
+        <target>News-Artikel</target>
       </segment>
     </unit>
     <unit id="toolbar.primaryIntent.page">
-      <segment>
+      <segment state="final">
         <source>The content elements below belong to this page and publish together with it.</source>
-        <target state="translated">Die Inhaltselemente unten gehören zu dieser Seite und werden mit ihr veröffentlicht.</target>
+        <target>Die Inhaltselemente unten gehören zu dieser Seite und werden mit ihr veröffentlicht.</target>
       </segment>
     </unit>
     <unit id="toolbar.primaryIntent.news">
-      <segment>
+      <segment state="final">
         <source>The content elements below belong to this article and publish together with it.</source>
-        <target state="translated">Die Inhaltselemente unten gehören zu diesem Artikel und werden mit ihm veröffentlicht.</target>
+        <target>Die Inhaltselemente unten gehören zu diesem Artikel und werden mit ihm veröffentlicht.</target>
       </segment>
     </unit>
     <unit id="state.live">
-      <segment>
+      <segment state="final">
         <source>Live</source>
-        <target state="translated">Live</target>
+        <target>Live</target>
       </segment>
     </unit>
     <unit id="state.new">
-      <segment>
+      <segment state="final">
         <source>New</source>
-        <target state="translated">Neu</target>
+        <target>Neu</target>
       </segment>
     </unit>
     <unit id="state.delete">
-      <segment>
+      <segment state="final">
         <source>Deleted</source>
-        <target state="translated">Gelöscht</target>
+        <target>Gelöscht</target>
       </segment>
     </unit>
     <unit id="state.move">
-      <segment>
+      <segment state="final">
         <source>Moved</source>
-        <target state="translated">Verschoben</target>
+        <target>Verschoben</target>
       </segment>
     </unit>
     <unit id="state.modified">
-      <segment>
+      <segment state="final">
         <source>Changed</source>
-        <target state="translated">Geändert</target>
+        <target>Geändert</target>
       </segment>
     </unit>
     <unit id="table.pages">
-      <segment>
+      <segment state="final">
         <source>Page</source>
-        <target state="translated">Seite</target>
+        <target>Seite</target>
       </segment>
     </unit>
     <unit id="table.tt_content">
-      <segment>
+      <segment state="final">
         <source>Page Content</source>
-        <target state="translated">Seiteninhalt</target>
+        <target>Seiteninhalt</target>
       </segment>
     </unit>
     <unit id="table.tx_news_domain_model_news">
-      <segment>
+      <segment state="final">
         <source>News</source>
-        <target state="translated">News</target>
+        <target>News</target>
       </segment>
     </unit>
     <unit id="table.sys_file_metadata">
-      <segment>
+      <segment state="final">
         <source>File Metadata</source>
-        <target state="translated">Dateimetadaten</target>
+        <target>Dateimetadaten</target>
       </segment>
     </unit>
     <unit id="table.tt_address">
-      <segment>
+      <segment state="final">
         <source>Address</source>
-        <target state="translated">Adresse</target>
+        <target>Adresse</target>
       </segment>
     </unit>
     <unit id="diff.viewHistory">
-      <segment>
+      <segment state="final">
         <source>Show changes and history</source>
-        <target state="translated">Änderungen und Verlauf anzeigen</target>
+        <target>Änderungen und Verlauf anzeigen</target>
       </segment>
     </unit>
     <unit id="diff.title.newWithChanges">
-      <segment>
+      <segment state="final">
         <source>View changed fields and edit history for this new workspace record</source>
-        <target state="translated">Geänderte Felder und Bearbeitungsverlauf für diesen neuen Workspace-Datensatz anzeigen</target>
+        <target>Geänderte Felder und Bearbeitungsverlauf für diesen neuen Workspace-Datensatz anzeigen</target>
       </segment>
     </unit>
     <unit id="diff.title.newDetails">
-      <segment>
+      <segment state="final">
         <source>Open this new workspace record details and edit history</source>
-        <target state="translated">Details und Bearbeitungsverlauf dieses neuen Workspace-Datensatzes öffnen</target>
+        <target>Details und Bearbeitungsverlauf dieses neuen Workspace-Datensatzes öffnen</target>
       </segment>
     </unit>
     <unit id="diff.title.removal">
-      <segment>
+      <segment state="final">
         <source>Open details and edit history for this pending removal</source>
-        <target state="translated">Details und Bearbeitungsverlauf für diese ausstehende Löschung öffnen</target>
+        <target>Details und Bearbeitungsverlauf für diese ausstehende Löschung öffnen</target>
       </segment>
     </unit>
     <unit id="diff.title.move">
-      <segment>
+      <segment state="final">
         <source>Open details and edit history for this pending move</source>
-        <target state="translated">Details und Bearbeitungsverlauf für diese ausstehende Verschiebung öffnen</target>
+        <target>Details und Bearbeitungsverlauf für diese ausstehende Verschiebung öffnen</target>
       </segment>
     </unit>
     <unit id="diff.title.changed">
-      <segment>
+      <segment state="final">
         <source>View which fields changed in this record (opens a dialog)</source>
-        <target state="translated">Anzeigen, welche Felder in diesem Datensatz geändert wurden (öffnet einen Dialog)</target>
+        <target>Anzeigen, welche Felder in diesem Datensatz geändert wurden (öffnet einen Dialog)</target>
       </segment>
     </unit>
     <unit id="diff.title.history">
-      <segment>
+      <segment state="final">
         <source>No field-level differences right now - opens the history of this record</source>
-        <target state="translated">Aktuell keine Unterschiede auf Feldebene - öffnet den Verlauf dieses Datensatzes</target>
+        <target>Aktuell keine Unterschiede auf Feldebene - öffnet den Verlauf dieses Datensatzes</target>
       </segment>
     </unit>
     <unit id="diff.modal.historyTitle">
-      <segment>
+      <segment state="final">
         <source>History - {title}</source>
-        <target state="translated">Verlauf – {title}</target>
+        <target>Verlauf – {title}</target>
       </segment>
     </unit>
     <unit id="diff.modal.editTitle">
-      <segment>
+      <segment state="final">
         <source>Edit - {title}</source>
-        <target state="translated">Bearbeiten - {title}</target>
+        <target>Bearbeiten - {title}</target>
       </segment>
     </unit>
     <unit id="diff.noTitle">
-      <segment>
+      <segment state="final">
         <source>[No title]</source>
-        <target state="translated">[Kein Titel]</target>
+        <target>[Kein Titel]</target>
       </segment>
     </unit>
     <unit id="diff.template.workspaceUid">
-      <segment>
+      <segment state="final">
         <source>ws #{uid}</source>
-        <target state="translated">ws #{uid}</target>
+        <target>ws #{uid}</target>
       </segment>
     </unit>
     <unit id="diff.template.liveUid">
-      <segment>
+      <segment state="final">
         <source>live #{uid}</source>
-        <target state="translated">live #{uid}</target>
+        <target>live #{uid}</target>
       </segment>
     </unit>
     <unit id="discard.button.title">
-      <segment>
+      <segment state="final">
         <source>Discard this change</source>
-        <target state="translated">Diese Änderung verwerfen</target>
+        <target>Diese Änderung verwerfen</target>
       </segment>
     </unit>
     <unit id="discard.button.disabledTitle">
-      <segment>
+      <segment state="final">
         <source>Discard is disabled by configuration (enableRevert = 0)</source>
-        <target state="translated">Verwerfen ist per Konfiguration deaktiviert (enableRevert = 0)</target>
+        <target>Verwerfen ist per Konfiguration deaktiviert (enableRevert = 0)</target>
       </segment>
     </unit>
     <unit id="discard.button.aria">
-      <segment>
+      <segment state="final">
         <source>Discard this change</source>
-        <target state="translated">Diese Änderung verwerfen</target>
+        <target>Diese Änderung verwerfen</target>
       </segment>
     </unit>
     <unit id="discard.button.disabledAria">
-      <segment>
+      <segment state="final">
         <source>Discard disabled by configuration</source>
-        <target state="translated">Verwerfen per Konfiguration deaktiviert</target>
+        <target>Verwerfen per Konfiguration deaktiviert</target>
       </segment>
     </unit>
     <unit id="discard.modal.title">
-      <segment>
+      <segment state="final">
         <source>Discard this change?</source>
-        <target state="translated">Diese Änderung verwerfen?</target>
+        <target>Diese Änderung verwerfen?</target>
       </segment>
     </unit>
     <unit id="discard.modal.message">
-      <segment>
+      <segment state="final">
         <source>Discard unpublished changes for "{title}" ({table})? This removes the workspace draft and shows the last published version again.</source>
-        <target state="translated">Unveröffentlichte Änderungen an "{title}" ({table}) verwerfen? Der Workspace-Entwurf wird entfernt und die zuletzt veröffentlichte Version wieder angezeigt.</target>
+        <target>Unveröffentlichte Änderungen an "{title}" ({table}) verwerfen? Der Workspace-Entwurf wird entfernt und die zuletzt veröffentlichte Version wieder angezeigt.</target>
       </segment>
     </unit>
     <unit id="discard.modal.message.modified">
-      <segment>
+      <segment state="final">
         <source>Discard unpublished changes for "{title}" ({table})? This removes the workspace draft and shows the last published version again.</source>
-        <target state="translated">Unveröffentlichte Änderungen an "{title}" ({table}) verwerfen? Der Workspace-Entwurf wird entfernt und die zuletzt veröffentlichte Version wieder angezeigt.</target>
+        <target>Unveröffentlichte Änderungen an "{title}" ({table}) verwerfen? Der Workspace-Entwurf wird entfernt und die zuletzt veröffentlichte Version wieder angezeigt.</target>
       </segment>
     </unit>
     <unit id="discard.modal.message.new">
-      <segment>
+      <segment state="final">
         <source>Discard new unpublished record "{title}" ({table})? It will be removed from this workspace. There is no published version to restore.</source>
-        <target state="translated">Neuen unveröffentlichten Datensatz "{title}" ({table}) verwerfen? Er wird aus diesem Workspace entfernt. Es gibt keine veröffentlichte Version, die wiederhergestellt werden kann.</target>
+        <target>Neuen unveröffentlichten Datensatz "{title}" ({table}) verwerfen? Er wird aus diesem Workspace entfernt. Es gibt keine veröffentlichte Version, die wiederhergestellt werden kann.</target>
       </segment>
     </unit>
     <unit id="discard.modal.message.delete">
-      <segment>
+      <segment state="final">
         <source>Cancel the pending deletion of "{title}" ({table})? The published record remains available.</source>
-        <target state="translated">Vorgemerkte Löschung von "{title}" ({table}) aufheben? Der veröffentlichte Datensatz bleibt verfügbar.</target>
+        <target>Vorgemerkte Löschung von "{title}" ({table}) aufheben? Der veröffentlichte Datensatz bleibt verfügbar.</target>
       </segment>
     </unit>
     <unit id="discard.modal.message.move">
-      <segment>
+      <segment state="final">
         <source>Cancel the pending move of "{title}" ({table})? The published position remains unchanged.</source>
-        <target state="translated">Vorgemerkte Verschiebung von "{title}" ({table}) aufheben? Die veröffentlichte Position bleibt unverändert.</target>
+        <target>Vorgemerkte Verschiebung von "{title}" ({table}) aufheben? Die veröffentlichte Position bleibt unverändert.</target>
       </segment>
     </unit>
     <unit id="discard.modal.cancel">
-      <segment>
+      <segment state="final">
         <source>Cancel</source>
-        <target state="translated">Abbrechen</target>
+        <target>Abbrechen</target>
       </segment>
     </unit>
     <unit id="discard.modal.confirm">
-      <segment>
+      <segment state="final">
         <source>Discard</source>
-        <target state="translated">Verwerfen</target>
+        <target>Verwerfen</target>
       </segment>
     </unit>
     <unit id="discard.success.title">
-      <segment>
+      <segment state="final">
         <source>Discarded</source>
-        <target state="translated">Verworfen</target>
+        <target>Verworfen</target>
       </segment>
     </unit>
     <unit id="discard.success.message">
-      <segment>
+      <segment state="final">
         <source>Unpublished changes for "{title}" discarded. The published version is shown again.</source>
-        <target state="translated">Unveröffentlichte Änderungen an "{title}" wurden verworfen. Die veröffentlichte Version wird wieder angezeigt.</target>
+        <target>Unveröffentlichte Änderungen an "{title}" wurden verworfen. Die veröffentlichte Version wird wieder angezeigt.</target>
       </segment>
     </unit>
     <unit id="discard.success.message.modified">
-      <segment>
+      <segment state="final">
         <source>Unpublished changes for "{title}" discarded. The published version is shown again.</source>
-        <target state="translated">Unveröffentlichte Änderungen an "{title}" wurden verworfen. Die veröffentlichte Version wird wieder angezeigt.</target>
+        <target>Unveröffentlichte Änderungen an "{title}" wurden verworfen. Die veröffentlichte Version wird wieder angezeigt.</target>
       </segment>
     </unit>
     <unit id="discard.success.message.new">
-      <segment>
+      <segment state="final">
         <source>Unpublished new record "{title}" removed.</source>
-        <target state="translated">Unveröffentlichter neuer Datensatz "{title}" wurde entfernt.</target>
+        <target>Unveröffentlichter neuer Datensatz "{title}" wurde entfernt.</target>
       </segment>
     </unit>
     <unit id="discard.success.message.delete">
-      <segment>
+      <segment state="final">
         <source>Pending deletion of "{title}" canceled.</source>
-        <target state="translated">Vorgemerkte Löschung von "{title}" wurde aufgehoben.</target>
+        <target>Vorgemerkte Löschung von "{title}" wurde aufgehoben.</target>
       </segment>
     </unit>
     <unit id="discard.success.message.move">
-      <segment>
+      <segment state="final">
         <source>Pending move of "{title}" canceled.</source>
-        <target state="translated">Vorgemerkte Verschiebung von "{title}" wurde aufgehoben.</target>
+        <target>Vorgemerkte Verschiebung von "{title}" wurde aufgehoben.</target>
       </segment>
     </unit>
     <unit id="discard.success.dependents">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# translation was discarded with it.} other {# translations were discarded with it.}}</source>
-        <target state="translated">{count, plural, one {# Übersetzung wurde mit verworfen.} other {# Übersetzungen wurden mit verworfen.}}</target>
+        <target>{count, plural, one {# Übersetzung wurde mit verworfen.} other {# Übersetzungen wurden mit verworfen.}}</target>
       </segment>
     </unit>
     <unit id="discard.error.title">
-      <segment>
+      <segment state="final">
         <source>Could not discard</source>
-        <target state="translated">Konnte nicht verworfen werden</target>
+        <target>Konnte nicht verworfen werden</target>
       </segment>
     </unit>
     <unit id="discard.error.failedTitle">
-      <segment>
+      <segment state="final">
         <source>Discard failed</source>
-        <target state="translated">Verwerfen fehlgeschlagen</target>
+        <target>Verwerfen fehlgeschlagen</target>
       </segment>
     </unit>
     <unit id="preview.show.title">
-      <segment>
+      <segment state="final">
         <source>Show in preview</source>
-        <target state="translated">In Vorschau zeigen</target>
+        <target>In Vorschau zeigen</target>
       </segment>
     </unit>
     <unit id="preview.noIframe.visualEditor">
-      <segment>
+      <segment state="final">
         <source>No preview iframe present. Open the page in Web &gt; Edit (Visual Editor).</source>
-        <target state="translated">Kein Vorschau-Iframe vorhanden. Öffnen Sie die Seite in Web &gt; Bearbeiten (Visual Editor).</target>
+        <target>Kein Vorschau-Iframe vorhanden. Öffnen Sie die Seite in Web &gt; Bearbeiten (Visual Editor).</target>
       </segment>
     </unit>
     <unit id="preview.noIframe.viewpage">
-      <segment>
+      <segment state="final">
         <source>No preview iframe present. Open the page in Web &gt; View.</source>
-        <target state="translated">Kein Vorschau-Iframe vorhanden. Öffnen Sie die Seite in Web &gt; Ansicht.</target>
+        <target>Kein Vorschau-Iframe vorhanden. Öffnen Sie die Seite in Web &gt; Ansicht.</target>
       </segment>
     </unit>
     <unit id="preview.noIframe.install">
-      <segment>
+      <segment state="final">
         <source>No preview iframe present. Install friendsoftypo3/visual-editor or use Web &gt; View.</source>
-        <target state="translated">Kein Vorschau-Iframe vorhanden. Installieren Sie friendsoftypo3/visual-editor oder verwenden Sie Web &gt; Ansicht.</target>
+        <target>Kein Vorschau-Iframe vorhanden. Installieren Sie friendsoftypo3/visual-editor oder verwenden Sie Web &gt; Ansicht.</target>
       </segment>
     </unit>
     <unit id="preview.loginHint">
-      <segment>
+      <segment state="final">
         <source>The Visual Editor preview is waiting for a frontend login. Click "Go to login" inside the editor panel, sign in, then reload, or use Web &gt; Layout where this works without the extra login.</source>
-        <target state="translated">Die Visual-Editor-Vorschau wartet auf eine Frontend-Anmeldung. Klicken Sie im Editor-Panel auf "Zum Login", melden Sie sich an und laden Sie neu, oder verwenden Sie Web &gt; Layout, wo dies ohne zusätzliche Anmeldung funktioniert.</target>
+        <target>Die Visual-Editor-Vorschau wartet auf eine Frontend-Anmeldung. Klicken Sie im Editor-Panel auf "Zum Login", melden Sie sich an und laden Sie neu, oder verwenden Sie Web &gt; Layout, wo dies ohne zusätzliche Anmeldung funktioniert.</target>
       </segment>
     </unit>
     <unit id="preview.notFound">
-      <segment>
+      <segment state="final">
         <source>Searched {count, plural, one {# preview iframe} other {# preview iframes}} but did not find element for uid {liveUid} (workspace #{workspaceUid}). See the browser console for the preview markup.</source>
-        <target state="translated">{count, plural, one {# Vorschau-Iframe} other {# Vorschau-Iframes}} durchsucht, aber kein Element für UID {liveUid} (Workspace #{workspaceUid}) gefunden. Siehe Browser-Konsole für das Vorschau-Markup.</target>
+        <target>{count, plural, one {# Vorschau-Iframe} other {# Vorschau-Iframes}} durchsucht, aber kein Element für UID {liveUid} (Workspace #{workspaceUid}) gefunden. Siehe Browser-Konsole für das Vorschau-Markup.</target>
       </segment>
     </unit>
     <unit id="preview.button.title">
-      <segment>
+      <segment state="final">
         <source>Copy a shareable preview URL of this page to the clipboard</source>
-        <target state="translated">Teilbare Vorschau-URL dieser Seite in die Zwischenablage kopieren</target>
+        <target>Teilbare Vorschau-URL dieser Seite in die Zwischenablage kopieren</target>
       </segment>
     </unit>
     <unit id="preview.button.copying">
-      <segment>
+      <segment state="final">
         <source>Copying...</source>
-        <target state="translated">Wird kopiert...</target>
+        <target>Wird kopiert...</target>
       </segment>
     </unit>
     <unit id="preview.button.copied">
-      <segment>
+      <segment state="final">
         <source>Copied</source>
-        <target state="translated">Kopiert</target>
+        <target>Kopiert</target>
       </segment>
     </unit>
     <unit id="preview.button.preview">
-      <segment>
+      <segment state="final">
         <source>Preview</source>
-        <target state="translated">Vorschau</target>
+        <target>Vorschau</target>
       </segment>
     </unit>
     <unit id="preview.open.title">
-      <segment>
+      <segment state="final">
         <source>Open the workspace preview of this page in a new tab</source>
-        <target state="translated">Workspace-Vorschau dieser Seite in einem neuen Tab öffnen</target>
+        <target>Workspace-Vorschau dieser Seite in einem neuen Tab öffnen</target>
       </segment>
     </unit>
     <unit id="preview.open.opening">
-      <segment>
+      <segment state="final">
         <source>Opening preview...</source>
-        <target state="translated">Vorschau wird geöffnet...</target>
+        <target>Vorschau wird geöffnet...</target>
       </segment>
     </unit>
     <unit id="preview.link.title">
-      <segment>
+      <segment state="final">
         <source>Preview link</source>
-        <target state="translated">Vorschau-Link</target>
+        <target>Vorschau-Link</target>
       </segment>
     </unit>
     <unit id="preview.link.noUrl">
-      <segment>
+      <segment state="final">
         <source>No URL returned.</source>
-        <target state="translated">Keine URL zurückgegeben.</target>
+        <target>Keine URL zurückgegeben.</target>
       </segment>
     </unit>
     <unit id="preview.link.copied">
-      <segment>
+      <segment state="final">
         <source>Preview link copied</source>
-        <target state="translated">Vorschau-Link kopiert</target>
+        <target>Vorschau-Link kopiert</target>
       </segment>
     </unit>
     <unit id="edit.title">
-      <segment>
+      <segment state="final">
         <source>Edit</source>
-        <target state="translated">Bearbeiten</target>
+        <target>Bearbeiten</target>
       </segment>
     </unit>
     <unit id="edit.tooltip.part">
-      <segment>
+      <segment state="final">
         <source>click to edit this element</source>
-        <target state="translated">klicken, um dieses Element zu bearbeiten</target>
+        <target>klicken, um dieses Element zu bearbeiten</target>
       </segment>
     </unit>
     <unit id="edit.tooltip.visualEditor">
-      <segment>
+      <segment state="final">
         <source>Hover to show this in the Visual Editor - {editPart}</source>
-        <target state="translated">Bewegen, um dies im Visual Editor zu zeigen - {editPart}</target>
+        <target>Bewegen, um dies im Visual Editor zu zeigen - {editPart}</target>
       </segment>
     </unit>
     <unit id="edit.tooltip.preview">
-      <segment>
+      <segment state="final">
         <source>Hover to locate in preview - {editPart}</source>
-        <target state="translated">Bewegen, um dies in der Vorschau zu finden - {editPart}</target>
+        <target>Bewegen, um dies in der Vorschau zu finden - {editPart}</target>
       </segment>
     </unit>
     <unit id="edit.noForm">
-      <segment>
+      <segment state="final">
         <source>No edit form available for this record.</source>
-        <target state="translated">Für diesen Datensatz ist kein Bearbeitungsformular verfügbar.</target>
+        <target>Für diesen Datensatz ist kein Bearbeitungsformular verfügbar.</target>
       </segment>
     </unit>
     <unit id="edit.modalTitle">
-      <segment>
+      <segment state="final">
         <source>Edit - {title}</source>
-        <target state="translated">Bearbeiten - {title}</target>
+        <target>Bearbeiten - {title}</target>
       </segment>
     </unit>
     <unit id="edit.saved.title">
-      <segment>
+      <segment state="final">
         <source>Record saved</source>
-        <target state="translated">Datensatz gespeichert</target>
+        <target>Datensatz gespeichert</target>
       </segment>
     </unit>
     <unit id="edit.saved.messageWithTitle">
-      <segment>
+      <segment state="final">
         <source>"{title}" was updated.</source>
-        <target state="translated">"{title}" wurde aktualisiert.</target>
+        <target>"{title}" wurde aktualisiert.</target>
       </segment>
     </unit>
     <unit id="edit.saved.message">
-      <segment>
+      <segment state="final">
         <source>Record was updated.</source>
-        <target state="translated">Datensatz wurde aktualisiert.</target>
+        <target>Datensatz wurde aktualisiert.</target>
       </segment>
     </unit>
     <unit id="rollback.failedTitle">
-      <segment>
+      <segment state="final">
         <source>Revert failed</source>
-        <target state="translated">Zurücksetzen fehlgeschlagen</target>
+        <target>Zurücksetzen fehlgeschlagen</target>
       </segment>
     </unit>
     <unit id="rollback.missingData">
-      <segment>
+      <segment state="final">
         <source>Missing data on the revert button (mode={mode}, historyUid={historyUid}).</source>
-        <target state="translated">Fehlende Daten am Zurücksetzen-Button (mode={mode}, historyUid={historyUid}).</target>
+        <target>Fehlende Daten am Zurücksetzen-Button (mode={mode}, historyUid={historyUid}).</target>
       </segment>
     </unit>
     <unit id="rollback.noField">
-      <segment>
+      <segment state="final">
         <source>No field name on the revert button.</source>
-        <target state="translated">Kein Feldname am Zurücksetzen-Button.</target>
+        <target>Kein Feldname am Zurücksetzen-Button.</target>
       </segment>
     </unit>
     <unit id="rollback.confirmField">
-      <segment>
+      <segment state="final">
         <source>Revert this field change for "{title}"? Later edits to other fields are kept.</source>
-        <target state="translated">Diese Feldänderung für "{title}" zurücksetzen? Spätere Änderungen an anderen Feldern bleiben erhalten.</target>
+        <target>Diese Feldänderung für "{title}" zurücksetzen? Spätere Änderungen an anderen Feldern bleiben erhalten.</target>
       </segment>
     </unit>
     <unit id="rollback.confirmLinear">
-      <segment>
+      <segment state="final">
         <source>Revert this edit and every later edit on "{title}"? This affects every field touched after this point.</source>
-        <target state="translated">Diese Bearbeitung und jede spätere Bearbeitung an "{title}" zurücksetzen? Dies betrifft jedes Feld, das danach geändert wurde.</target>
+        <target>Diese Bearbeitung und jede spätere Bearbeitung an "{title}" zurücksetzen? Dies betrifft jedes Feld, das danach geändert wurde.</target>
       </segment>
     </unit>
     <unit id="rollback.successTitle">
-      <segment>
+      <segment state="final">
         <source>Reverted</source>
-        <target state="translated">Zurückgesetzt</target>
+        <target>Zurückgesetzt</target>
       </segment>
     </unit>
     <unit id="rollback.successField">
-      <segment>
+      <segment state="final">
         <source>Field "{field}" reverted.</source>
-        <target state="translated">Feld "{field}" wurde zurückgesetzt.</target>
+        <target>Feld "{field}" wurde zurückgesetzt.</target>
       </segment>
     </unit>
     <unit id="rollback.successLinear">
-      <segment>
+      <segment state="final">
         <source>Edit reverted.</source>
-        <target state="translated">Bearbeitung wurde zurückgesetzt.</target>
+        <target>Bearbeitung wurde zurückgesetzt.</target>
       </segment>
     </unit>
     <unit id="rollback.errorTitle">
-      <segment>
+      <segment state="final">
         <source>Could not revert</source>
-        <target state="translated">Konnte nicht zurückgesetzt werden</target>
+        <target>Konnte nicht zurückgesetzt werden</target>
       </segment>
     </unit>
     <unit id="publish.success.title">
-      <segment>
+      <segment state="final">
         <source>Published to live</source>
-        <target state="translated">Live veröffentlicht</target>
+        <target>Live veröffentlicht</target>
       </segment>
     </unit>
     <unit id="publish.success.message">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change published.} other {# changes published.}}</source>
-        <target state="translated">{count, plural, one {# Änderung veröffentlicht.} other {# Änderungen veröffentlicht.}}</target>
+        <target>{count, plural, one {# Änderung veröffentlicht.} other {# Änderungen veröffentlicht.}}</target>
       </segment>
     </unit>
     <unit id="publish.warning.title">
-      <segment>
+      <segment state="final">
         <source>Publish finished with errors</source>
-        <target state="translated">Veröffentlichen mit Fehlern abgeschlossen</target>
+        <target>Veröffentlichen mit Fehlern abgeschlossen</target>
       </segment>
     </unit>
     <unit id="review.stage.comment">
-      <segment>
+      <segment state="final">
         <source>Ready for chief editor review</source>
-        <target state="translated">Bereit für die Chefredaktion</target>
+        <target>Bereit für die Chefredaktion</target>
       </segment>
     </unit>
     <unit id="review.success.title">
-      <segment>
+      <segment state="final">
         <source>Marked for review</source>
-        <target state="translated">Zur Prüfung markiert</target>
+        <target>Zur Prüfung markiert</target>
       </segment>
     </unit>
     <unit id="review.success.message">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# item marked for review.} other {# items marked for review.}}</source>
-        <target state="translated">{count, plural, one {# Element zur Prüfung markiert.} other {# Elemente zur Prüfung markiert.}}</target>
+        <target>{count, plural, one {# Element zur Prüfung markiert.} other {# Elemente zur Prüfung markiert.}}</target>
       </segment>
     </unit>
     <unit id="review.warning.title">
-      <segment>
+      <segment state="final">
         <source>Review request finished with errors</source>
-        <target state="translated">Prüfanfrage mit Fehlern abgeschlossen</target>
+        <target>Prüfanfrage mit Fehlern abgeschlossen</target>
       </segment>
     </unit>
     <unit id="approval.stage.comment">
-      <segment>
+      <segment state="final">
         <source>Approved by chief editor</source>
-        <target state="translated">Von der Chefredaktion freigegeben</target>
+        <target>Von der Chefredaktion freigegeben</target>
       </segment>
     </unit>
     <unit id="approval.success.title">
-      <segment>
+      <segment state="final">
         <source>Approved and published</source>
-        <target state="translated">Freigegeben und veröffentlicht</target>
+        <target>Freigegeben und veröffentlicht</target>
       </segment>
     </unit>
     <unit id="approval.success.message">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# item approved and published.} other {# items approved and published.}}</source>
-        <target state="translated">{count, plural, one {# Element freigegeben und veröffentlicht.} other {# Elemente freigegeben und veröffentlicht.}}</target>
+        <target>{count, plural, one {# Element freigegeben und veröffentlicht.} other {# Elemente freigegeben und veröffentlicht.}}</target>
       </segment>
     </unit>
     <unit id="approval.warning.title">
-      <segment>
+      <segment state="final">
         <source>Approval finished with errors</source>
-        <target state="translated">Freigabe mit Fehlern abgeschlossen</target>
+        <target>Freigabe mit Fehlern abgeschlossen</target>
       </segment>
     </unit>
     <unit id="publish.failedTitle">
-      <segment>
+      <segment state="final">
         <source>Publish failed</source>
-        <target state="translated">Veröffentlichen fehlgeschlagen</target>
+        <target>Veröffentlichen fehlgeschlagen</target>
       </segment>
     </unit>
     <unit id="error.unknown">
-      <segment>
+      <segment state="final">
         <source>Unknown error.</source>
-        <target state="translated">Unbekannter Fehler.</target>
+        <target>Unbekannter Fehler.</target>
       </segment>
     </unit>
     <unit id="error.accessDenied">
-      <segment>
+      <segment state="final">
         <source>You do not have permission to access this page or record.</source>
-        <target state="translated">Sie haben keine Berechtigung, auf diese Seite oder diesen Datensatz zuzugreifen.</target>
+        <target>Sie haben keine Berechtigung, auf diese Seite oder diesen Datensatz zuzugreifen.</target>
       </segment>
     </unit>
     <unit id="error.noPublishPermission">
-      <segment>
+      <segment state="final">
         <source>You do not have permission to publish in this workspace.</source>
-        <target state="translated">Sie haben keine Berechtigung, in diesem Workspace zu veröffentlichen.</target>
+        <target>Sie haben keine Berechtigung, in diesem Workspace zu veröffentlichen.</target>
       </segment>
     </unit>
     <unit id="error.noTablePermission">
-      <segment>
+      <segment state="final">
         <source>You do not have permission to modify records of this type.</source>
-        <target state="translated">Sie haben keine Berechtigung, Datensätze dieses Typs zu bearbeiten.</target>
+        <target>Sie haben keine Berechtigung, Datensätze dieses Typs zu bearbeiten.</target>
       </segment>
     </unit>
     <unit id="error.unexpected">
-      <segment>
+      <segment state="final">
         <source>Unexpected error.</source>
-        <target state="translated">Unerwarteter Fehler.</target>
+        <target>Unerwarteter Fehler.</target>
       </segment>
     </unit>
     <unit id="error.disabled">
-      <segment>
+      <segment state="final">
         <source>Easy Workspace is disabled by configuration.</source>
-        <target state="translated">Easy Workspace ist per Konfiguration deaktiviert.</target>
+        <target>Easy Workspace ist per Konfiguration deaktiviert.</target>
       </segment>
     </unit>
     <unit id="error.invalidRecord">
-      <segment>
+      <segment state="final">
         <source>Invalid table or record id.</source>
-        <target state="translated">Ungültige Tabelle oder Datensatz-ID.</target>
+        <target>Ungültige Tabelle oder Datensatz-ID.</target>
       </segment>
     </unit>
     <unit id="error.recordNotFound">
-      <segment>
+      <segment state="final">
         <source>Record not found or not accessible in this workspace.</source>
-        <target state="translated">Datensatz wurde nicht gefunden oder ist in diesem Workspace nicht zugänglich.</target>
+        <target>Datensatz wurde nicht gefunden oder ist in diesem Workspace nicht zugänglich.</target>
       </segment>
     </unit>
     <unit id="error.invalidArguments">
-      <segment>
+      <segment state="final">
         <source>Invalid arguments.</source>
-        <target state="translated">Ungültige Argumente.</target>
+        <target>Ungültige Argumente.</target>
       </segment>
     </unit>
     <unit id="error.unknownRollbackMode">
-      <segment>
+      <segment state="final">
         <source>Unknown rollback mode.</source>
-        <target state="translated">Unbekannter Zurücksetzen-Modus.</target>
+        <target>Unbekannter Zurücksetzen-Modus.</target>
       </segment>
     </unit>
     <unit id="error.nothingToRollback">
-      <segment>
+      <segment state="final">
         <source>Nothing to roll back at this entry. The history entry may be older than the live baseline, or the diff is empty.</source>
-        <target state="translated">Bei diesem Eintrag gibt es nichts zurückzusetzen. Der Verlaufseintrag ist möglicherweise älter als die Live-Basis oder der Diff ist leer.</target>
+        <target>Bei diesem Eintrag gibt es nichts zurückzusetzen. Der Verlaufseintrag ist möglicherweise älter als die Live-Basis oder der Diff ist leer.</target>
       </segment>
     </unit>
     <unit id="error.rollbackFailed">
-      <segment>
+      <segment state="final">
         <source>Could not roll back the selected history entry.</source>
-        <target state="translated">Der ausgewählte Verlaufseintrag konnte nicht zurückgesetzt werden.</target>
+        <target>Der ausgewählte Verlaufseintrag konnte nicht zurückgesetzt werden.</target>
       </segment>
     </unit>
     <unit id="error.invalidSelections">
-      <segment>
+      <segment state="final">
         <source>Invalid selections payload.</source>
-        <target state="translated">Ungültige Auswahl-Nutzlast.</target>
+        <target>Ungültige Auswahl-Nutzlast.</target>
       </segment>
     </unit>
     <unit id="error.missingTableWorkspace">
-      <segment>
+      <segment state="final">
         <source>Missing or unsupported table / workspaceUid.</source>
-        <target state="translated">Fehlende oder nicht unterstützte Tabelle / workspaceUid.</target>
+        <target>Fehlende oder nicht unterstützte Tabelle / workspaceUid.</target>
       </segment>
     </unit>
     <unit id="error.revertDisabled">
-      <segment>
+      <segment state="final">
         <source>Revert is disabled by TSconfig.</source>
-        <target state="translated">Zurücksetzen ist per TSconfig deaktiviert.</target>
+        <target>Zurücksetzen ist per TSconfig deaktiviert.</target>
       </segment>
     </unit>
     <unit id="error.missingPageUid">
-      <segment>
+      <segment state="final">
         <source>Missing pageUid.</source>
-        <target state="translated">pageUid fehlt.</target>
+        <target>pageUid fehlt.</target>
       </segment>
     </unit>
     <unit id="error.previewLinkDisabled">
-      <segment>
+      <segment state="final">
         <source>Preview link is disabled by TSconfig.</source>
-        <target state="translated">Vorschau-Link ist per TSconfig deaktiviert.</target>
+        <target>Vorschau-Link ist per TSconfig deaktiviert.</target>
       </segment>
     </unit>
     <unit id="error.previewLinkBuild">
-      <segment>
+      <segment state="final">
         <source>Could not build a preview link for this page.</source>
-        <target state="translated">Vorschau-Link für diese Seite konnte nicht erzeugt werden.</target>
+        <target>Vorschau-Link für diese Seite konnte nicht erzeugt werden.</target>
       </segment>
     </unit>
     <unit id="error.publishFromLive">
-      <segment>
+      <segment state="final">
         <source>Cannot publish from the live workspace.</source>
-        <target state="translated">Aus dem Live-Workspace kann nicht veröffentlicht werden.</target>
+        <target>Aus dem Live-Workspace kann nicht veröffentlicht werden.</target>
       </segment>
     </unit>
     <unit id="error.selectionWrongWorkspace">
-      <segment>
+      <segment state="final">
         <source>Selection contained records that do not belong to the active workspace.</source>
-        <target state="translated">Die Auswahl enthielt Datensätze, die nicht zum aktiven Workspace gehören.</target>
+        <target>Die Auswahl enthielt Datensätze, die nicht zum aktiven Workspace gehören.</target>
       </segment>
     </unit>
     <unit id="error.noPublishableRecords">
-      <segment>
+      <segment state="final">
         <source>No publishable records in selection.</source>
-        <target state="translated">Keine veröffentlichbaren Datensätze in der Auswahl.</target>
+        <target>Keine veröffentlichbaren Datensätze in der Auswahl.</target>
       </segment>
     </unit>
     <unit id="error.recordWrongWorkspace">
-      <segment>
+      <segment state="final">
         <source>Record does not belong to the active workspace.</source>
-        <target state="translated">Datensatz gehört nicht zum aktiven Workspace.</target>
+        <target>Datensatz gehört nicht zum aktiven Workspace.</target>
       </segment>
     </unit>
     <unit id="error.discardNotApplied">
-      <segment>
+      <segment state="final">
         <source>TYPO3 did not remove the workspace version. Reload the backend and try discarding again.</source>
-        <target state="translated">TYPO3 hat die Workspace-Version nicht entfernt. Bitte das Backend neu laden und erneut verwerfen.</target>
+        <target>TYPO3 hat die Workspace-Version nicht entfernt. Bitte das Backend neu laden und erneut verwerfen.</target>
       </segment>
     </unit>
     <unit id="history.action.created">
-      <segment>
+      <segment state="final">
         <source>Created</source>
-        <target state="translated">Erstellt</target>
+        <target>Erstellt</target>
       </segment>
     </unit>
     <unit id="history.action.modified">
-      <segment>
+      <segment state="final">
         <source>Changed</source>
-        <target state="translated">Geändert</target>
+        <target>Geändert</target>
       </segment>
     </unit>
     <unit id="history.action.moved">
-      <segment>
+      <segment state="final">
         <source>Moved</source>
-        <target state="translated">Verschoben</target>
+        <target>Verschoben</target>
       </segment>
     </unit>
     <unit id="history.action.deleted">
-      <segment>
+      <segment state="final">
         <source>Deleted</source>
-        <target state="translated">Gelöscht</target>
+        <target>Gelöscht</target>
       </segment>
     </unit>
     <unit id="history.action.changed">
-      <segment>
+      <segment state="final">
         <source>Changed</source>
-        <target state="translated">Geändert</target>
+        <target>Geändert</target>
       </segment>
     </unit>
     <unit id="history.user.system">
-      <segment>
+      <segment state="final">
         <source>System</source>
-        <target state="translated">System</target>
+        <target>System</target>
       </segment>
     </unit>
     <unit id="history.user.fallback">
-      <segment>
+      <segment state="final">
         <source>User #{uid}</source>
-        <target state="translated">Benutzer #{uid}</target>
+        <target>Benutzer #{uid}</target>
       </segment>
     </unit>
     <unit id="history.editCount">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# edit} other {# edits}}</source>
-        <target state="translated">{count, plural, one {# Bearbeitung} other {# Bearbeitungen}}</target>
+        <target>{count, plural, one {# Bearbeitung} other {# Bearbeitungen}}</target>
       </segment>
     </unit>
     <unit id="history.tab.record">
-      <segment>
+      <segment state="final">
         <source>Record history</source>
-        <target state="translated">Datensatzverlauf</target>
+        <target>Datensatzverlauf</target>
       </segment>
     </unit>
     <unit id="history.tab.page">
-      <segment>
+      <segment state="final">
         <source>Whole page history</source>
-        <target state="translated">Verlauf der ganzen Seite</target>
+        <target>Verlauf der ganzen Seite</target>
       </segment>
     </unit>
     <unit id="history.aria">
-      <segment>
+      <segment state="final">
         <source>Workspace edit history</source>
-        <target state="translated">Workspace-Bearbeitungsverlauf</target>
+        <target>Workspace-Bearbeitungsverlauf</target>
       </segment>
     </unit>
     <unit id="history.rollback.linearTitle">
-      <segment>
+      <segment state="final">
         <source>Revert this edit and every later edit on this record</source>
-        <target state="translated">Diese Bearbeitung und jede spätere Bearbeitung an diesem Datensatz zurücksetzen</target>
+        <target>Diese Bearbeitung und jede spätere Bearbeitung an diesem Datensatz zurücksetzen</target>
       </segment>
     </unit>
     <unit id="history.rollback.linear">
-      <segment>
+      <segment state="final">
         <source>Revert to before</source>
-        <target state="translated">Auf vorher zurücksetzen</target>
+        <target>Auf vorher zurücksetzen</target>
       </segment>
     </unit>
     <unit id="history.rollback.fieldTitle">
-      <segment>
+      <segment state="final">
         <source>Revert only this field change</source>
-        <target state="translated">Nur diese Feldänderung zurücksetzen</target>
+        <target>Nur diese Feldänderung zurücksetzen</target>
       </segment>
     </unit>
     <unit id="history.rollback.fieldAria">
-      <segment>
+      <segment state="final">
         <source>Revert</source>
-        <target state="translated">Zurücksetzen</target>
+        <target>Zurücksetzen</target>
       </segment>
     </unit>
     <unit id="history.empty">
-      <segment>
+      <segment state="final">
         <source>No workspace edit history recorded for this record yet.</source>
-        <target state="translated">Für diesen Datensatz wurde noch kein Workspace-Bearbeitungsverlauf aufgezeichnet.</target>
+        <target>Für diesen Datensatz wurde noch kein Workspace-Bearbeitungsverlauf aufgezeichnet.</target>
       </segment>
     </unit>
     <unit id="history.openEditor">
-      <segment>
+      <segment state="final">
         <source>Open in form editor</source>
-        <target state="translated">Im Formular-Editor öffnen</target>
+        <target>Im Formular-Editor öffnen</target>
       </segment>
     </unit>
     <unit id="toolbar.dialog.aria">
-      <segment>
+      <segment state="final">
         <source>Workspace publish</source>
-        <target state="translated">Workspace veröffentlichen</target>
+        <target>Workspace veröffentlichen</target>
       </segment>
     </unit>
     <unit id="toolbar.refresh">
-      <segment>
+      <segment state="final">
         <source>Refresh</source>
-        <target state="translated">Aktualisieren</target>
+        <target>Aktualisieren</target>
       </segment>
     </unit>
     <unit id="toolbar.count.onPage">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# on this page} other {# on this page}}</source>
-        <target state="translated">{count, plural, one {# auf dieser Seite} other {# auf dieser Seite}}</target>
+        <target>{count, plural, one {# auf dieser Seite} other {# auf dieser Seite}}</target>
       </segment>
     </unit>
     <unit id="toolbar.count.elsewhere">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# elsewhere in the workspace} other {# elsewhere in the workspace}}</source>
-        <target state="translated">{count, plural, one {# an anderer Stelle im Workspace} other {# an anderer Stelle im Workspace}}</target>
+        <target>{count, plural, one {# an anderer Stelle im Workspace} other {# an anderer Stelle im Workspace}}</target>
       </segment>
     </unit>
     <unit id="toolbar.count.workspace">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# pending in this workspace} other {# pending in this workspace}}</source>
-        <target state="translated">{count, plural, one {# ausstehend in diesem Workspace} other {# ausstehend in diesem Workspace}}</target>
+        <target>{count, plural, one {# ausstehend in diesem Workspace} other {# ausstehend in diesem Workspace}}</target>
       </segment>
     </unit>
     <unit id="toolbar.count.none">
-      <segment>
+      <segment state="final">
         <source>Nothing pending</source>
-        <target state="translated">Nichts ausstehend</target>
+        <target>Nichts ausstehend</target>
       </segment>
     </unit>
     <unit id="toolbar.stage.mixed">
-      <segment>
+      <segment state="final">
         <source>Mixed stages</source>
-        <target state="translated">Gemischte Stufen</target>
+        <target>Gemischte Stufen</target>
       </segment>
     </unit>
     <unit id="toolbar.empty.title">
-      <segment>
+      <segment state="final">
         <source>Nothing to publish on this page</source>
-        <target state="translated">Auf dieser Seite gibt es nichts zu veröffentlichen</target>
+        <target>Auf dieser Seite gibt es nichts zu veröffentlichen</target>
       </segment>
     </unit>
     <unit id="toolbar.retry">
-      <segment>
+      <segment state="final">
         <source>Try again</source>
-        <target state="translated">Erneut versuchen</target>
+        <target>Erneut versuchen</target>
       </segment>
     </unit>
     <unit id="toolbar.openModule">
-      <segment>
+      <segment state="final">
         <source>Open module</source>
-        <target state="translated">Modul öffnen</target>
+        <target>Modul öffnen</target>
       </segment>
     </unit>
     <unit id="toolbar.publishCount">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {Publish # change} other {Publish # changes}}</source>
-        <target state="translated">{count, plural, one {# Änderung veröffentlichen} other {# Änderungen veröffentlichen}}</target>
+        <target>{count, plural, one {# Änderung veröffentlichen} other {# Änderungen veröffentlichen}}</target>
       </segment>
     </unit>
     <unit id="toolbar.preview.open">
-      <segment>
+      <segment state="final">
         <source>Preview</source>
-        <target state="translated">Vorschau</target>
+        <target>Vorschau</target>
       </segment>
     </unit>
     <unit id="toolbar.preview.openTitle">
-      <segment>
+      <segment state="final">
         <source>Open the workspace preview in a new tab</source>
-        <target state="translated">Workspace-Vorschau in neuem Tab öffnen</target>
+        <target>Workspace-Vorschau in neuem Tab öffnen</target>
       </segment>
     </unit>
     <unit id="toolbar.preview.copyLink">
-      <segment>
+      <segment state="final">
         <source>Copy preview link</source>
-        <target state="translated">Vorschau-Link kopieren</target>
+        <target>Vorschau-Link kopieren</target>
       </segment>
     </unit>
     <unit id="toolbar.preview.more">
-      <segment>
+      <segment state="final">
         <source>More preview actions</source>
-        <target state="translated">Weitere Vorschau-Aktionen</target>
+        <target>Weitere Vorschau-Aktionen</target>
       </segment>
     </unit>
     <unit id="toolbar.row.select">
-      <segment>
+      <segment state="final">
         <source>Select "{title}"</source>
-        <target state="translated">"{title}" auswählen</target>
+        <target>"{title}" auswählen</target>
       </segment>
     </unit>
     <unit id="toolbar.row.edit">
-      <segment>
+      <segment state="final">
         <source>Edit</source>
-        <target state="translated">Bearbeiten</target>
+        <target>Bearbeiten</target>
       </segment>
     </unit>
     <unit id="toolbar.row.diff">
-      <segment>
+      <segment state="final">
         <source>Show changes and history</source>
-        <target state="translated">Änderungen und Verlauf anzeigen</target>
+        <target>Änderungen und Verlauf anzeigen</target>
       </segment>
     </unit>
     <unit id="toolbar.row.preview">
-      <segment>
+      <segment state="final">
         <source>Show in preview</source>
-        <target state="translated">In der Vorschau anzeigen</target>
+        <target>In der Vorschau anzeigen</target>
       </segment>
     </unit>
     <unit id="toolbar.group.files">
-      <segment>
+      <segment state="final">
         <source>Files in this workspace</source>
-        <target state="translated">Dateien in diesem Workspace</target>
+        <target>Dateien in diesem Workspace</target>
       </segment>
     </unit>
     <unit id="toolbar.keyboardHint">
-      <segment>
+      <segment state="final">
         <source>Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions and opens sections, Left arrow closes them, Escape closes.</source>
-        <target state="translated">Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Pfeil rechts erreicht die Aktionen und öffnet Abschnitte, Pfeil links schließt sie, Escape schließt.</target>
+        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Pfeil rechts erreicht die Aktionen und öffnet Abschnitte, Pfeil links schließt sie, Escape schließt.</target>
       </segment>
     </unit>
     <unit id="change.new">
-      <segment>
+      <segment state="final">
         <source>New</source>
-        <target state="translated">Neu</target>
+        <target>Neu</target>
       </segment>
     </unit>
     <unit id="change.changed">
-      <segment>
+      <segment state="final">
         <source>Changed</source>
-        <target state="translated">Geändert</target>
+        <target>Geändert</target>
       </segment>
     </unit>
     <unit id="change.deleted">
-      <segment>
+      <segment state="final">
         <source>Deleted</source>
-        <target state="translated">Gelöscht</target>
+        <target>Gelöscht</target>
       </segment>
     </unit>
     <unit id="change.moved">
-      <segment>
+      <segment state="final">
         <source>Moved</source>
-        <target state="translated">Verschoben</target>
+        <target>Verschoben</target>
       </segment>
     </unit>
     <unit id="time.now">
-      <segment>
+      <segment state="final">
         <source>just now</source>
-        <target state="translated">gerade eben</target>
+        <target>gerade eben</target>
       </segment>
     </unit>
     <unit id="time.minutes">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# min ago} other {# min ago}}</source>
-        <target state="translated">{count, plural, one {vor # Min.} other {vor # Min.}}</target>
+        <target>{count, plural, one {vor # Min.} other {vor # Min.}}</target>
       </segment>
     </unit>
     <unit id="time.hours">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# h ago} other {# h ago}}</source>
-        <target state="translated">{count, plural, one {vor # Std.} other {vor # Std.}}</target>
+        <target>{count, plural, one {vor # Std.} other {vor # Std.}}</target>
       </segment>
     </unit>
     <unit id="time.days">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# day ago} other {# days ago}}</source>
-        <target state="translated">{count, plural, one {vor # Tag} other {vor # Tagen}}</target>
+        <target>{count, plural, one {vor # Tag} other {vor # Tagen}}</target>
       </segment>
     </unit>
     <unit id="toolbar.stage.label">
-      <segment>
+      <segment state="final">
         <source>Stage: {stage}</source>
-        <target state="translated">Stufe: {stage}</target>
+        <target>Stufe: {stage}</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.page">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change on this page} other {# changes on this page}}</source>
-        <target state="translated">{count, plural, one {# Änderung auf dieser Seite} other {# Änderungen auf dieser Seite}}</target>
+        <target>{count, plural, one {# Änderung auf dieser Seite} other {# Änderungen auf dieser Seite}}</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.news">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change in this article} other {# changes in this article}}</source>
-        <target state="translated">{count, plural, one {# Änderung in diesem Artikel} other {# Änderungen in diesem Artikel}}</target>
+        <target>{count, plural, one {# Änderung in diesem Artikel} other {# Änderungen in diesem Artikel}}</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.elsewhere">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# more in this workspace} other {# more in this workspace}}</source>
-        <target state="translated">{count, plural, one {# weitere im Workspace} other {# weitere im Workspace}}</target>
+        <target>{count, plural, one {# weitere im Workspace} other {# weitere im Workspace}}</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.otherLanguages">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# of them in another language} other {# of them in other languages}}</source>
-        <target state="translated">{count, plural, one {# davon in einer anderen Sprache} other {# davon in anderen Sprachen}}</target>
+        <target>{count, plural, one {# davon in einer anderen Sprache} other {# davon in anderen Sprachen}}</target>
       </segment>
     </unit>
     <unit id="toolbar.selection.count">
-      <segment>
+      <segment state="final">
         <source>{selected} of {total} selected</source>
-        <target state="translated">{selected} von {total} ausgewählt</target>
+        <target>{selected} von {total} ausgewählt</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.inView">
-      <segment>
+      <segment state="final">
         <source>{language} · in this view</source>
-        <target state="translated">{language} · in dieser Ansicht</target>
+        <target>{language} · in dieser Ansicht</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.inViewMany">
-      <segment>
+      <segment state="final">
         <source>In this view</source>
-        <target state="translated">In dieser Ansicht</target>
+        <target>In dieser Ansicht</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.other">
-      <segment>
+      <segment state="final">
         <source>Other languages</source>
-        <target state="translated">Andere Sprachen</target>
+        <target>Andere Sprachen</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.otherHint">
-      <segment>
+      <segment state="final">
         <source>Not visible while the page is shown in {language}. They publish together with the rest; switch the language to see them on the page.</source>
-        <target state="translated">Nicht zu sehen, solange die Seite auf {language} angezeigt wird. Sie werden mit veröffentlicht; auf der Seite erscheinen sie erst nach einem Sprachwechsel.</target>
+        <target>Nicht zu sehen, solange die Seite auf {language} angezeigt wird. Sie werden mit veröffentlicht; auf der Seite erscheinen sie erst nach einem Sprachwechsel.</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.otherHintMany">
-      <segment>
+      <segment state="final">
         <source>Not visible in the current view. They publish together with the rest; switch the language to see them on the page.</source>
-        <target state="translated">In der aktuellen Ansicht nicht zu sehen. Sie werden mit veröffentlicht; auf der Seite erscheinen sie erst nach einem Sprachwechsel.</target>
+        <target>In der aktuellen Ansicht nicht zu sehen. Sie werden mit veröffentlicht; auf der Seite erscheinen sie erst nach einem Sprachwechsel.</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.count">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change} other {# changes}}</source>
-        <target state="translated">{count, plural, one {# Änderung} other {# Änderungen}}</target>
+        <target>{count, plural, one {# Änderung} other {# Änderungen}}</target>
       </segment>
     </unit>
     <unit id="toolbar.row.language">
-      <segment>
+      <segment state="final">
         <source>Language: {language}</source>
-        <target state="translated">Sprache: {language}</target>
+        <target>Sprache: {language}</target>
       </segment>
     </unit>
     <unit id="toolbar.row.partOf">
-      <segment>
+      <segment state="final">
         <source>in {title}</source>
-        <target state="translated">in {title}</target>
+        <target>in {title}</target>
       </segment>
     </unit>
     <unit id="toolbar.row.notInView">
-      <segment>
+      <segment state="final">
         <source>Only visible on the page in the {language} view</source>
-        <target state="translated">Auf der Seite nur in der Sprachansicht {language} zu sehen</target>
+        <target>Auf der Seite nur in der Sprachansicht {language} zu sehen</target>
       </segment>
     </unit>
     <unit id="toolbar.row.children">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# related change} other {# related changes}}</source>
-        <target state="translated">{count, plural, one {# zugehörige Änderung} other {# zugehörige Änderungen}}</target>
+        <target>{count, plural, one {# zugehörige Änderung} other {# zugehörige Änderungen}}</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.otherHintShort">
-      <segment>
+      <segment state="final">
         <source>not shown in {language}</source>
-        <target state="translated">in {language} nicht sichtbar</target>
+        <target>in {language} nicht sichtbar</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.otherHintShortMany">
-      <segment>
+      <segment state="final">
         <source>not shown in this view</source>
-        <target state="translated">in dieser Ansicht nicht sichtbar</target>
+        <target>in dieser Ansicht nicht sichtbar</target>
       </segment>
     </unit>
     <unit id="toolbar.languages.translations">
-      <segment>
+      <segment state="final">
         <source>Translations</source>
-        <target state="translated">Übersetzungen</target>
+        <target>Übersetzungen</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.nonePage">
-      <segment>
+      <segment state="final">
         <source>No changes on this page</source>
-        <target state="translated">Keine Änderungen auf dieser Seite</target>
+        <target>Keine Änderungen auf dieser Seite</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.noneNews">
-      <segment>
+      <segment state="final">
         <source>No changes in this article</source>
-        <target state="translated">Keine Änderungen in diesem Artikel</target>
+        <target>Keine Änderungen in diesem Artikel</target>
       </segment>
     </unit>
     <unit id="toolbar.summary.copies">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# unchanged copy} other {# unchanged copies}}</source>
-        <target state="translated">{count, plural, one {# unveränderte Kopie} other {# unveränderte Kopien}}</target>
+        <target>{count, plural, one {# unveränderte Kopie} other {# unveränderte Kopien}}</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.synced">
-      <segment>
+      <segment state="final">
         <source>Changes in the translations too ({fields}):</source>
-        <target state="translated">Ändert sich auch in den Übersetzungen ({fields}):</target>
+        <target>Ändert sich auch in den Übersetzungen ({fields}):</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.moved">
-      <segment>
+      <segment state="final">
         <source>Translations move along:</source>
-        <target state="translated">Übersetzungen werden mitverschoben:</target>
+        <target>Übersetzungen werden mitverschoben:</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.deleted">
-      <segment>
+      <segment state="final">
         <source>Translations are deleted too:</source>
-        <target state="translated">Übersetzungen werden mitgelöscht:</target>
+        <target>Übersetzungen werden mitgelöscht:</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.help">
-      <segment>
+      <segment state="final">
         <source>TYPO3 applies this to the translations as well. They go live, are sent to review and are discarded together with this change.</source>
-        <target state="translated">TYPO3 überträgt das auch auf die Übersetzungen. Sie gehen mit dieser Änderung live, in die Prüfung und werden mit ihr verworfen.</target>
+        <target>TYPO3 überträgt das auch auf die Übersetzungen. Sie gehen mit dieser Änderung live, in die Prüfung und werden mit ihr verworfen.</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.edit">
-      <segment>
+      <segment state="final">
         <source>{code}: edit the "{language}" translation</source>
-        <target state="translated">{code}: Übersetzung „{language}“ bearbeiten</target>
+        <target>{code}: Übersetzung „{language}“ bearbeiten</target>
       </segment>
     </unit>
     <unit id="toolbar.companions.nowOwn">
-      <segment>
+      <segment state="final">
         <source>The "{language}" translation is now a change of its own.</source>
-        <target state="translated">Die Übersetzung „{language}“ ist jetzt eine eigene Änderung.</target>
+        <target>Die Übersetzung „{language}“ ist jetzt eine eigene Änderung.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.title">
-      <segment>
+      <segment state="final">
         <source>Unchanged copies</source>
-        <target state="translated">Unveränderte Kopien</target>
+        <target>Unveränderte Kopien</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.hint">
-      <segment>
+      <segment state="final">
         <source>Made by TYPO3, same content as live. Discarding them changes nothing on the website.</source>
-        <target state="translated">Von TYPO3 angelegt, Inhalt wie live. Verwerfen ändert nichts an der Website.</target>
+        <target>Von TYPO3 angelegt, Inhalt wie live. Verwerfen ändert nichts an der Website.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.discard">
-      <segment>
+      <segment state="final">
         <source>Discard copies</source>
-        <target state="translated">Kopien verwerfen</target>
+        <target>Kopien verwerfen</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.discarding">
-      <segment>
+      <segment state="final">
         <source>Discarding…</source>
-        <target state="translated">Wird verworfen …</target>
+        <target>Wird verworfen …</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.success.title">
-      <segment>
+      <segment state="final">
         <source>Cleaned up</source>
-        <target state="translated">Aufgeräumt</target>
+        <target>Aufgeräumt</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.success.message">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# unchanged copy discarded.} other {# unchanged copies discarded.}}</source>
-        <target state="translated">{count, plural, one {# unveränderte Kopie verworfen.} other {# unveränderte Kopien verworfen.}}</target>
+        <target>{count, plural, one {# unveränderte Kopie verworfen.} other {# unveränderte Kopien verworfen.}}</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.skipped">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# copy was edited meanwhile and was kept.} other {# copies were edited meanwhile and were kept.}}</source>
-        <target state="translated">{count, plural, one {# Kopie wurde inzwischen bearbeitet und bleibt erhalten.} other {# Kopien wurden inzwischen bearbeitet und bleiben erhalten.}}</target>
+        <target>{count, plural, one {# Kopie wurde inzwischen bearbeitet und bleibt erhalten.} other {# Kopien wurden inzwischen bearbeitet und bleiben erhalten.}}</target>
       </segment>
     </unit>
     <unit id="toolbar.section.select">
-      <segment>
+      <segment state="final">
         <source>Select all changes in "{section}"</source>
-        <target state="translated">Alle Änderungen in „{section}“ auswählen</target>
+        <target>Alle Änderungen in „{section}“ auswählen</target>
       </segment>
     </unit>
     <unit id="toolbar.row.byYou">
-      <segment>
+      <segment state="final">
         <source>by you</source>
-        <target state="translated">von Ihnen</target>
+        <target>von Ihnen</target>
       </segment>
     </unit>
     <unit id="toolbar.row.by">
-      <segment>
+      <segment state="final">
         <source>by {name}</source>
-        <target state="translated">von {name}</target>
+        <target>von {name}</target>
       </segment>
     </unit>
     <unit id="toolbar.selection.all">
-      <segment>
+      <segment state="final">
         <source>All ({total})</source>
-        <target state="translated">Alle ({total})</target>
+        <target>Alle ({total})</target>
       </segment>
     </unit>
     <unit id="toolbar.publish.noneSelected">
-      <segment>
+      <segment state="final">
         <source>Select at least one change.</source>
-        <target state="translated">Wählen Sie mindestens eine Änderung aus.</target>
+        <target>Wählen Sie mindestens eine Änderung aus.</target>
       </segment>
     </unit>
     <unit id="toolbar.empty.elsewhere">
-      <segment>
+      <segment state="final">
         <source>Show in the module</source>
-        <target state="translated">Im Modul anzeigen</target>
+        <target>Im Modul anzeigen</target>
       </segment>
     </unit>
     <unit id="toolbar.status.refreshed">
-      <segment>
+      <segment state="final">
         <source>List updated</source>
-        <target state="translated">Liste aktualisiert</target>
+        <target>Liste aktualisiert</target>
       </segment>
     </unit>
     <unit id="publish.companionsSkipped">
-      <segment>
+      <segment state="final">
         <source>Not published along because they were edited meanwhile: {languages}. These translations are now listed as changes of their own.</source>
-        <target state="translated">Nicht mitveröffentlicht, weil inzwischen bearbeitet: {languages}. Diese Übersetzungen stehen jetzt als eigene Änderung in der Liste.</target>
+        <target>Nicht mitveröffentlicht, weil inzwischen bearbeitet: {languages}. Diese Übersetzungen stehen jetzt als eigene Änderung in der Liste.</target>
       </segment>
     </unit>
     <unit id="discard.modal.companions.synced">
-      <segment>
+      <segment state="final">
         <source>The translations ({languages}) keep their published values.</source>
-        <target state="translated">Die Übersetzungen ({languages}) behalten ihre veröffentlichten Werte.</target>
+        <target>Die Übersetzungen ({languages}) behalten ihre veröffentlichten Werte.</target>
       </segment>
     </unit>
     <unit id="discard.modal.companions.moved">
-      <segment>
+      <segment state="final">
         <source>The translations ({languages}) stay in place too.</source>
-        <target state="translated">Auch die Übersetzungen ({languages}) bleiben an ihrer Stelle.</target>
+        <target>Auch die Übersetzungen ({languages}) bleiben an ihrer Stelle.</target>
       </segment>
     </unit>
     <unit id="discard.modal.companions.deleted">
-      <segment>
+      <segment state="final">
         <source>The translations ({languages}) are not deleted either.</source>
-        <target state="translated">Auch die Übersetzungen ({languages}) werden nicht gelöscht.</target>
+        <target>Auch die Übersetzungen ({languages}) werden nicht gelöscht.</target>
       </segment>
     </unit>
     <unit id="discard.modal.dependents">
-      <segment>
+      <segment state="final">
         <source>New translations of this element are removed too: {languages}.</source>
-        <target state="translated">Neue Übersetzungen dieses Elements werden ebenfalls entfernt: {languages}.</target>
+        <target>Neue Übersetzungen dieses Elements werden ebenfalls entfernt: {languages}.</target>
       </segment>
     </unit>
     <unit id="discard.modal.dependentEdits">
-      <segment>
+      <segment state="final">
         <source>Core discards these translations with it, including their own edits: {languages}.</source>
-        <target state="translated">TYPO3 verwirft dabei auch diese Übersetzungen, samt ihren eigenen Änderungen: {languages}.</target>
+        <target>TYPO3 verwirft dabei auch diese Übersetzungen, samt ihren eigenen Änderungen: {languages}.</target>
       </segment>
     </unit>
     <unit id="discard.warning.title">
-      <segment>
+      <segment state="final">
         <source>Discarded with notes</source>
-        <target state="translated">Verworfen – mit Hinweisen</target>
+        <target>Verworfen – mit Hinweisen</target>
       </segment>
     </unit>
     <unit id="module.copy.badge">
-      <segment>
+      <segment state="final">
         <source>Unchanged copy</source>
-        <target state="translated">Unveränderte Kopie</target>
+        <target>Unveränderte Kopie</target>
       </segment>
     </unit>
     <unit id="toolbar.stage.prefix">
-      <segment>
+      <segment state="final">
         <source>Stage:</source>
-        <target state="translated">Stufe:</target>
+        <target>Stufe:</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.edit">
-      <segment>
+      <segment state="final">
         <source>{code}: edit the "{language}" copy</source>
-        <target state="translated">{code}: Kopie „{language}“ bearbeiten</target>
+        <target>{code}: Kopie „{language}“ bearbeiten</target>
       </segment>
     </unit>
     <unit id="toolbar.refreshing">
-      <segment>
+      <segment state="final">
         <source>Refreshing…</source>
-        <target state="translated">Wird aktualisiert…</target>
+        <target>Wird aktualisiert…</target>
       </segment>
     </unit>
     <unit id="userSettings.layout">
-      <segment>
+      <segment state="final">
         <source>Dropdown layout</source>
-        <target state="translated">Darstellung der Veröffentlichungsliste</target>
+        <target>Darstellung der Veröffentlichungsliste</target>
       </segment>
     </unit>
     <unit id="userSettings.layout.default">
-      <segment>
+      <segment state="final">
         <source>Site default</source>
-        <target state="translated">Standard der Website</target>
+        <target>Standard der Website</target>
       </segment>
     </unit>
     <unit id="userSettings.layout.clarity">
-      <segment>
+      <segment state="final">
         <source>Clear — explains what goes live (recommended)</source>
-        <target state="translated">Klar – erklärt, was live geht (empfohlen)</target>
+        <target>Klar – erklärt, was live geht (empfohlen)</target>
       </segment>
     </unit>
     <unit id="userSettings.layout.efficiency">
-      <segment>
+      <segment state="final">
         <source>Efficient — dense, with keyboard shortcuts</source>
-        <target state="translated">Effizient – kompakt, mit Tastenkürzeln</target>
+        <target>Effizient – kompakt, mit Tastenkürzeln</target>
       </segment>
     </unit>
     <unit id="userSettings.layout.core">
-      <segment>
+      <segment state="final">
         <source>TYPO3 Core — accessible, in the backend's style</source>
-        <target state="translated">TYPO3 Core – barrierefrei, im Stil des Backends</target>
+        <target>TYPO3 Core – barrierefrei, im Stil des Backends</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.publish">
-      <segment>
+      <segment state="final">
         <source>publish</source>
-        <target state="translated">veröffentlichen</target>
+        <target>veröffentlichen</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.discard">
-      <segment>
+      <segment state="final">
         <source>discard</source>
-        <target state="translated">verwerfen</target>
+        <target>verwerfen</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.move">
-      <segment>
+      <segment state="final">
         <source>move</source>
-        <target state="translated">bewegen</target>
+        <target>bewegen</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.selectAll">
-      <segment>
+      <segment state="final">
         <source>all</source>
-        <target state="translated">alle</target>
+        <target>alle</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.publishTitle">
-      <segment>
+      <segment state="final">
         <source>Publish the selected changes ({shortcut})</source>
-        <target state="translated">Ausgewählte Änderungen veröffentlichen ({shortcut})</target>
+        <target>Ausgewählte Änderungen veröffentlichen ({shortcut})</target>
       </segment>
     </unit>
     <unit id="toolbar.shortcut.discardTitle">
-      <segment>
+      <segment state="final">
         <source>Discard this change ({shortcut})</source>
-        <target state="translated">Diese Änderung verwerfen ({shortcut})</target>
+        <target>Diese Änderung verwerfen ({shortcut})</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.ctrl">
-      <segment>
+      <segment state="final">
         <source>Ctrl</source>
-        <target state="translated">Strg</target>
+        <target>Strg</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.ctrlTitle">
-      <segment>
+      <segment state="final">
         <source>Control key</source>
-        <target state="translated">Steuerungstaste</target>
+        <target>Steuerungstaste</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.cmd">
-      <segment>
+      <segment state="final">
         <source>⌘</source>
-        <target state="translated">⌘</target>
+        <target>⌘</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.cmdTitle">
-      <segment>
+      <segment state="final">
         <source>Command key</source>
-        <target state="translated">Befehlstaste</target>
+        <target>Befehlstaste</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.enter">
-      <segment>
+      <segment state="final">
         <source>Enter</source>
-        <target state="translated">Enter</target>
+        <target>Enter</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.enterTitle">
-      <segment>
+      <segment state="final">
         <source>Enter key</source>
-        <target state="translated">Eingabetaste</target>
+        <target>Eingabetaste</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.delete">
-      <segment>
+      <segment state="final">
         <source>Del</source>
-        <target state="translated">Entf</target>
+        <target>Entf</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.deleteTitle">
-      <segment>
+      <segment state="final">
         <source>Delete key</source>
-        <target state="translated">Entfernen-Taste</target>
+        <target>Entfernen-Taste</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.arrows">
-      <segment>
+      <segment state="final">
         <source>↑ ↓</source>
-        <target state="translated">↑ ↓</target>
+        <target>↑ ↓</target>
       </segment>
     </unit>
     <unit id="toolbar.kbd.arrowsTitle">
-      <segment>
+      <segment state="final">
         <source>Arrow keys</source>
-        <target state="translated">Pfeiltasten</target>
+        <target>Pfeiltasten</target>
       </segment>
     </unit>
     <unit id="toolbar.keyboardHint.efficiency">
-      <segment>
+      <segment state="final">
         <source>Arrow keys move, Space selects, Enter edits, Delete discards, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
-        <target state="translated">Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Entf verwirft, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
+        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Entf verwirft, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.title">
-      <segment>
+      <segment state="final">
         <source>Discard the unchanged copies?</source>
-        <target state="translated">Unveränderte Kopien verwerfen?</target>
+        <target>Unveränderte Kopien verwerfen?</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.message">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# copy matches} other {# copies match}} the live content. Discarding them changes nothing on the website.</source>
-        <target state="translated">{count, plural, one {# Kopie entspricht} other {# Kopien entsprechen}} dem Live-Inhalt. Verwerfen ändert nichts an der Website.</target>
+        <target>{count, plural, one {# Kopie entspricht} other {# Kopien entsprechen}} dem Live-Inhalt. Verwerfen ändert nichts an der Website.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.button">
-      <segment>
+      <segment state="final">
         <source>Discard</source>
-        <target state="translated">Verwerfen</target>
+        <target>Verwerfen</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.discardOne">
-      <segment>
+      <segment state="final">
         <source>Discard the unchanged copy "{title}"</source>
-        <target state="translated">Unveränderte Kopie „{title}“ verwerfen</target>
+        <target>Unveränderte Kopie „{title}“ verwerfen</target>
       </segment>
     </unit>
     <unit id="toolbar.keyboardHint.efficiencyNoDiscard">
-      <segment>
+      <segment state="final">
         <source>Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
-        <target state="translated">Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
+        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
       </segment>
     </unit>
     <unit id="toolbar.what.new">
-      <segment>
+      <segment state="final">
         <source>New</source>
-        <target state="translated">Neu</target>
+        <target>Neu</target>
       </segment>
     </unit>
     <unit id="toolbar.what.changed">
-      <segment>
+      <segment state="final">
         <source>Changed</source>
-        <target state="translated">Geändert</target>
+        <target>Geändert</target>
       </segment>
     </unit>
     <unit id="toolbar.what.moved">
-      <segment>
+      <segment state="final">
         <source>Moved</source>
-        <target state="translated">Verschoben</target>
+        <target>Verschoben</target>
       </segment>
     </unit>
     <unit id="toolbar.what.deleted">
-      <segment>
+      <segment state="final">
         <source>Deleted</source>
-        <target state="translated">Gelöscht</target>
+        <target>Gelöscht</target>
       </segment>
     </unit>
     <unit id="toolbar.what.hidden">
-      <segment>
+      <segment state="final">
         <source>Hidden</source>
-        <target state="translated">Verborgen</target>
+        <target>Verborgen</target>
       </segment>
     </unit>
     <unit id="toolbar.what.shown">
-      <segment>
+      <segment state="final">
         <source>Visible again</source>
-        <target state="translated">Wieder sichtbar</target>
+        <target>Wieder sichtbar</target>
       </segment>
     </unit>
     <unit id="toolbar.what.more">
-      <segment>
+      <segment state="final">
         <source>+{count} more</source>
-        <target state="translated">+{count} weitere</target>
+        <target>+{count} weitere</target>
       </segment>
     </unit>
     <unit id="toolbar.what.changedPrefix">
-      <segment>
+      <segment state="final">
         <source>Changed:</source>
-        <target state="translated">Geändert:</target>
+        <target>Geändert:</target>
       </segment>
     </unit>
     <unit id="toolbar.view.title">
-      <segment>
+      <segment state="final">
         <source>View</source>
-        <target state="translated">Ansicht</target>
+        <target>Ansicht</target>
       </segment>
     </unit>
     <unit id="toolbar.view.layout">
-      <segment>
+      <segment state="final">
         <source>Layout</source>
-        <target state="translated">Darstellung</target>
+        <target>Darstellung</target>
       </segment>
     </unit>
     <unit id="toolbar.view.related">
-      <segment>
+      <segment state="final">
         <source>Show related records</source>
-        <target state="translated">Zugehörige Datensätze zeigen</target>
+        <target>Zugehörige Datensätze zeigen</target>
       </segment>
     </unit>
     <unit id="toolbar.view.layoutChanged">
-      <segment>
+      <segment state="final">
         <source>Layout: {layout}</source>
-        <target state="translated">Darstellung: {layout}</target>
+        <target>Darstellung: {layout}</target>
       </segment>
     </unit>
     <unit id="toolbar.view.relatedOn">
-      <segment>
+      <segment state="final">
         <source>Related records are shown.</source>
-        <target state="translated">Zugehörige Datensätze werden angezeigt.</target>
+        <target>Zugehörige Datensätze werden angezeigt.</target>
       </segment>
     </unit>
     <unit id="toolbar.view.relatedOff">
-      <segment>
+      <segment state="final">
         <source>Related records are hidden.</source>
-        <target state="translated">Zugehörige Datensätze werden ausgeblendet.</target>
+        <target>Zugehörige Datensätze werden ausgeblendet.</target>
       </segment>
     </unit>
     <unit id="toolbar.status.selection">
-      <segment>
+      <segment state="final">
         <source>{selected} of {total} changes selected for publishing</source>
-        <target state="translated">{selected} von {total} Änderungen zum Veröffentlichen ausgewählt</target>
+        <target>{selected} von {total} Änderungen zum Veröffentlichen ausgewählt</target>
       </segment>
     </unit>
     <unit id="toolbar.empty.titleNews">
-      <segment>
+      <segment state="final">
         <source>Nothing to publish in this article</source>
-        <target state="translated">In diesem Artikel gibt es nichts zu veröffentlichen</target>
+        <target>In diesem Artikel gibt es nichts zu veröffentlichen</target>
       </segment>
     </unit>
     <unit id="toolbar.empty.live">
-      <segment>
+      <segment state="final">
         <source>Everything on this page is live.</source>
-        <target state="translated">Alles auf dieser Seite ist live.</target>
+        <target>Alles auf dieser Seite ist live.</target>
       </segment>
     </unit>
     <unit id="toolbar.empty.liveNews">
-      <segment>
+      <segment state="final">
         <source>Everything in this article is live.</source>
-        <target state="translated">Alles in diesem Artikel ist live.</target>
+        <target>Alles in diesem Artikel ist live.</target>
       </segment>
     </unit>
     <unit id="toolbar.empty.elsewhereText">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change waits on another page of this workspace.} other {# changes wait on other pages of this workspace.}}</source>
-        <target state="translated">{count, plural, one {# Änderung wartet auf einer anderen Seite dieses Workspaces.} other {# Änderungen warten auf anderen Seiten dieses Workspaces.}}</target>
+        <target>{count, plural, one {# Änderung wartet auf einer anderen Seite dieses Workspaces.} other {# Änderungen warten auf anderen Seiten dieses Workspaces.}}</target>
       </segment>
     </unit>
     <unit id="toolbar.loadError.help">
-      <segment>
+      <segment state="final">
         <source>Check the connection and try again. If it keeps failing, review and publish in the module.</source>
-        <target state="translated">Prüfen Sie die Verbindung und versuchen Sie es erneut. Klappt es weiterhin nicht, prüfen und veröffentlichen Sie im Modul.</target>
+        <target>Prüfen Sie die Verbindung und versuchen Sie es erneut. Klappt es weiterhin nicht, prüfen und veröffentlichen Sie im Modul.</target>
       </segment>
     </unit>
     <unit id="toolbar.view.clarity">
-      <segment>
+      <segment state="final">
         <source>Clear</source>
-        <target state="translated">Klar</target>
+        <target>Klar</target>
       </segment>
     </unit>
     <unit id="toolbar.view.clarityHint">
-      <segment>
+      <segment state="final">
         <source>Explains what goes live</source>
-        <target state="translated">Erklärt, was live geht</target>
+        <target>Erklärt, was live geht</target>
       </segment>
     </unit>
     <unit id="toolbar.view.efficiency">
-      <segment>
+      <segment state="final">
         <source>Efficient</source>
-        <target state="translated">Effizient</target>
+        <target>Effizient</target>
       </segment>
     </unit>
     <unit id="toolbar.view.efficiencyHint">
-      <segment>
+      <segment state="final">
         <source>Dense, with keyboard shortcuts</source>
-        <target state="translated">Kompakt, mit Tastenkürzeln</target>
+        <target>Kompakt, mit Tastenkürzeln</target>
       </segment>
     </unit>
     <unit id="toolbar.view.core">
-      <segment>
+      <segment state="final">
         <source>TYPO3 Core</source>
-        <target state="translated">TYPO3 Core</target>
+        <target>TYPO3 Core</target>
       </segment>
     </unit>
     <unit id="toolbar.view.coreHint">
-      <segment>
+      <segment state="final">
         <source>In the backend's own style</source>
-        <target state="translated">Im Stil des Backends</target>
+        <target>Im Stil des Backends</target>
       </segment>
     </unit>
     <unit id="toolbar.publishing.status">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {Publishing # change…} other {Publishing # changes…}}</source>
-        <target state="translated">{count, plural, one {# Änderung wird veröffentlicht …} other {# Änderungen werden veröffentlicht …}}</target>
+        <target>{count, plural, one {# Änderung wird veröffentlicht …} other {# Änderungen werden veröffentlicht …}}</target>
       </segment>
     </unit>
     <unit id="toolbar.publishing.slow">
-      <segment>
+      <segment state="final">
         <source>Still publishing. This can take a moment when the site is busy.</source>
-        <target state="translated">Wird noch veröffentlicht. Bei viel Betrieb kann das einen Moment dauern.</target>
+        <target>Wird noch veröffentlicht. Bei viel Betrieb kann das einen Moment dauern.</target>
       </segment>
     </unit>
     <unit id="publish.failed.stillThere">
-      <segment>
+      <segment state="final">
         <source>{count, plural, one {# change was not published and is still in the workspace.} other {# changes were not published and are still in the workspace.}}</source>
-        <target state="translated">{count, plural, one {# Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.} other {# Änderungen wurden nicht veröffentlicht und sind weiterhin im Workspace.}}</target>
+        <target>{count, plural, one {# Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.} other {# Änderungen wurden nicht veröffentlicht und sind weiterhin im Workspace.}}</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.sameAsLive">
-      <segment>
+      <segment state="final">
         <source>same as live</source>
-        <target state="translated">Inhalt wie live</target>
+        <target>Inhalt wie live</target>
       </segment>
     </unit>
     <unit id="module.copiesAlong">
-      <segment>
+      <segment state="final">
         <source>Workspace copies that go live with it: {languages}</source>
-        <target state="translated">Arbeitskopien, die mit dieser Änderung live gehen: {languages}</target>
+        <target>Arbeitskopien, die mit dieser Änderung live gehen: {languages}</target>
       </segment>
     </unit>
   </file>

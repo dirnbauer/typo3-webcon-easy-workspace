@@ -17,7 +17,7 @@ export function xliffLabels(language = 'de') {
   const file = language === 'en' ? 'locallang.xlf' : `${language}.locallang.xlf`;
   const xml = readFileSync(`${root}Resources/Private/Language/${file}`, 'utf8');
   const labels = {};
-  for (const match of xml.matchAll(/<unit id="([^"]+)">\s*<segment>\s*<source>[\s\S]*?<\/source>\s*<target[^>]*>([\s\S]*?)<\/target>/g)) {
+  for (const match of xml.matchAll(/<unit id="([^"]+)">\s*<segment[^>]*>\s*<source>[\s\S]*?<\/source>\s*<target[^>]*>([\s\S]*?)<\/target>/g)) {
     labels[match[1]] = decode(match[2]);
   }
   return labels;
