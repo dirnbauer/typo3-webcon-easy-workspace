@@ -140,6 +140,7 @@ export function renderOtherLanguages(host, group) {
                  tabindex="-1"
                  .checked=${all}
                  .indeterminate=${some}
+                 ?disabled=${Boolean(host.publishing)}
                  aria-label=${label(host, 'toolbar.section.select', { section: section.title })}
                  title=${label(host, 'toolbar.selection.count', { selected: section.selected, total: section.rows.length })}
                  data-wew-section-check

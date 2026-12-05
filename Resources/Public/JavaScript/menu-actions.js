@@ -195,14 +195,38 @@ export function configuredWorkspaceId(host) {
   return Number.isFinite(configuredId) ? Math.max(0, configuredId) : 0;
 }
 
+// After this long without an answer the dropdown says it is still at work
+// (a busy site can take half a minute for a publish with its cache flushes).
+export const PUBLISH_SLOW_MS = 8000;
+
+/**
+ * Publish the selected edits. From the click until the answer the
+ * publish is visibly in progress: `host.publishing` disables the button
+ * (busy) and the row and section checkboxes and select-all, the status
+ * region says how many changes are being published, and a second click,
+ * a shortcut or a second call does nothing. When the answer is slow, the
+ * footer and the status region say so. Every way out ends in a clear
+ * state: published (rows leave, success notification), or the server's
+ * refusal, or — when the request itself failed — the list is fetched
+ * again to tell what happened: rows that left were published, the others
+ * are named as still in the workspace.
+ */
 export async function publish(host) {
-  if (!ENDPOINTS.publish || host.selection.size === 0) {
+  if (host.publishing || !ENDPOINTS.publish || host.selection.size === 0) {
     return;
   }
+  const selectedItems = host.items.filter((i) => host.selection.has(key(host, i)));
   host.publishing = true;
+  host.publishingSlow = false;
+  host.setStatus?.(label(host, 'toolbar.publishing.status', { count: selectedItems.length }));
   notifyView(host);
+  const slowTimer = globalThis.setTimeout(() => {
+    if (!host.publishing) return;
+    host.publishingSlow = true;
+    host.setStatus?.(label(host, 'toolbar.publishing.slow'));
+    host.requestUpdate?.();
+  }, PUBLISH_SLOW_MS);
   try {
-    const selectedItems = host.items.filter((i) => host.selection.has(key(host, i)));
     const selections = selectedItems.flatMap((i) => publishRecordsForItem(host, i));
     const uniqueSelections = Array.from(
       new Map(selections.map((selection) => [`${selection.table}:${selection.workspaceUid}`, selection])).values(),
@@ -230,16 +254,51 @@ export async function publish(host) {
       await host._animateRowsLeaving?.(selectedItems.map((i) => key(host, i)));
       // apply() above already told the other tabs when the stamp moved.
       await refreshList(host, 'publish');
-      host.setStatus?.('');
+      host.setStatus?.(label(host, 'publish.success.message', { count: selectedItems.length }));
     } else {
-      Notification.warning(label(host, 'publish.warning.title'), errorText(host, result));
+      const message = `${errorText(host, result)} ${label(host, 'publish.failed.stillThere', { count: selectedItems.length })}`;
+      Notification.warning(label(host, 'publish.warning.title'), message);
+      host.setStatus?.(message);
     }
   } catch (error) {
-    Notification.error(label(host, 'publish.failedTitle'), error?.message || label(host, 'error.unexpected'));
+    await settleAfterFailedPublish(host, selectedItems, error);
   } finally {
+    globalThis.clearTimeout(slowTimer);
     host.publishing = false;
+    host.publishingSlow = false;
     notifyView(host);
   }
+}
+
+/**
+ * The publish request failed (network, timeout, server error): the
+ * server may still have published. Fetch the list and say what is true:
+ * the selected edits it no longer holds went live, the others are still
+ * in the workspace.
+ */
+async function settleAfterFailedPublish(host, selectedItems, error) {
+  let remaining = selectedItems;
+  try {
+    await refreshList(host, 'publish');
+    if (host.state === 'loaded' || host.state === 'empty') {
+      const now = new Set((host.items || []).map((i) => key(host, i)));
+      remaining = selectedItems.filter((i) => now.has(key(host, i)));
+    }
+  } catch {
+    // The list could not be fetched either: assume nothing went live.
+  }
+  const published = selectedItems.length - remaining.length;
+  if (remaining.length === 0) {
+    Notification.success(label(host, 'publish.success.title'), label(host, 'publish.success.message', { count: published }));
+    host.setStatus?.(label(host, 'publish.success.message', { count: published }));
+    return;
+  }
+  const still = label(host, 'publish.failed.stillThere', { count: remaining.length });
+  const message = published > 0
+    ? `${label(host, 'publish.success.message', { count: published })} ${still}`
+    : `${error?.message || label(host, 'error.unexpected')} ${still}`;
+  Notification.error(label(host, 'publish.failedTitle'), message);
+  host.setStatus?.(message);
 }
 
 /**

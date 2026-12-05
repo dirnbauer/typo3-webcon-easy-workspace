@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Modal from '@typo3/backend/modal.js';
+import { __calls, __reset, __respond } from '@typo3/core/ajax/ajax-request.js';
+import { __notifications } from '@typo3/backend/notification.js';
 import { WebconEasyWorkspaceMenu } from '@webconsulting/webcon-easy-workspace/components/wew-toolbar-menu.js';
 import { LAYOUTS } from '@webconsulting/webcon-easy-workspace/layouts/index.js';
 import { GERMAN, LANGUAGES, change, companion, copy } from './fixtures/items.js';
@@ -271,5 +273,105 @@ describe('empty, error and loading states', () => {
     element.items = [];
     await element.updateComplete;
     expect(element.querySelector('[data-wew-loading]').getAttribute('aria-busy')).toBe('true');
+  });
+});
+
+describe('a publish in progress', () => {
+  /** A publish endpoint that answers when the test says so. */
+  function slowPublish() {
+    const gate = {};
+    gate.answer = new Promise((resolve, reject) => { gate.resolve = resolve; gate.reject = reject; });
+    __respond(async (request) => (request.url.includes('/publish') ? gate.answer : {}));
+    return gate;
+  }
+
+  afterEach(() => {
+    __reset();
+    __notifications.length = 0;
+    vi.useRealTimers();
+  });
+
+  it('is busy from the click until the answer, takes no second click, says when it is slow, ends published', async () => {
+    vi.useFakeTimers();
+    const { element } = await dropdown('clarity', [change(1), change(2), change(3)]);
+    const status = vi.spyOn(element, 'setStatus');
+    const gate = slowPublish();
+
+    element.querySelector('[data-wew-publish]').click();
+    await element.updateComplete;
+    const button = element.querySelector('[data-wew-publish]');
+    expect(element.publishing).toBe(true);
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.textContent.trim()).toBe(GERMAN['toolbar.publishing']);
+    expect(status).toHaveBeenCalledWith('3 Änderungen werden veröffentlicht …');
+    // The rows are what goes live: no checkbox, row click, select-all or shortcut changes them now.
+    expect(Array.from(element.querySelectorAll('[data-wew-row-check]')).every((check) => check.disabled)).toBe(true);
+    expect(element.querySelector('[data-wew-select-all]').disabled).toBe(true);
+    element.querySelector('[data-wew-row] .wew-row__title').click();
+    element.handleSelectAll({ currentTarget: { checked: false } });
+    expect(element.selection.size).toBe(3);
+    // A second click, or a second call, starts nothing.
+    button.click();
+    element.handlePublish();
+    await Promise.resolve();
+    expect(__calls.filter((call) => call.url.includes('/publish'))).toHaveLength(1);
+
+    // Slow: the footer and the status region say it is still at work.
+    await vi.advanceTimersByTimeAsync(8_100);
+    await element.updateComplete;
+    expect(element.querySelector('[data-wew-publish-slow]').textContent).toBe(GERMAN['toolbar.publishing.slow']);
+    expect(status).toHaveBeenCalledWith(GERMAN['toolbar.publishing.slow']);
+
+    gate.resolve({ success: true, published: 3, companions: 0, skippedCompanions: [], warnings: [], errors: [] });
+    await vi.advanceTimersByTimeAsync(500);
+    await element.updateComplete;
+    expect(element.publishing).toBe(false);
+    expect(element.querySelector('[data-wew-publish-slow]')).toBeNull();
+    expect(__notifications.at(-1)).toMatchObject({ severity: 'success', message: '3 Änderungen veröffentlicht.' });
+  });
+
+  it('ends a failed request with what is true: the changes still in the workspace are named', async () => {
+    const { element } = await dropdown('efficiency', [change(1), change(2)]);
+    const status = vi.spyOn(element, 'setStatus');
+    // The answer never comes (a proxy timeout); the list afterwards still holds one of the two.
+    __respond(async (request) => {
+      if (request.url.includes('/publish')) throw new Error('Gateway Timeout');
+      return {};
+    });
+    element.badge = { request: vi.fn(async () => { element.items = [change(2)]; }), apply: vi.fn(), stop() {} };
+
+    await element.handlePublish();
+    await vi.waitFor(() => expect(element.publishing).toBe(false));
+
+    expect(element.badge.request).toHaveBeenCalled();
+    const error = __notifications.at(-1);
+    expect(error.severity).toBe('error');
+    expect(error.message).toBe('1 Änderung veröffentlicht. 1 Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.');
+    expect(status).toHaveBeenLastCalledWith(error.message);
+  });
+
+  it('reports a publish that went through although its answer was lost', async () => {
+    const { element } = await dropdown('core', [change(1), change(2)]);
+    __respond(async (request) => {
+      if (request.url.includes('/publish')) throw new Error('network');
+      return {};
+    });
+    element.badge = { request: vi.fn(async () => { element.items = []; element.state = 'empty'; }), apply: vi.fn(), stop() {} };
+
+    await element.handlePublish();
+    await vi.waitFor(() => expect(element.publishing).toBe(false));
+
+    expect(__notifications.at(-1)).toMatchObject({ severity: 'success', message: '2 Änderungen veröffentlicht.' });
+  });
+
+  it('says the changes are still there when the server refuses', async () => {
+    const { element } = await dropdown('clarity', [change(1)]);
+    __respond(async (request) => (request.url.includes('/publish') ? { success: false, errors: ['Keine Berechtigung'] } : {}));
+
+    await element.handlePublish();
+    await vi.waitFor(() => expect(element.publishing).toBe(false));
+
+    expect(__notifications.at(-1).message).toBe('Keine Berechtigung 1 Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.');
   });
 });

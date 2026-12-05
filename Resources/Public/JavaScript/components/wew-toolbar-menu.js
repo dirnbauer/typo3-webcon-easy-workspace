@@ -126,6 +126,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     contextCount: { type: Number },
     userUid: { type: Number },
     publishing: { type: Boolean },
+    publishingSlow: { type: Boolean },
     cleaning: { type: Boolean },
     splitOpen: { type: Boolean },
     viewOpen: { type: Boolean },
@@ -160,6 +161,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     this.workspaceId = 0;
     this.userUid = 0;
     this.publishing = false;
+    this.publishingSlow = false;
     this.cleaning = false;
     this.splitOpen = false;
     this.viewOpen = false;
@@ -476,7 +478,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
    * buttons, chips and links keep their own handlers.
    */
   handleRowClick(event, item) {
-    if (!isChangeRow(item)) return;
+    if (!isChangeRow(item) || this.publishing) return;
     if (event.target.closest('[data-wew-row-check], button, a, label, input')) return;
     toggle(this, item, !this.selection.has(key(this, item)));
   }
@@ -486,6 +488,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
   }
 
   handlePublish() {
+    if (this.publishing) return;
     publish(this);
   }
 

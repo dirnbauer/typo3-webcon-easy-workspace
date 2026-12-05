@@ -67,6 +67,8 @@ export function toggle(host, item, checked) {
  * rows can be selected.
  */
 export function toggleMany(host, items, checked) {
+  // While a publish runs the selection is what is being published.
+  if (host.publishing) return;
   const next = new Set(host.selection);
   for (const item of items) {
     if (!isChangeRow(item)) continue;
@@ -83,6 +85,7 @@ export function toggleMany(host, items, checked) {
 }
 
 export function selectAll(host, value) {
+  if (host.publishing) return;
   host._selectionTouched = true;
   if (!value) {
     host.selection = new Set();

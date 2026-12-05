@@ -135,6 +135,7 @@ export function renderRowCheck(host, item, row) {
                class="form-check-input wew-row__check"
                tabindex="-1"
                .checked=${row.selected}
+               ?disabled=${Boolean(host.publishing)}
                aria-label=${label(host, 'toolbar.row.select', { title: rowTitle(host, item) })}
                aria-describedby=${describedBy}
                data-wew-row-check

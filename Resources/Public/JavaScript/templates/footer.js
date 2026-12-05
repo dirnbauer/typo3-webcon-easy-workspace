@@ -80,6 +80,7 @@ export function renderSelectAll(host, { total, selectedCount, allChecked, someCh
              id=${inputId}
              .checked=${allChecked}
              .indeterminate=${someChecked}
+             ?disabled=${Boolean(host.publishing)}
              aria-label=${`${action} (${count})`}
              data-wew-select-all
              @change=${(event) => host.handleSelectAll(event)} />
@@ -148,6 +149,7 @@ export function renderFooter(host) {
         ${showPreview ? renderPreviewSplit(host) : nothing}
         ${total > 0 ? renderPublishButton(host, state) : nothing}
       </div>
+      ${host.publishing && host.publishingSlow ? html`<p class="wew-menu__publish-note" data-wew-publish-slow>${label(host, 'toolbar.publishing.slow')}</p>` : nothing}
       <span class="visually-hidden">${label(host, keyboardHintKey(host))}</span>
       <span class="visually-hidden" role="status" data-wew-status>${host.statusMessage || ''}</span>
     </footer>

@@ -455,6 +455,11 @@ h3.wew-group__title { flex: 0 1 auto; font-size: var(--wew-font-size-title); fon
 .wew-menu__publish typo3-backend-icon { transition: translate var(--wew-motion-fast) var(--wew-ease); }
 .wew-menu__publish:not(:disabled):hover typo3-backend-icon { translate: 0 -1px; }
 .wew-menu__publish.is-busy typo3-backend-icon { animation: wew-pulse 1s ease-in-out infinite; }
+/* A publish that takes a while says so, under the actions. */
+.wew-menu__publish-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--wew-font-size-xs); color: var(--wew-text-muted); text-align: end; }
+.wew-menu__foot:has(.wew-menu__publish-note) { flex-wrap: wrap; }
+/* While publishing, the list is what goes live: it does not take clicks. */
+.wew-list[aria-busy="true"] .wew-row { cursor: progress; }
 
 .wew-split { position: relative; display: inline-flex; }
 .wew-split__main { border-start-end-radius: 0; border-end-end-radius: 0; }
