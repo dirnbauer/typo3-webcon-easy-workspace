@@ -98,7 +98,20 @@ Footer
     ``enablePreviewLink``) — and the one strong element, the primary
     "Publish 13 changes" button. Nothing destructive sits in the footer.
     With nothing selected the button reads "Publish to live", disabled, and
-    names why to screen readers. A visually hidden status region announces
+    names why to screen readers. **While publishing**, from the click until
+    the answer, the button reads "Publishing…", busy and disabled; the row
+    and section checkboxes, select-all, row clicks and shortcuts leave the
+    selection alone, a second click starts nothing, and the status region
+    says "Publishing 3 changes…". After eight seconds without an answer the
+    footer adds "Still publishing. This can take a moment when the site is
+    busy." Every publish ends in a clear state: published (the rows leave,
+    a notification), or the server's refusal with "N changes were not
+    published and are still in the workspace", or — when the request
+    itself failed — the list is fetched again and the notification says
+    what is true: what went live and what is still in the workspace. A
+    list asked for while a publish or discard runs is computed again
+    instead of failing (Core's "Element … does not exist").
+    A visually hidden status region announces
     silent outcomes: "List updated" with the new sentence, a changed number
     of changes after a refresh, the selection count once a run of clicks
     has settled ("3 of 13 changes selected for publishing"), a layout
@@ -188,7 +201,17 @@ not mention it. It is still in the ``/items`` payload (kind ``identical``),
 and the server treats it exactly as before.
 
 Companions do not count, they are not rows of their own, and they cannot be
-selected apart from their owner. The server takes them along: publishing,
+selected apart from their owner.
+
+The **Easy Workspace module** follows the same rule. A change's row names
+only the translations that change along, one line per kind, with the
+dropdown's words. Identical copies are no line on the row, no count and no
+checkbox; where the change has an expanded view — its related records
+(``showSubelementsInModule``) — that view ends with one quiet line:
+"Workspace copies that go live with it: DE, ZH, HU". A change without
+related records shows nothing more. Publishing, "Mark for review",
+"Approve and publish" and discarding from the module take the copies along
+on the server, as from the dropdown. The server takes them along: publishing,
 requesting review and approving the owner include its companions after
 re-checking them on fresh rows (a translation edited in the meantime is left
 out and reported); discarding the owner discards them too. A translation

@@ -43,9 +43,44 @@ no longer names translation copies in which nothing changed.
   "Modul öffnen"); loading keeps the height of three rows.
 - **Screen readers** hear the selection count once a run of clicks settles
   and a changed number of changes after a refresh.
+- **The module follows the same rule.** A change's row in the Easy
+  Workspace module names only the translations that change along, one line
+  per kind with the dropdown's words; identical copies are no line, no count
+  and no checkbox. The change's expanded view (its related records) names
+  them once: "Arbeitskopien, die mit dieser Änderung live gehen: DE, ZH,
+  HU". Publishing, "Zur Prüfung markieren", "Auswahl freigeben und
+  veröffentlichen" and discarding from the module take them along, as
+  before. Before, a row with only identical copies showed the removed
+  label's key.
+- **A publish in progress is visible and single.** From the click until the
+  answer the dropdown's publish button is busy and disabled ("Wird
+  veröffentlicht …"), the selection cannot change, a second click starts
+  nothing, and screen readers hear "3 Änderungen werden veröffentlicht …".
+  After 8 s the footer says "Wird noch veröffentlicht. Bei viel Betrieb kann
+  das einen Moment dauern." A refusal, or a request that failed, ends in a
+  clear state: the list is fetched again and the notification names what
+  went live and what is still in the workspace, with the reason in
+  brackets. The module's publish form
+  posts once and marks itself busy.
+- **One name for each thing** in the dropdown and the module: "Geändert"
+  / "Changed" (not "Modified"), "Gelöscht" / "Deleted" (not "Wird
+  gelöscht" / "Will be deleted") in the module's badges ("Erstellt" stays:
+  it reports the record's creation in its history, not a new record); "Verlauf" instead of "Historie";
+  "Änderungen" instead of "Datensätze" in the selection texts; the
+  dropdown's empty text in the module; "Unveränderte Kopien" in every
+  layout and the module (TYPO3 Core no longer says "Entwürfe ohne
+  Änderung"); one discard name and Core's delete icon in the module; one
+  ellipsis style for texts in progress.
 - **Calmer look**: no shadows of the extension's own (the scroll edges and
   the raised cards of "Klar" are gone; only Core's flyout shadow remains),
   no decorative rings in the empty state, a dropdown of 464 px.
+
+### Fixed
+
+- A list asked for while a publish or discard runs no longer fails with
+  Core's "Element … does not exist" (an HTML error instead of the list,
+  seen on the lab when the dropdown refreshed during a discard): the scan
+  reads the rows again (`CoreWorkspaceChangesConcurrentWriteTest`).
 
 ### Added
 
@@ -65,7 +100,12 @@ no longer names translation copies in which nothing changed.
   which are no longer named) and its uc key
   `webconEasyWorkspace.copiesNoteSeen`; the labels
   `toolbar.companions.identical`, `toolbar.explainer.*` and
-  `discard.modal.companions.identical`; the tokens `--wew-shadow-ink`,
+  `discard.modal.companions.identical`, `toolbar.empty.changed` and the
+  TYPO3 Core layout's "draft" labels (`toolbar.summary.drafts`,
+  `toolbar.cleanup.titleDrafts`, `…draftsShort` (now `…sameAsLive`),
+  `…draftsHelp`, `…editDraft`, `…successDrafts`, `…skippedDrafts`); the
+  module rows' `companionText`, `companionLabelKey` and `companionFields`
+  (now `companionLines` and `copyCodes`); the tokens `--wew-shadow-ink`,
   `--wew-shadow-card`, `--wew-shadow-card-hover`, `--wew-shadow-soft`.
 
 ## 1.11.2 — 2026-10-24

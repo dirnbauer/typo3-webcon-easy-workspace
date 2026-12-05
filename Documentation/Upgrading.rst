@@ -38,6 +38,26 @@ to migrate; things to know:
   tokens ``--wew-shadow-ink``, ``--wew-shadow-card``,
   ``--wew-shadow-card-hover`` and ``--wew-shadow-soft``. A site stylesheet
   that used them falls back to no shadow.
+- The module follows the same rule: a change's row names only translations
+  that change along; identical copies are named once in the change's
+  related-records view ("Workspace copies that go live with it"). The view
+  data of a row carries ``companionLines`` and ``copyCodes`` instead of
+  ``companionText``, ``companionLabelKey`` and ``companionFields``; a site
+  that overrides ``RecordRow.html`` has to follow.
+- One name for each thing: the module's badges say Changed and Deleted
+  (labels ``state.modified``, ``state.delete``,
+  ``history.action.modified``); German says
+  "Verlauf" for history; the TYPO3 Core layout says "Unchanged copies" and
+  its "draft" labels are gone (``toolbar.summary.drafts``,
+  ``toolbar.cleanup.titleDrafts``, ``toolbar.cleanup.draftsShort`` → now
+  ``toolbar.cleanup.sameAsLive``, ``toolbar.cleanup.draftsHelp``,
+  ``toolbar.cleanup.editDraft``, ``toolbar.cleanup.successDrafts``,
+  ``toolbar.cleanup.skippedDrafts``), as is ``toolbar.empty.changed``. Label
+  overrides of those keys have nothing to override any more.
+- A publish from the dropdown is busy and single until its answer; a failed
+  request is checked against a fresh list. New labels
+  ``toolbar.publishing.status``, ``toolbar.publishing.slow``,
+  ``publish.failed.stillThere``.
 - New JavaScript modules ``menu-cleanup.js`` and ``templates/view-menu.js``
   (import map, no build step).
 

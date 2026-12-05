@@ -37,7 +37,9 @@ Install from the GitHub VCS repository in a TYPO3 project:
 Switch to a custom workspace and open a page. The toolbar shows its pending
 changes; **Content → Easy Workspace** provides Review queue, All records and
 administrator-only Checks and diagnostics. The module supports requesting
-review and approving/publishing selected records. See :ref:`configuration-reference`
+review and approving/publishing selected changes; like the dropdown, its
+rows name only the translations that change along (see
+:ref:`toolbar-copies`). See :ref:`configuration-reference`
 for stage IDs and personal settings.
 
 ..  _architecture:
