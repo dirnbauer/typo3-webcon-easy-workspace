@@ -108,6 +108,12 @@ final readonly class CoreWorkspaceChanges
      */
     private const int ALL_LEVELS = 999;
 
+    /** Core's DependencyResolver: "Element … does not exist" (ElementEntity::resolveWorkspaceState()). */
+    private const int VANISHED_ELEMENT = 1393960943;
+
+    /** Scans of a list before a vanishing version fails it. */
+    private const int SCAN_ATTEMPTS = 3;
+
     public function __construct(
         private WorkspaceService $workspaceService,
         private EventDispatcherInterface $eventDispatcher,
@@ -152,13 +158,29 @@ final readonly class CoreWorkspaceChanges
         }
 
         $rows = $this->rows($workspaceId);
-        if ($pageUid > 0) {
-            $rows = array_values(array_filter(
-                $rows,
-                fn(WorkspaceChange $row): bool => $row->belongsToPage($pageUid, $this->ignoresRootLevelRestriction($row->table)),
-            ));
+        for ($attempt = 1; ; $attempt++) {
+            $scoped = $pageUid > 0
+                ? array_values(array_filter(
+                    $rows,
+                    fn(WorkspaceChange $row): bool => $row->belongsToPage($pageUid, $this->ignoresRootLevelRestriction($row->table)),
+                ))
+                : $rows;
+            try {
+                $entries = $this->classifier->classify($this->nest($scoped), $this->sortFields($scoped));
+                break;
+            } catch (\RuntimeException $exception) {
+                // A version that went away between reading the rows and
+                // resolving their dependencies: a publish or discard ran
+                // at the same time (a list refreshed while it publishes).
+                // Read the rows again, past the cache, instead of failing
+                // the list.
+                if ($exception->getCode() !== self::VANISHED_ELEMENT || $attempt >= self::SCAN_ATTEMPTS) {
+                    throw $exception;
+                }
+                $revision = $this->revision->current($workspaceId);
+                $rows = $this->select($workspaceId);
+            }
         }
-        $entries = $this->classifier->classify($this->nest($rows), $this->sortFields($rows));
         if ($languageUid !== null) {
             $entries = array_values(array_filter(
                 $entries,

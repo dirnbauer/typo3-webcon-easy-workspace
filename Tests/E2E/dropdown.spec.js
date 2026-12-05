@@ -290,3 +290,29 @@ test('the View menu switches the layout and keeps it across a reload', async () 
   await expect(page.locator(selectors.menu)).toHaveAttribute('data-wew-layout', before);
   await page.waitForTimeout(500);
 });
+
+test('a slow publish stays busy, runs once and ends published', async () => {
+  test.skip(!env.allowPublish, 'Publishing writes to Live. Set WEW_E2E_ALLOW_PUBLISH=1 to run this case.');
+  await discardPendingOnTestPage(page);
+  await saveContentHeaderInIframe(page, env.contentUid, `Slow publish E2E ${Date.now()}`);
+  await openDropdown(page);
+  let posts = 0;
+  // The answer arrives ten seconds late, as on a busy site.
+  await page.route('**/webcon-easy-workspace/publish*', async (route) => {
+    posts += 1;
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+    await route.continue();
+  });
+  const publishButton = page.locator(selectors.publish);
+  await publishButton.click();
+  await expect(publishButton).toBeDisabled();
+  await expect(publishButton).toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator(selectors.rowCheck).first()).toBeDisabled();
+  await publishButton.dispatchEvent('click');
+  // After eight seconds the footer says it is still at work.
+  await expect(page.locator('[data-wew-publish-slow]')).toBeVisible({ timeout: 12_000 });
+  await page.locator(selectors.empty).waitFor({ timeout: 60_000 });
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  expect(posts).toBe(1);
+  expect((await itemsOfTestPage(page)).items).toEqual([]);
+});
