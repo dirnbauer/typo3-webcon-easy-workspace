@@ -256,7 +256,7 @@ export async function publish(host) {
       await refreshList(host, 'publish');
       host.setStatus?.(label(host, 'publish.success.message', { count: selectedItems.length }));
     } else {
-      const message = `${errorText(host, result)} ${label(host, 'publish.failed.stillThere', { count: selectedItems.length })}`;
+      const message = `${label(host, 'publish.failed.stillThere', { count: selectedItems.length })} (${errorText(host, result)})`;
       Notification.warning(label(host, 'publish.warning.title'), message);
       host.setStatus?.(message);
     }
@@ -294,9 +294,10 @@ async function settleAfterFailedPublish(host, selectedItems, error) {
     return;
   }
   const still = label(host, 'publish.failed.stillThere', { count: remaining.length });
+  const reason = error?.message || label(host, 'error.unexpected');
   const message = published > 0
-    ? `${label(host, 'publish.success.message', { count: published })} ${still}`
-    : `${error?.message || label(host, 'error.unexpected')} ${still}`;
+    ? `${label(host, 'publish.success.message', { count: published })} ${still} (${reason})`
+    : `${still} (${reason})`;
   Notification.error(label(host, 'publish.failedTitle'), message);
   host.setStatus?.(message);
 }

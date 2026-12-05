@@ -347,7 +347,7 @@ describe('a publish in progress', () => {
     expect(element.badge.request).toHaveBeenCalled();
     const error = __notifications.at(-1);
     expect(error.severity).toBe('error');
-    expect(error.message).toBe('1 Änderung veröffentlicht. 1 Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.');
+    expect(error.message).toBe('1 Änderung veröffentlicht. 1 Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace. (Gateway Timeout)');
     expect(status).toHaveBeenLastCalledWith(error.message);
   });
 
@@ -372,6 +372,6 @@ describe('a publish in progress', () => {
     await element.handlePublish();
     await vi.waitFor(() => expect(element.publishing).toBe(false));
 
-    expect(__notifications.at(-1).message).toBe('Keine Berechtigung 1 Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace.');
+    expect(__notifications.at(-1).message).toBe('1 Änderung wurde nicht veröffentlicht und ist weiterhin im Workspace. (Keine Berechtigung)');
   });
 });

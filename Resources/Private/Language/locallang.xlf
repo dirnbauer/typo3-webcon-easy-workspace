@@ -1905,8 +1905,8 @@
     </unit>
     <unit id="history.action.created">
       <segment>
-        <source>New</source>
-        <target state="translated">New</target>
+        <source>Created</source>
+        <target state="translated">Created</target>
       </segment>
     </unit>
     <unit id="history.action.modified">

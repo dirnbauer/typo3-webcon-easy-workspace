@@ -102,6 +102,21 @@ for (const layout of layouts) {
           await page.keyboard.press('Escape');
         }
       }
+      if (state === 'one' && process.env.WEW_E2E_GALLERY_DETAILS !== '0') {
+        // A publish whose answer is slow, then lost: busy, the slow note,
+        // and the clear state at the end. Nothing is published (aborted).
+        await page.route('**/webcon-easy-workspace/publish*', async (route) => {
+          await new Promise((resolve) => setTimeout(resolve, 9_000));
+          await route.abort('failed').catch(() => {});
+        });
+        await page.locator('[data-wew-publish]').click();
+        await page.locator('[data-wew-publish-slow]').waitFor({ timeout: 15_000 });
+        await menu.screenshot({ path: `${shotDir}/${layout}-${scheme}-publishing.png` });
+        await page.locator('.alert, typo3-notification-message').first().waitFor({ timeout: 30_000 });
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: `${shotDir}/${layout}-${scheme}-publish-failed.png`, clip: { x: 760, y: 0, width: 680, height: 900 } });
+        await page.unrouteAll({ behavior: 'ignoreErrors' });
+      }
       await page.keyboard.press('Escape');
 
       if (state !== 'empty') continue;

@@ -308,7 +308,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -572,7 +572,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -770,7 +770,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -836,7 +836,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -1270,7 +1270,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -1814,7 +1814,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -2012,7 +2012,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -2078,7 +2078,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -3743,7 +3743,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -4007,7 +4007,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -4205,7 +4205,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
@@ -4271,7 +4271,7 @@
                 "changeBadges": [
                     {
                         "kindKey": "created",
-                        "kindLabel": "New",
+                        "kindLabel": "Created",
                         "badge": "success"
                     }
                 ],
