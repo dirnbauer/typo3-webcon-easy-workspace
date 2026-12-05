@@ -29,6 +29,8 @@ export function renderHeader(host) {
   const refreshLabel = label(host, refreshing ? 'toolbar.refreshing' : 'toolbar.refresh');
   const stage = host.stage?.label || '';
   const summary = bindNumbers(summaryText(host));
+  // With nothing listed the empty state says it in the body; the sentence
+  // stays the dialog's description for screen readers, out of sight.
 
   return html`
     <header class="wew-menu__head">
@@ -41,7 +43,7 @@ export function renderHeader(host) {
           ${stage ? html`
             <span class="badge badge-secondary wew-menu__stage" title=${label(host, 'toolbar.stage.label', { stage })} data-wew-stage><span class="visually-hidden">${label(host, 'toolbar.stage.prefix')} </span>${stage}</span>` : nothing}
         </div>
-        <p class="wew-menu__summary" id=${host.summaryId || nothing} ?hidden=${summary === ''} data-wew-count-chip>${viaLayout(host, 'renderSummary', [summary], {}, () => summary)}</p>
+        <p class="wew-menu__summary ${host.state === 'empty' ? 'visually-hidden' : ''}" id=${host.summaryId || nothing} ?hidden=${summary === ''} data-wew-count-chip>${viaLayout(host, 'renderSummary', [summary], {}, () => summary)}</p>
       </div>
       <div class="wew-menu__head-side">
         ${renderViewMenu(host)}

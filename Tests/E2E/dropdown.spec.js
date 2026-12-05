@@ -46,6 +46,18 @@ test.afterAll(async () => {
   await context.close();
 });
 
+/**
+ * Core's record form opened in a modal: the <typo3-backend-modal> element
+ * itself has no box of its own (Playwright calls it hidden), its content
+ * URL names the form.
+ */
+async function expectEditModal(target) {
+  await expect.poll(
+    () => target.locator('typo3-backend-modal').evaluateAll((modals) => modals.map((modal) => modal.getAttribute('content') || '').join(' ')),
+    { timeout: 20_000 },
+  ).toMatch(/record\/edit|wew-edit/);
+}
+
 async function openDropdown(target) {
   await goto(target, env.recordsModule);
   // The module iframe carries the page context the list is scoped to.
@@ -152,11 +164,13 @@ test('states render: loading skeleton, empty and error', async () => {
 });
 
 /**
- * 1.11: editing a default-language element makes TYPO3 version its
- * translations unchanged. One edit must read as one everywhere, the copies
- * ride on the edited row and go with it. Needs WEW_E2E_TRANSLATION_UID (a
- * translation of WEW_E2E_CONTENT_UID; the lab: page 2228, hero 158035,
- * German 158633). Never publishes: that path is covered functionally.
+ * Editing a default-language element makes TYPO3 version its translations
+ * unchanged. One edit reads as one everywhere (1.11); since 1.12 the
+ * dropdown names no copy in which nothing differs from live — they still
+ * go with the edit. A shared value that reaches the translations is named,
+ * with a chip per translation. Needs WEW_E2E_TRANSLATION_UID (a translation
+ * of WEW_E2E_CONTENT_UID). Never publishes: that path is covered
+ * functionally.
  */
 test.describe('translation copies', () => {
   test.beforeEach(async () => {
@@ -164,7 +178,7 @@ test.describe('translation copies', () => {
     await discardPendingOnTestPage(page);
   });
 
-  test('one header edit reads as one change, with the translations as chips', async () => {
+  test('one header edit reads as one change and names no unchanged translation', async () => {
     await saveContentHeaderInIframe(page, env.contentUid, `Copies E2E ${Date.now()}`);
     const badge = await badgeOfTestPage(page);
     expect(badge.contextCount).toBe(1);
@@ -174,32 +188,44 @@ test.describe('translation copies', () => {
     await expect(page.locator(selectors.rows)).toHaveCount(1);
     // One edit: no select-all, the publish label carries the count.
     await expect(page.locator(selectors.selectAll)).toHaveCount(0);
-    await expect(page.locator(selectors.publish)).toHaveText(/^\s*1\b/);
+    await expect(page.locator(selectors.publish)).toHaveText(/(^|\s)1(\s|$)/);
+    // The copies are in the payload (the server takes them along) …
+    const items = await itemsOfTestPage(page);
+    expect(items.items[0].companions.length).toBeGreaterThan(0);
+    expect(items.items[0].companions.every((companion) => companion.kind === 'identical')).toBe(true);
+    // … and the dropdown names none of them, but says what changed.
+    await expect(page.locator(selectors.companions)).toHaveCount(0);
+    await expect(page.locator(`${selectors.rows} .wew-row__what`)).toContainText(/\S/);
+    await page.locator(selectors.menu).screenshot({ path: `${shotDir}/copies-one-edit.png` });
+  });
+
+  test('a shared value reaching the translations is named, and a chip opens one', async () => {
+    // A start time is shared with the translations (l10n_mode exclude):
+    // Core writes it into every translation, which then differs from live.
+    await page.evaluate(async ({ uid }) => {
+      const { default: dataHandler } = await import('@typo3/backend/ajax-data-handler.js');
+      await dataHandler.process({ data: { tt_content: { [uid]: { starttime: 1893456000 } } } });
+    }, { uid: env.contentUid });
+    await openDropdown(page);
+    await expect(page.locator(`${selectors.companions} [data-wew-companion-kind="synced"]`)).toHaveCount(1);
     const chips = page.locator(selectors.companionChip);
     expect(await chips.count()).toBeGreaterThan(0);
     for (const chip of await chips.all()) {
       await expect(chip).toHaveAttribute('aria-label', /^[A-Z]{2}(-[A-Z]{2})?: /);
     }
-    await page.locator(selectors.menu).screenshot({ path: `${shotDir}/copies-one-edit.png` });
-  });
-
-  test('a translation chip opens that translation in the edit modal', async () => {
-    await saveContentHeaderInIframe(page, env.contentUid, `Chip E2E ${Date.now()}`);
-    await openDropdown(page);
     await page.locator(selectors.companionChip).first().click();
-    const modal = page.locator('typo3-backend-modal, .wew-edit-modal-shell').first();
-    await expect(modal).toBeVisible({ timeout: 20_000 });
+    await expectEditModal(page);
     await page.keyboard.press('Escape');
   });
 
-  test('discarding the edit names the copies and takes them along', async () => {
+  test('discarding the edit takes the unnamed copies along', async () => {
     await saveContentHeaderInIframe(page, env.contentUid, `Discard E2E ${Date.now()}`);
     await openDropdown(page);
-    await page.locator(`${selectors.rows} [data-wew-action="discard"]`).first().click();
+    await page.locator(`${selectors.rows} [data-wew-action="discard"]`).first().dispatchEvent('click');
     const confirm = page.locator('.wew-confirm');
     await expect(confirm).toBeVisible({ timeout: 10_000 });
-    // The change itself, then one paragraph about the copies.
-    expect(await confirm.locator('p').count()).toBeGreaterThanOrEqual(2);
+    // The change itself; copies in which nothing differs are not named.
+    expect(await confirm.locator('p').count()).toBe(1);
     await page.locator('typo3-backend-modal button[name="discard"]').click();
     await expect.poll(async () => (await itemsOfTestPage(page)).items.length, { timeout: 20_000 }).toBe(0);
   });
@@ -217,6 +243,8 @@ test.describe('translation copies', () => {
     await expect(page.locator(selectors.publish)).toHaveCount(0);
     await page.locator(selectors.menu).screenshot({ path: `${shotDir}/copies-cleanup.png` });
     await page.locator(selectors.discardCopies).click();
+    // Every layout asks first (1.12).
+    await page.locator('typo3-backend-modal button[name="discard"]').click();
     await page.locator(selectors.empty).waitFor({ timeout: 20_000 });
     expect((await itemsOfTestPage(page)).items).toEqual([]);
   });
@@ -231,7 +259,34 @@ test.describe('translation copies', () => {
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => page.evaluate(() => document.activeElement?.hasAttribute('data-wew-row-check'))).toBe(true);
     await page.keyboard.press('Enter');
-    await expect(page.locator('typo3-backend-modal, .wew-edit-modal-shell').first()).toBeVisible({ timeout: 20_000 });
+    await expectEditModal(page);
     await page.keyboard.press('Escape');
   });
+});
+
+test('the View menu switches the layout and keeps it across a reload', async () => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openDropdown(page);
+  const before = await page.locator(selectors.menu).getAttribute('data-wew-layout');
+  const target = before === 'core' ? 'efficiency' : 'core';
+  const toggle = page.getByRole('button', { name: /^(View|Ansicht)$/ });
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  const menu = page.locator('[data-wew-view-menu]');
+  await expect(menu).toHaveAttribute('role', 'menu');
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('menuitemradio')).toHaveCount(3);
+  await expect(menu.getByRole('menuitemcheckbox')).toHaveCount(1);
+  await menu.locator(`[data-wew-view-layout="${target}"]`).click();
+  await expect(page.locator(selectors.menu)).toHaveAttribute('data-wew-layout', target);
+  await expect.poll(() => page.evaluate(() => document.activeElement?.hasAttribute('data-wew-view-toggle'))).toBe(true);
+  // Stored in the editor's User Settings: a new page load keeps it.
+  await page.keyboard.press('Escape');
+  const reopened = await openDropdown(page);
+  await expect(reopened).toHaveAttribute('data-wew-layout', target);
+  // Back to what it was.
+  await page.locator('[data-wew-view-toggle]').click();
+  await page.locator(`[data-wew-view-layout="${before}"]`).click();
+  await expect(page.locator(selectors.menu)).toHaveAttribute('data-wew-layout', before);
+  await page.waitForTimeout(500);
 });
