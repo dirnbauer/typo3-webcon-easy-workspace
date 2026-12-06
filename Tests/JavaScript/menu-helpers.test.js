@@ -65,12 +65,12 @@ describe('formatting', () => {
   it('orders the meta line time · author · part-of · column · type, and names the editor "von Ihnen"', () => {
     const at = Math.floor(Date.now() / 1000) - 120;
     const h = host();
-    const own = change(1, { latestChangeAt: at, latestChangeUser: 'Kurt Dirnbauer (admin)', latestChangeUserUid: 1, parent: { title: 'Drei Schritte' } });
+    const own = change(1, { latestChangeAt: at, latestChangeUser: 'Max Mustermann (admin)', latestChangeUserUid: 1, parent: { title: 'Drei Schritte' } });
     expect(metaParts(h, own)).toEqual(['vor 2 Min.', 'von Ihnen', 'in Drei Schritte', 'Normal', 'Hero-Bereich']);
     const other = { ...own, latestChangeUserUid: 7, latestChangeUser: 'Anna Berger' };
     expect(metaParts(h, other)[1]).toBe('von Anna Berger');
     // Without the acting user's id nobody is "you".
-    expect(metaParts({ ...h, userUid: 0 }, own)[1]).toBe('von Kurt Dirnbauer (admin)');
+    expect(metaParts({ ...h, userUid: 0 }, own)[1]).toBe('von Max Mustermann (admin)');
   });
 
   it('gives every language a short code, also when the server sends none', () => {
