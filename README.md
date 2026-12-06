@@ -20,7 +20,7 @@ The package is distributed through GitHub tags only (not on Packagist):
 
 ```bash
 composer config repositories.webcon-easy-workspace vcs https://github.com/dirnbauer/typo3-webcon-easy-workspace.git
-composer require webconsulting/webcon-easy-workspace:^1.12
+composer require webconsulting/webcon-easy-workspace:^1.11
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```
