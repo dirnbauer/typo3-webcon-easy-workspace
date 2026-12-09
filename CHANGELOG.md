@@ -2,7 +2,7 @@
 
 All notable changes to Easy Workspace are documented in this file.
 
-## [1.12.0] — unreleased
+## [1.12.0] — 2026-12-09
 
 The dropdown is easier to read and to use, with every feature kept, and it
 no longer names translation copies in which nothing changed.
