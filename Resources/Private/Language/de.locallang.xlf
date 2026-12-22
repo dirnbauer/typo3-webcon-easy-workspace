@@ -262,7 +262,7 @@
     <unit id="module.kpi.contentElements">
       <segment state="final">
         <source>Content element count</source>
-        <target>Anzahl Inhaltselemente</target>
+        <target>Anzahl Content-Elemente</target>
       </segment>
     </unit>
     <unit id="module.kpi.contentElements.hint">
@@ -310,7 +310,7 @@
     <unit id="module.pending.subtitle">
       <segment state="final">
         <source>Chief editors can preview, compare and approve selected workspace changes before they go live.</source>
-        <target>Chefredakteure können ausgewählte Workspace-Änderungen ansehen, vergleichen und freigeben, bevor sie live gehen.</target>
+        <target>Die Chefredaktion kann ausgewählte Workspace-Änderungen ansehen, vergleichen und freigeben, bevor sie live gehen.</target>
       </segment>
     </unit>
     <unit id="module.pending.empty">
@@ -328,7 +328,7 @@
     <unit id="module.all.subtitle">
       <segment state="final">
         <source>Review every record on this page with its workspace state, changes and quick actions.</source>
-        <target>Prüfe alle Datensätze dieser Seite mit Workspace-Status, Änderungen und Schnellaktionen.</target>
+        <target>Prüfen Sie alle Datensätze dieser Seite mit Workspace-Status, Änderungen und Schnellaktionen.</target>
       </segment>
     </unit>
     <unit id="module.all.empty">
@@ -340,7 +340,7 @@
     <unit id="module.all.emptyHint">
       <segment state="final">
         <source>Add content elements to populate this list.</source>
-        <target>Fügen Sie Inhaltselemente hinzu, um diese Liste zu füllen.</target>
+        <target>Fügen Sie Content-Elemente hinzu, um diese Liste zu füllen.</target>
       </segment>
     </unit>
     <unit id="module.testsDiagnostics.subtitle">
@@ -574,7 +574,7 @@
     <unit id="module.diagnostics.issue.orphanWorkspaceVersion.solve">
       <segment state="final">
         <source>Restore the live row from backup, reconnect t3ver_oid to the correct live uid, or discard the workspace row with DataHandler after editorial review.</source>
-        <target>Stellen Sie den Live-Datensatz aus einem Backup wieder her, verbinden Sie t3ver_oid mit der korrekten Live-UID oder verwerfen Sie den Workspace-Datensatz nach redaktioneller Prüfung mit DataHandler.</target>
+        <target>Stellen Sie den Live-Datensatz aus einem Backup wieder her oder verbinden Sie t3ver_oid mit der korrekten Live-UID. Alternativ verwerfen Sie den Workspace-Datensatz nach redaktioneller Prüfung über DataHandler.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.duplicateWorkspaceVersion.title">
@@ -598,7 +598,7 @@
     <unit id="module.diagnostics.issue.inlineChildMissingParent.title">
       <segment state="final">
         <source>Inline child row points to a missing parent content element.</source>
-        <target>Inline-Kinddatensatz verweist auf ein fehlendes übergeordnetes Inhaltselement.</target>
+        <target>Inline-Kinddatensatz verweist auf ein fehlendes übergeordnetes Content-Element.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.inlineChildMissingParent.impact">
@@ -610,7 +610,7 @@
     <unit id="module.diagnostics.issue.inlineChildMissingParent.solve">
       <segment state="final">
         <source>Restore or identify the intended parent content element, update foreign_table_parent_uid, or discard the orphan child row.</source>
-        <target>Stellen Sie das vorgesehene übergeordnete Inhaltselement wieder her oder identifizieren Sie es, aktualisieren Sie foreign_table_parent_uid oder verwerfen Sie den verwaisten Kinddatensatz.</target>
+        <target>Stellen Sie das übergeordnete Content-Element wieder her oder ordnen Sie es neu zu. Aktualisieren Sie anschließend foreign_table_parent_uid oder verwerfen Sie den verwaisten Kinddatensatz.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.fileReferenceMissingOwner.title">
@@ -622,7 +622,7 @@
     <unit id="module.diagnostics.issue.fileReferenceMissingOwner.impact">
       <segment state="final">
         <source>The reference can appear in the publish list but cannot be applied cleanly because the owning page or content record is gone.</source>
-        <target>Die Referenz kann in der Veröffentlichungsliste erscheinen, aber nicht sauber angewendet werden, weil die besitzende Seite oder der besitzende Inhaltsdatensatz fehlt.</target>
+        <target>Die Referenz kann in der Veröffentlichungsliste erscheinen, lässt sich aber nicht sauber übernehmen, weil die zugehörige Seite oder der Inhaltsdatensatz fehlt.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.issue.fileReferenceMissingOwner.solve">
@@ -646,7 +646,7 @@
     <unit id="module.diagnostics.manual.overwrittenFalFiles.solve">
       <segment state="final">
         <source>Upload a new filename, restore the old file from backup if needed, and replace references through DataHandler instead of overwriting in place.</source>
-        <target>Laden Sie einen neuen Dateinamen hoch, stellen Sie die alte Datei bei Bedarf aus dem Backup wieder her und ersetzen Sie Referenzen über DataHandler, statt Dateien direkt zu überschreiben.</target>
+        <target>Laden Sie die Datei unter einem neuen Namen hoch und stellen Sie die alte Datei bei Bedarf aus dem Backup wieder her. Ersetzen Sie Referenzen über DataHandler, statt Dateien direkt zu überschreiben.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual.folderFileCollectionDrift.title">
@@ -886,7 +886,7 @@
     <unit id="module.testing.issue.workspaceRowWithoutLiveIdentity.solve">
       <segment state="final">
         <source>For a workspace-only new record, set t3ver_state=1; otherwise reconnect t3ver_oid to the intended live uid or discard the row.</source>
-        <target>Setzen Sie bei einem nur im Workspace neuen Datensatz t3ver_state=1; andernfalls verbinden Sie t3ver_oid wieder mit der vorgesehenen Live-UID oder verwerfen den Datensatz.</target>
+        <target>Setzen Sie bei einem nur im Workspace neuen Datensatz t3ver_state=1. Verbinden Sie t3ver_oid andernfalls wieder mit der vorgesehenen Live-UID oder verwerfen Sie den Datensatz.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.orphanWorkspaceVersion.title">
@@ -946,13 +946,13 @@
     <unit id="module.testing.issue.inlineChildMissingParent.ok">
       <segment state="final">
         <source>No workspace inline child points to a missing parent content element.</source>
-        <target>Kein Workspace-Inline-Kind verweist auf ein fehlendes übergeordnetes Inhaltselement.</target>
+        <target>Kein Workspace-Inline-Kinddatensatz verweist auf ein fehlendes übergeordnetes Content-Element.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.fail">
       <segment state="final">
         <source>Inline child rows point to missing parent content elements.</source>
-        <target>Inline-Kinddatensätze verweisen auf fehlende übergeordnete Inhaltselemente.</target>
+        <target>Inline-Kinddatensätze verweisen auf fehlende übergeordnete Content-Elemente.</target>
       </segment>
     </unit>
     <unit id="module.testing.issue.inlineChildMissingParent.solve">
@@ -1228,13 +1228,13 @@
     <unit id="toolbar.primaryIntent.page">
       <segment state="final">
         <source>The content elements below belong to this page and publish together with it.</source>
-        <target>Die Inhaltselemente unten gehören zu dieser Seite und werden mit ihr veröffentlicht.</target>
+        <target>Die Content-Elemente unten gehören zu dieser Seite und werden mit ihr veröffentlicht.</target>
       </segment>
     </unit>
     <unit id="toolbar.primaryIntent.news">
       <segment state="final">
         <source>The content elements below belong to this article and publish together with it.</source>
-        <target>Die Inhaltselemente unten gehören zu diesem Artikel und werden mit ihm veröffentlicht.</target>
+        <target>Die Content-Elemente unten gehören zu diesem Artikel und werden mit ihm veröffentlicht.</target>
       </segment>
     </unit>
     <unit id="state.live">
@@ -1522,7 +1522,7 @@
     <unit id="preview.loginHint">
       <segment state="final">
         <source>The Visual Editor preview is waiting for a frontend login. Click "Go to login" inside the editor panel, sign in, then reload, or use Web &gt; Layout where this works without the extra login.</source>
-        <target>Die Visual-Editor-Vorschau wartet auf eine Frontend-Anmeldung. Klicken Sie im Editor-Panel auf "Zum Login", melden Sie sich an und laden Sie neu, oder verwenden Sie Web &gt; Layout, wo dies ohne zusätzliche Anmeldung funktioniert.</target>
+        <target>Die Visual-Editor-Vorschau wartet auf eine Frontend-Anmeldung. Klicken Sie im Editor-Panel auf „Zum Login“, melden Sie sich an und laden Sie die Seite neu. Alternativ nutzen Sie Web &gt; Layout – dort funktioniert die Ansicht ohne zusätzliche Anmeldung.</target>
       </segment>
     </unit>
     <unit id="preview.notFound">
@@ -1540,7 +1540,7 @@
     <unit id="preview.button.copying">
       <segment state="final">
         <source>Copying...</source>
-        <target>Wird kopiert...</target>
+        <target>Wird kopiert …</target>
       </segment>
     </unit>
     <unit id="preview.button.copied">
@@ -1564,7 +1564,7 @@
     <unit id="preview.open.opening">
       <segment state="final">
         <source>Opening preview...</source>
-        <target>Vorschau wird geöffnet...</target>
+        <target>Vorschau wird geöffnet …</target>
       </segment>
     </unit>
     <unit id="preview.link.title">
@@ -1600,13 +1600,13 @@
     <unit id="edit.tooltip.visualEditor">
       <segment state="final">
         <source>Hover to show this in the Visual Editor - {editPart}</source>
-        <target>Bewegen, um dies im Visual Editor zu zeigen - {editPart}</target>
+        <target>Maus darüber bewegen, um das Element im Visual Editor zu zeigen – {editPart}</target>
       </segment>
     </unit>
     <unit id="edit.tooltip.preview">
       <segment state="final">
         <source>Hover to locate in preview - {editPart}</source>
-        <target>Bewegen, um dies in der Vorschau zu finden - {editPart}</target>
+        <target>Maus darüber bewegen, um das Element in der Vorschau zu finden – {editPart}</target>
       </segment>
     </unit>
     <unit id="edit.noForm">
@@ -1840,7 +1840,7 @@
     <unit id="error.invalidSelections">
       <segment state="final">
         <source>Invalid selections payload.</source>
-        <target>Ungültige Auswahl-Nutzlast.</target>
+        <target>Ungültige Auswahldaten.</target>
       </segment>
     </unit>
     <unit id="error.missingTableWorkspace">
@@ -2494,7 +2494,7 @@
     <unit id="toolbar.refreshing">
       <segment state="final">
         <source>Refreshing…</source>
-        <target>Wird aktualisiert…</target>
+        <target>Wird aktualisiert …</target>
       </segment>
     </unit>
     <unit id="userSettings.layout">
@@ -2626,7 +2626,7 @@
     <unit id="toolbar.keyboardHint.efficiency">
       <segment state="final">
         <source>Arrow keys move, Space selects, Enter edits, Delete discards, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
-        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Entf verwirft, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
+        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Entf verwirft, Pfeil rechts öffnet die Aktionen. Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.title">
@@ -2656,7 +2656,7 @@
     <unit id="toolbar.keyboardHint.efficiencyNoDiscard">
       <segment state="final">
         <source>Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
-        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Pfeil rechts erreicht die Aktionen, Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
+        <target>Pfeiltasten bewegen, Leertaste wählt aus, Enter bearbeitet, Pfeil rechts öffnet die Aktionen. Strg+Enter oder Cmd+Enter veröffentlicht, A wählt alle aus oder ab, Escape schließt.</target>
       </segment>
     </unit>
     <unit id="toolbar.what.new">

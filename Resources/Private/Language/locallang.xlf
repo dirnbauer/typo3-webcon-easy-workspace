@@ -375,8 +375,8 @@
     </unit>
     <unit id="module.diagnostics.kpi.critical.hint">
       <segment state="final">
-        <source>Likely blocks publishing or breaks overlay behavior.</source>
-        <target>Likely blocks publishing or breaks overlay behavior.</target>
+        <source>Likely blocks publishing or breaks overlay behaviour.</source>
+        <target>Likely blocks publishing or breaks overlay behaviour.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.kpi.warning">
@@ -441,8 +441,8 @@
     </unit>
     <unit id="module.diagnostics.emptyHint">
       <segment state="final">
-        <source>The automatic checks are clean. Review the manual-only risks below if behavior is still wrong.</source>
-        <target>The automatic checks are clean. Review the manual-only risks below if behavior is still wrong.</target>
+        <source>The automatic checks are clean. Review the manual-only risks below if behaviour is still wrong.</source>
+        <target>The automatic checks are clean. Review the manual-only risks below if behaviour is still wrong.</target>
       </segment>
     </unit>
     <unit id="module.diagnostics.manual">
@@ -1467,14 +1467,14 @@
     </unit>
     <unit id="discard.success.message.delete">
       <segment state="final">
-        <source>Pending deletion of "{title}" canceled.</source>
-        <target>Pending deletion of "{title}" canceled.</target>
+        <source>Pending deletion of "{title}" cancelled.</source>
+        <target>Pending deletion of "{title}" cancelled.</target>
       </segment>
     </unit>
     <unit id="discard.success.message.move">
       <segment state="final">
-        <source>Pending move of "{title}" canceled.</source>
-        <target>Pending move of "{title}" canceled.</target>
+        <source>Pending move of "{title}" cancelled.</source>
+        <target>Pending move of "{title}" cancelled.</target>
       </segment>
     </unit>
     <unit id="discard.success.dependents">
@@ -2625,8 +2625,8 @@
     </unit>
     <unit id="toolbar.keyboardHint.efficiency">
       <segment state="final">
-        <source>Arrow keys move, Space selects, Enter edits, Delete discards, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
-        <target>Arrow keys move, Space selects, Enter edits, Delete discards, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</target>
+        <source>Arrow keys move, Space selects, Enter edits, Delete discards, and Right arrow opens the actions. Ctrl+Enter or Cmd+Enter publishes, A toggles all, and Escape closes.</source>
+        <target>Arrow keys move, Space selects, Enter edits, Delete discards, and Right arrow opens the actions. Ctrl+Enter or Cmd+Enter publishes, A toggles all, and Escape closes.</target>
       </segment>
     </unit>
     <unit id="toolbar.cleanup.confirm.title">
@@ -2655,8 +2655,8 @@
     </unit>
     <unit id="toolbar.keyboardHint.efficiencyNoDiscard">
       <segment state="final">
-        <source>Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</source>
-        <target>Arrow keys move, Space selects, Enter edits, Right arrow reaches the actions, Ctrl+Enter or Cmd+Enter publishes, A selects or clears all, Escape closes.</target>
+        <source>Arrow keys move, Space selects, Enter edits, and Right arrow opens the actions. Ctrl+Enter or Cmd+Enter publishes, A toggles all, and Escape closes.</source>
+        <target>Arrow keys move, Space selects, Enter edits, and Right arrow opens the actions. Ctrl+Enter or Cmd+Enter publishes, A toggles all, and Escape closes.</target>
       </segment>
     </unit>
     <unit id="toolbar.what.new">
@@ -2703,8 +2703,8 @@
     </unit>
     <unit id="toolbar.what.changedPrefix">
       <segment state="final">
-        <source>Changed:</source>
-        <target>Changed:</target>
+        <source>Changed fields:</source>
+        <target>Changed fields:</target>
       </segment>
     </unit>
     <unit id="toolbar.view.title">
