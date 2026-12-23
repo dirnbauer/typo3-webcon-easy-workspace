@@ -2,6 +2,12 @@
 
 All notable changes to Easy Workspace are documented in this file.
 
+## [1.12.1] — 2026-12-23
+
+### Changed
+
+- Address editors consistently in German workspace messages and use British English spelling in the English interface.
+
 ## [1.12.0] — 2026-12-09
 
 The dropdown is easier to read and to use, with every feature kept, and it
