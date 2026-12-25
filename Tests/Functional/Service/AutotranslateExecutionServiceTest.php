@@ -1058,9 +1058,9 @@ final class AutotranslateExecutionServiceTest extends FunctionalTestCase
     #[Test]
     public function excludedDefaultChildrenAreNeverLocalizedAndDraftedOrExcludedOrphansAreNeverDeleted(): void
     {
-        // P1 #3: Add autotranslate_exclude column to SQLite test table sys_file_reference.
+        // P1 #3: Add autotranslate_exclude column if not yet present (idempotent on MariaDB & SQLite).
+        $this->ensureAutotranslateExcludeColumn('sys_file_reference');
         $conn = $this->get(ConnectionPool::class)->getConnectionForTable('sys_file_reference');
-        $conn->executeStatement('ALTER TABLE sys_file_reference ADD COLUMN autotranslate_exclude INTEGER NOT NULL DEFAULT 0');
 
         // A. Excluded default child (260, autotranslate_exclude=1) on tt_content:100 MUST NOT be localized into DE!
         $conn->insert('sys_file_reference', [
@@ -1194,8 +1194,8 @@ final class AutotranslateExecutionServiceTest extends FunctionalTestCase
         // P1 #2: Add a new unlocalized default child (265) alongside a drafted orphan (271) on DE parent 101.
         // Core's RelationHandler::writeForeignField() would touch sorting_foreign & tstamp on 271 if
         // inlineLocalizeSynchronize ran — verify fail-closed preflight leaves 271 completely untouched!
+        $this->ensureAutotranslateExcludeColumn('sys_file_reference');
         $conn = $this->get(ConnectionPool::class)->getConnectionForTable('sys_file_reference');
-        $conn->executeStatement('ALTER TABLE sys_file_reference ADD COLUMN autotranslate_exclude INTEGER NOT NULL DEFAULT 0');
 
         $pinnedTstamp = 1234567890;
         $conn->insert('sys_file_reference', [
@@ -1266,8 +1266,8 @@ final class AutotranslateExecutionServiceTest extends FunctionalTestCase
         // P1 #3: Attach a translated sys_file_reference with the SAME l10n_parent=200 to ANOTHER parent (111),
         // while DE parent 101 does NOT own it (remove 201). Verify translating tt_content:100 NEVER overwrites
         // or deletes foreign parent 111's row!
+        $this->ensureAutotranslateExcludeColumn('sys_file_reference');
         $conn = $this->get(ConnectionPool::class)->getConnectionForTable('sys_file_reference');
-        $conn->executeStatement('ALTER TABLE sys_file_reference ADD COLUMN autotranslate_exclude INTEGER NOT NULL DEFAULT 0');
         $conn->delete('sys_file_reference', ['uid' => 201]);
         $conn->delete('sys_file_reference', ['uid' => 202]);
         $this->get(ConnectionPool::class)->getConnectionForTable('tt_content')->delete('tt_content', ['uid' => 102]);
@@ -1692,8 +1692,8 @@ XML;
         // Loop 5 P1 #3: On untranslated page 6, attach a translatable `pages.media` child (610),
         // an excluded `pages.media` child (615, autotranslate_exclude=1), and a content element (600).
         $pool = $this->get(ConnectionPool::class);
+        $this->ensureAutotranslateExcludeColumn('sys_file_reference');
         $sfrConn = $pool->getConnectionForTable('sys_file_reference');
-        $sfrConn->executeStatement('ALTER TABLE sys_file_reference ADD COLUMN autotranslate_exclude INTEGER NOT NULL DEFAULT 0');
         $sfrConn->insert('sys_file_reference', [
             'uid' => 610, 'pid' => 6, 'uid_local' => 1, 'uid_foreign' => 6, 'tablenames' => 'pages',
             'fieldname' => 'media', 'sorting_foreign' => 1, 'sys_language_uid' => 0, 'l10n_parent' => 0,
@@ -1958,8 +1958,8 @@ XML;
     #[Test]
     public function ensureParentPageTranslatedSkipsExcludedSourcePage(): void
     {
+        $this->ensureAutotranslateExcludeColumn('pages');
         $pagesConn = $this->get(ConnectionPool::class)->getConnectionForTable('pages');
-        $pagesConn->executeStatement('ALTER TABLE pages ADD COLUMN autotranslate_exclude INTEGER NOT NULL DEFAULT 0');
         $pagesConn->insert('pages', [
             'uid' => 7,
             'pid' => 1,
@@ -2119,6 +2119,18 @@ XML;
             self::assertSame('[L1] Partial Sync Child Title', $this->liveRow('sys_file_reference', $deChildUid)['title']);
         } finally {
             unset($GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass'][$hookKey]);
+        }
+    }
+
+    private function ensureAutotranslateExcludeColumn(string $table): void
+    {
+        $conn = $this->get(ConnectionPool::class)->getConnectionForTable($table);
+        $columns = array_change_key_case($conn->createSchemaManager()->listTableColumns($table), CASE_LOWER);
+        if (!isset($columns['autotranslate_exclude'])) {
+            $conn->executeStatement(sprintf(
+                'ALTER TABLE %s ADD COLUMN autotranslate_exclude INTEGER NOT NULL DEFAULT 0',
+                $conn->quoteIdentifier($table),
+            ));
         }
     }
 }

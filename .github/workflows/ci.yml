@@ -9,6 +9,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+
 jobs:
   php:
     name: PHP ${{ matrix.php }}
@@ -49,6 +57,14 @@ jobs:
 
       - name: Validate Composer metadata
         run: composer validate --strict --no-check-publish --no-check-lock
+
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
 
       - name: Install dependencies
         run: composer update --no-interaction --no-progress --prefer-dist
