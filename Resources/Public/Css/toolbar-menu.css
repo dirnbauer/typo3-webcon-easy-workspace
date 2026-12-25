@@ -460,6 +460,68 @@ h3.wew-group__title { flex: 0 1 auto; font-size: var(--wew-font-size-title); fon
 /* A publish that takes a while says so, under the actions. */
 .wew-menu__publish-note { flex: 1 1 100%; order: 10; margin: 0; font-size: var(--wew-font-size-xs); color: var(--wew-text-muted); text-align: end; }
 .wew-menu__foot:has(.wew-menu__publish-note) { flex-wrap: wrap; }
+
+/* ---- Optional EXT:autotranslate footer controls ---- */
+.wew-translate {
+    flex: 1 1 100%; order: -2;
+    display: flex; flex-direction: column; gap: var(--wew-space-1);
+    padding-bottom: var(--wew-space-2);
+    border-bottom: 1px solid var(--wew-border);
+}
+.wew-translate__toggle {
+    display: inline-flex; align-items: center; gap: var(--wew-gap);
+    margin: 0; min-height: 0; padding: 0;
+}
+.wew-translate__toggle .form-check-input {
+    float: none; margin: 0 calc((var(--wew-col) - 1rem) / 2);
+}
+.wew-translate__toggle .form-check-input:focus-visible { outline: var(--wew-focus-outline); outline-offset: 2px; box-shadow: none; }
+.wew-translate__label {
+    display: inline-flex; align-items: center; gap: .35em;
+    font-size: var(--wew-font-size-sm); font-weight: 600; color: var(--wew-text); cursor: pointer;
+}
+.wew-translate__options {
+    display: flex; flex-direction: column; gap: 6px;
+    padding-inline-start: calc(var(--wew-col) + var(--wew-gap));
+}
+.wew-translate__pills { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.wew-translate__pill {
+    display: inline-flex; align-items: center; gap: .3em;
+    min-block-size: var(--wew-target); padding: 2px 8px;
+    border: 1px solid var(--wew-border); border-radius: var(--wew-radius-pill);
+    background: var(--wew-surface); color: var(--wew-text-muted);
+    font-size: var(--wew-font-size-xs); font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color var(--wew-motion-fast) var(--wew-ease), border-color var(--wew-motion-fast) var(--wew-ease), color var(--wew-motion-fast) var(--wew-ease);
+}
+.wew-translate__pill:hover:not(:disabled) { background: var(--wew-surface-hover); color: var(--wew-text); }
+.wew-translate__pill.is-selected {
+    border-color: var(--wew-primary-border);
+    background: var(--wew-surface-selected);
+    color: var(--wew-surface-selected-text);
+}
+.wew-translate__pill.is-blocked { opacity: .6; cursor: not-allowed; border-style: dashed; }
+.wew-translate__pill:focus-visible { outline: var(--wew-focus-outline); outline-offset: -2px; }
+.wew-translate__pill-status { font-weight: 400; opacity: .85; }
+.wew-translate__mode {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--wew-space-3);
+    font-size: var(--wew-font-size-xs); color: var(--wew-text-muted);
+}
+.wew-translate__mode-choice { display: inline-flex; align-items: center; gap: 4px; margin: 0; cursor: pointer; }
+.wew-translate__mode-choice input { margin: 0; accent-color: var(--wew-primary); }
+.wew-translate-banner {
+    flex: 1 1 100%; order: -3;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wew-space-2);
+    padding: var(--wew-space-2); border-radius: var(--wew-radius-sm);
+    border: 1px solid var(--wew-state-warning-border);
+    background: var(--wew-state-warning-bg); color: var(--wew-state-warning-fg);
+    font-size: var(--wew-font-size-xs);
+}
+.wew-translate-banner--error {
+    border-color: var(--wew-state-danger-border);
+    background: var(--wew-danger-tint); color: var(--wew-text-danger);
+}
+.wew-translate-banner__text { margin: 0; flex: 1 1 12rem; min-width: 0; }
+.wew-translate-banner__actions { display: inline-flex; align-items: center; gap: var(--wew-space-1); }
 /* While publishing, the list is what goes live: it does not take clicks. */
 .wew-list[aria-busy="true"] .wew-row { cursor: progress; }
 
@@ -578,9 +640,10 @@ h3.wew-group__title { flex: 0 1 auto; font-size: var(--wew-font-size-title); fon
 @media (forced-colors: active) {
     .wew-row:has(:focus-visible), .wew-section__toggle:focus-visible, .wew-companion:focus-visible,
     .wew-row__action:focus-visible, .wew-split__item:focus-visible, .wew-view__item:focus-visible, .wew-menu__head-side .btn:focus-visible,
-    .wew-section__check-wrap .form-check-input:focus-visible, .wew-menu__selectall .form-check-input:focus-visible { outline-color: Highlight; }
-    .wew-section, .wew-group + .wew-group { border-top-color: CanvasText; }
-    .wew-companion { border: 1px solid CanvasText; }
+    .wew-section__check-wrap .form-check-input:focus-visible, .wew-menu__selectall .form-check-input:focus-visible,
+    .wew-translate__pill:focus-visible, .wew-translate__toggle .form-check-input:focus-visible { outline-color: Highlight; }
+    .wew-section, .wew-group + .wew-group, .wew-translate { border-top-color: CanvasText; border-bottom-color: CanvasText; }
+    .wew-companion, .wew-translate__pill { border: 1px solid CanvasText; }
     /* Core draws the tick as a background image, which forced colours drop:
        every checkbox would look unselected. The native control keeps it. */
     .wew-menu .form-check-input { appearance: auto; background-image: none; }
@@ -589,7 +652,7 @@ h3.wew-group__title { flex: 0 1 auto; font-size: var(--wew-font-size-title); fon
 /* ---- Reduced motion: no transitions, no pulse, no spin ---- */
 @media (prefers-reduced-motion: reduce) {
     .wew-row, .wew-section__chevron, .wew-section__body, .wew-copies, .wew-split__menu, .wew-view__menu, .wew-row__actions, .wew-split__toggle typo3-backend-icon,
-    .wew-companion, .wew-row__action, .wew-menu__publish typo3-backend-icon { transition: none; }
+    .wew-companion, .wew-row__action, .wew-menu__publish typo3-backend-icon, .wew-translate__pill { transition: none; }
     .wew-row--leaving { translate: none; }
     .wew-badge--pulse, .wew-skeleton__check, .wew-skeleton__block, .wew-skeleton__line, .wew-skeleton__badge, .wew-skeleton__actions > span,
     .wew-menu__refresh.is-busy typo3-backend-icon, .wew-cleanup__discard[aria-busy="true"] typo3-backend-icon,

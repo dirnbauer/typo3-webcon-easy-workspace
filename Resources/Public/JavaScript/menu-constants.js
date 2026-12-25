@@ -8,6 +8,8 @@ export const ENDPOINTS = {
   historyRollback: TYPO3.settings.ajaxUrls?.webcon_easy_workspace_history_rollback || '',
   // Discards the unchanged copies of a context (the cleanup section).
   discardCopies: TYPO3.settings.ajaxUrls?.webcon_easy_workspace_discard_copies || '',
+  // Optional EXT:autotranslate post-publish and standalone translation.
+  translate: TYPO3.settings.ajaxUrls?.webcon_easy_workspace_translate || '',
 };
 
 // Cross-tab refresh channel (same origin). Messages are
@@ -66,6 +68,8 @@ export const DEFAULT_CONFIG = Object.freeze({
   enableNewsBundles: true,
   enableHoverHighlight: true,
   enableRevert: true,
+  enableAutotranslate: true,
+  autotranslateDefaultChecked: false,
   userEnabled: true,
   showSubelementsInToolbar: false,
   showSubelementsInModule: true,

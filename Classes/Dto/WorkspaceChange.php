@@ -50,6 +50,8 @@ final readonly class WorkspaceChange
      * @param bool $hasUnlistedDescendants A version nested below this entry in core's dependency tree is not among the listed rows.
      * @param bool $hasUnlistedAncestors This entry lies below a version in core's dependency tree that is not among the listed rows.
      * @param int $rawTranslationParent The translation parent as the row stores it: the uid core's discard looks translations up by — a version's uid when core pointed the translation at the parent's version (a new parent, or one moved or deleted in the workspace), the live uid otherwise (0 for none).
+     * @param array<string, string> $synchronizedFieldValues field => hash of the current normalized workspace value for synchronized columns (l10n_mode=exclude and allowLanguageSynchronization), so drifted live translations still mirror their source.
+     * @param list<string> $customL10nFields allowLanguageSynchronization columns whose l10n_state is "custom" on the live or version translation row (never treated as synchronized drift).
      */
     public function __construct(
         public string $table,
@@ -75,6 +77,8 @@ final readonly class WorkspaceChange
         public bool $hasUnlistedDescendants = false,
         public bool $hasUnlistedAncestors = false,
         public int $rawTranslationParent = 0,
+        public array $synchronizedFieldValues = [],
+        public array $customL10nFields = [],
     ) {}
 
     public function isNew(): bool
@@ -140,9 +144,19 @@ final readonly class WorkspaceChange
      * the mapped one (a pointer at a live record, or at a new record).
      *
      * @param array<string, string> $changedFields
+     * @param array<string, string> $synchronizedFieldValues
+     * @param list<string> $customL10nFields
      */
-    public function withFacts(int $versionState, ?int $languageUid, int $translationParent, int $translationSource, array $changedFields, ?int $rawTranslationParent = null): self
-    {
+    public function withFacts(
+        int $versionState,
+        ?int $languageUid,
+        int $translationParent,
+        int $translationSource,
+        array $changedFields,
+        ?int $rawTranslationParent = null,
+        array $synchronizedFieldValues = [],
+        array $customL10nFields = [],
+    ): self {
         $change = $this->copy([
             'versionState' => $versionState,
             'languageUid' => $languageUid,
@@ -150,6 +164,8 @@ final readonly class WorkspaceChange
             'translationSource' => $translationSource,
             'changedFields' => $changedFields,
             'rawTranslationParent' => $rawTranslationParent ?? $translationParent,
+            'synchronizedFieldValues' => $synchronizedFieldValues,
+            'customL10nFields' => $customL10nFields,
         ]);
 
         return $change->copy(['contentChanged' => $change->kind() !== ChangeKind::Identical]);
@@ -194,7 +210,7 @@ final readonly class WorkspaceChange
      * The scalar facts; children and companions are serialized by the
      * caller (CoreWorkspaceChanges), recursively.
      *
-     * @return array{table: string, workspaceUid: int, liveUid: int, pid: int, languageUid: int|null, translationParent: int, isMoved: bool, contentChanged: bool, versionState: int, translationSource: int, changedFields: array<string, string>, role: string|null, dependents: list<array{table: string, workspaceUid: int, languageUid: int, edited: bool}>, copyGroup: string, hasUnlistedDescendants: bool, hasUnlistedAncestors: bool, rawTranslationParent: int}
+     * @return array{table: string, workspaceUid: int, liveUid: int, pid: int, languageUid: int|null, translationParent: int, isMoved: bool, contentChanged: bool, versionState: int, translationSource: int, changedFields: array<string, string>, role: string|null, dependents: list<array{table: string, workspaceUid: int, languageUid: int, edited: bool}>, copyGroup: string, hasUnlistedDescendants: bool, hasUnlistedAncestors: bool, rawTranslationParent: int, synchronizedFieldValues: array<string, string>, customL10nFields: list<string>}
      */
     public function toArray(): array
     {
@@ -216,6 +232,8 @@ final readonly class WorkspaceChange
             'hasUnlistedDescendants' => $this->hasUnlistedDescendants,
             'hasUnlistedAncestors' => $this->hasUnlistedAncestors,
             'rawTranslationParent' => $this->rawTranslationParent,
+            'synchronizedFieldValues' => $this->synchronizedFieldValues,
+            'customL10nFields' => $this->customL10nFields,
         ];
     }
 
@@ -233,6 +251,18 @@ final readonly class WorkspaceChange
         foreach (is_array($row['changedFields'] ?? null) ? $row['changedFields'] : [] as $field => $hash) {
             if (is_string($field) && is_string($hash)) {
                 $changedFields[$field] = $hash;
+            }
+        }
+        $synchronizedFieldValues = [];
+        foreach (is_array($row['synchronizedFieldValues'] ?? null) ? $row['synchronizedFieldValues'] : [] as $field => $hash) {
+            if (is_string($field) && is_string($hash)) {
+                $synchronizedFieldValues[$field] = $hash;
+            }
+        }
+        $customL10nFields = [];
+        foreach (is_array($row['customL10nFields'] ?? null) ? $row['customL10nFields'] : [] as $field) {
+            if (is_string($field) && $field !== '') {
+                $customL10nFields[] = $field;
             }
         }
         $dependents = [];
@@ -267,6 +297,8 @@ final readonly class WorkspaceChange
             hasUnlistedDescendants: (bool)($row['hasUnlistedDescendants'] ?? false),
             hasUnlistedAncestors: (bool)($row['hasUnlistedAncestors'] ?? false),
             rawTranslationParent: array_key_exists('rawTranslationParent', $row) ? (int)$row['rawTranslationParent'] : $translationParent,
+            synchronizedFieldValues: $synchronizedFieldValues,
+            customL10nFields: $customL10nFields,
         );
     }
 

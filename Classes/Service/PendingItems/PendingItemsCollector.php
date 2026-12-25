@@ -274,9 +274,12 @@ final readonly class PendingItemsCollector
     }
 
     /**
-     * The entry's translation copies as the dropdown shows them. The field
-     * labels of a synchronized translation leave out what a move rewrites
-     * (page, position); a count needs neither labels nor URLs.
+     * The entry's translation copies as the dropdown shows them. Companions
+     * whose only changed fields are l10n_mode=exclude (which cannot be edited
+     * on translations in FormEngine) are kept silent (CompanionKind::Identical)
+     * so updating a template/layout/CType does not render misleading edit
+     * chips, while still publishing, staging and discarding atomically with
+     * their owner. Overridable allowLanguageSynchronization fields stay named.
      *
      * @param array<string, mixed> $config
      * @return list<PendingCompanion>
@@ -288,10 +291,19 @@ final readonly class PendingItemsCollector
         foreach ($entry->companions as $companion) {
             $kind = CompanionKind::fromChangeKind($companion->kind());
             $fields = [];
-            if ($kind === CompanionKind::Synced && !$countOnly) {
+            if ($kind === CompanionKind::Synced) {
                 $sortField = $this->coreWorkspaceChanges->sortField($companion->table);
+                $excludeFields = $this->coreWorkspaceChanges->excludeFields($companion->table);
+                $visibleFields = [];
                 foreach (array_keys($companion->changedFields) as $field) {
-                    if ($field !== 'pid' && $field !== $sortField) {
+                    if ($field !== 'pid' && $field !== $sortField && !isset($excludeFields[$field])) {
+                        $visibleFields[] = $field;
+                    }
+                }
+                if ($visibleFields === []) {
+                    $kind = CompanionKind::Identical;
+                } elseif (!$countOnly) {
+                    foreach ($visibleFields as $field) {
                         $fields[] = $this->labelResolver->fieldLabel($companion->table, $field);
                     }
                 }

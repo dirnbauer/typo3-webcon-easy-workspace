@@ -2,48 +2,112 @@
       xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
-<div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2"
+<div class="card-footer d-flex flex-column gap-3"
      data-wew-publishbar=""
      data-wew-total="{changedCount}"
      data-wew-summary-key="{summaryLabelKey}"
      data-wew-unselected-key="{unselectedLabelKey}"
      data-wew-primary-label-key="{primaryLabelKey}"
+     data-wew-primary-translate-label-key="{primaryTranslateLabelKey}"
      aria-live="polite">
-    <div>
+    <div class="wew-module-translate-banner" hidden="hidden" role="alert" data-wew-module-translate-banner=""></div>
+
+    <f:if condition="{autotranslate.available}">
+        <div class="wew-module-translate" data-wew-module-translate="">
+            <div class="form-check wew-module-translate__toggle">
+                <input type="checkbox"
+                       class="form-check-input"
+                       id="wew-module-also-translate"
+                       data-wew-module-translate-toggle=""
+                       {f:if(condition: autotranslate.defaultChecked, then: 'checked="checked"')} />
+                <label class="form-check-label fw-semibold d-inline-flex align-items-center gap-1" for="wew-module-also-translate">
+                    <core:icon identifier="actions-translate" size="small" />
+                    <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.alsoTranslate" />
+                </label>
+            </div>
+            <div class="wew-module-translate__options"
+                 data-wew-module-translate-options=""
+                 {f:if(condition: '!{autotranslate.defaultChecked}', then: 'hidden="hidden"')}>
+                <div class="wew-module-translate__pills"
+                     role="group"
+                     aria-label="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.languagesAria')}">
+                    <button type="button"
+                            class="wew-module-translate__pill is-selected"
+                            aria-pressed="true"
+                            data-wew-module-translate-lang="all">
+                        <span aria-hidden="true">✓</span>
+                        <span><f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.allLanguages" /></span>
+                    </button>
+                    <f:for each="{autotranslate.languages}" as="lang">
+                        <button type="button"
+                                class="wew-module-translate__pill{f:if(condition: lang.hasDraft, then: ' is-blocked', else: ' is-selected')}"
+                                aria-pressed="{f:if(condition: lang.hasDraft, then: 'false', else: 'true')}"
+                                {f:if(condition: lang.hasDraft, then: 'disabled="disabled"')}
+                                title="{lang.title}"
+                                data-wew-module-translate-lang="{lang.uid}">
+                            <f:if condition="{lang.flag}">
+                                <core:icon identifier="{lang.flag}" size="small" />
+                            </f:if>
+                            <span>{lang.code}</span>
+                            <span class="wew-module-translate__pill-status" data-wew-module-translate-lang-status="">
+                                · <f:if condition="{lang.hasDraft}"><f:then><f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.status.draft" /></f:then><f:else if="{lang.hasExisting}"><f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.status.update" /></f:else><f:else><f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.status.new" /></f:else></f:if>
+                            </span>
+                        </button>
+                    </f:for>
+                </div>
+                <div class="wew-module-translate__mode"
+                     role="radiogroup"
+                     aria-label="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.modeAria')}">
+                    <label class="wew-module-translate__mode-choice">
+                        <input type="radio" name="wew_translate_mode" value="changed" checked="checked" data-wew-module-translate-mode="changed" />
+                        <span><f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.mode.changed" /></span>
+                    </label>
+                    <label class="wew-module-translate__mode-choice">
+                        <input type="radio" name="wew_translate_mode" value="missing" data-wew-module-translate-mode="missing" />
+                        <span><f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.mode.missing" /></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </f:if>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div>
-            <strong data-wew-selected-count="">{changedCount}</strong><span aria-hidden="true"> / </span>{changedCount}
+            <div>
+                <strong data-wew-selected-count="">{changedCount}</strong><span aria-hidden="true"> / </span>{changedCount}
+            </div>
+            <div class="text-muted small" data-wew-publishbar-summary="">
+                <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{summaryLabelKey}"
+                             arguments="{count: changedCount}" />
+            </div>
         </div>
-        <div class="text-muted small" data-wew-publishbar-summary="">
-            <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{summaryLabelKey}"
-                         arguments="{count: changedCount}" />
-        </div>
-    </div>
-    <div class="d-flex flex-wrap align-items-center justify-content-end gap-2">
-        <button type="button"
-                class="btn btn-link"
-                data-wew-deselect-all="">
-            <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.publishBar.deselect" />
-        </button>
-        <f:if condition="{secondaryAction}">
+        <div class="d-flex flex-wrap align-items-center justify-content-end gap-2">
+            <button type="button"
+                    class="btn btn-link"
+                    data-wew-deselect-all="">
+                <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.publishBar.deselect" />
+            </button>
+            <f:if condition="{secondaryAction}">
+                <button type="submit"
+                        name="_action"
+                        value="{secondaryAction}"
+                        class="btn btn-default"
+                        data-wew-secondary-submit="">
+                    <core:icon identifier="{secondaryIconIdentifier}" size="small" />
+                    <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{secondaryLabelKey}" />
+                </button>
+            </f:if>
             <button type="submit"
                     name="_action"
-                    value="{secondaryAction}"
-                    class="btn btn-default"
-                    data-wew-secondary-submit="">
-                <core:icon identifier="{secondaryIconIdentifier}" size="small" />
-                <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{secondaryLabelKey}" />
+                    value="{primaryAction}"
+                    class="btn btn-primary"
+                    data-wew-publish-submit="">
+                <core:icon identifier="{primaryIconIdentifier}" size="small" />
+                <span data-wew-publish-label="">
+                    <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{primaryLabelKey}" />
+                </span>
             </button>
-        </f:if>
-        <button type="submit"
-                name="_action"
-                value="{primaryAction}"
-                class="btn btn-primary"
-                data-wew-publish-submit="">
-            <core:icon identifier="{primaryIconIdentifier}" size="small" />
-            <span data-wew-publish-label="">
-                <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:{primaryLabelKey}" />
-            </span>
-        </button>
+        </div>
     </div>
 </div>
 

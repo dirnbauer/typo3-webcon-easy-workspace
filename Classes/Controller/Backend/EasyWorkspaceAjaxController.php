@@ -26,6 +26,9 @@ use Webconsulting\WebconEasyWorkspace\Enum\ChangeRole;
 use Webconsulting\WebconEasyWorkspace\Enum\PendingItemsMode;
 use Webconsulting\WebconEasyWorkspace\Enum\ToolbarContext;
 use Webconsulting\WebconEasyWorkspace\Security\BackendAccessGuard;
+use Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateAvailabilityService;
+use Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateExecutionService;
+use Webconsulting\WebconEasyWorkspace\Service\Autotranslate\PrePublishTranslationSnapshotService;
 use Webconsulting\WebconEasyWorkspace\Service\ContextChangeSummary;
 use Webconsulting\WebconEasyWorkspace\Service\ContextRecordResolver;
 use Webconsulting\WebconEasyWorkspace\Service\LanguageContext;
@@ -70,6 +73,9 @@ final readonly class EasyWorkspaceAjaxController
         private LanguageContext $languageContext,
         private LoggerInterface $logger,
         private PendingItemsCollector $pendingItemsCollector,
+        private AutotranslateAvailabilityService $autotranslateAvailabilityService,
+        private PrePublishTranslationSnapshotService $translationSnapshotService,
+        private AutotranslateExecutionService $autotranslateExecutionService,
     ) {}
 
     /**
@@ -110,6 +116,15 @@ final readonly class EasyWorkspaceAjaxController
 
         $context = $collection['context'];
         $payload = $collection['payload'];
+        $autotranslate = $this->autotranslateAvailabilityService->forContext(
+            $context,
+            $pageUid,
+            $newsUid,
+            $payload->workspaceId,
+            $this->pendingItemsCollector->entriesForContext($context, $pageUid, $newsUid, $payload->workspaceId),
+            $config,
+            $request,
+        );
 
         return new JsonResponse([
             'context' => $context->value,
@@ -121,6 +136,9 @@ final readonly class EasyWorkspaceAjaxController
             // The acting editor: the list says "by you" on their own changes.
             'userUid' => Value::int($this->accessGuard->user($request)?->user['uid'] ?? null),
             ...$payload->toToolbarArray($context),
+            // Optional EXT:autotranslate metadata; omitted when unavailable so
+            // installations without EXT:autotranslate stay unchanged.
+            ...($autotranslate !== null ? ['autotranslate' => $autotranslate] : []),
             // The list already holds this page's count: the client applies it
             // instead of asking /badge a second time.
             'badge' => $this->badgePayloadFromSummary(
@@ -532,6 +550,8 @@ final readonly class EasyWorkspaceAjaxController
 
         $pageUid = Value::int($payload['pageUid'] ?? null);
         $newsUid = Value::int($payload['newsUid'] ?? null);
+        $approve = (bool)($payload['approve'] ?? false);
+        $effectiveConfig = $pageUid > 0 ? $this->configurationProvider->get($pageUid) : $config;
 
         $selections = $this->publishSelectionNormalizer->fromAjaxJson($rawSelections);
         if ($selections === []) {
@@ -546,9 +566,79 @@ final readonly class EasyWorkspaceAjaxController
             ]);
         }
 
-        $result = $this->publishService->publish($selections, $this->accessGuard->user($request));
+        $user = $this->accessGuard->user($request);
+        $workspaceId = $this->accessGuard->activeWorkspaceId($request);
+        $prePublishSnapshot = $user !== null
+            ? $this->translationSnapshotService->capture($workspaceId, $selections, $user, $pageUid, $newsUid, $effectiveConfig)
+            : null;
 
-        return new JsonResponse($result + ['badge' => $this->badgePayload($request, $pageUid, $newsUid)]);
+        $result = $approve
+            ? $this->publishService->approveAndPublish($selections, $user)
+            : $this->publishService->publish($selections, $user);
+
+        $extra = ['badge' => $this->badgePayload($request, $pageUid, $newsUid)];
+        if ($result['success'] && $prePublishSnapshot !== null && $user !== null) {
+            $publishedTranslatable = $this->translationSnapshotService->store($prePublishSnapshot, $user);
+            if ($publishedTranslatable !== null) {
+                $extra['publishedTranslatable'] = $publishedTranslatable;
+            }
+        }
+
+        return new JsonResponse($result + $extra);
+    }
+
+    /**
+     * Step 2 of "Publish & translate" and standalone "Translate all languages":
+     * runs optional EXT:autotranslate in Live context with full server-side
+     * permission and safety guards.
+     */
+    public function translateAction(ServerRequestInterface $request): ResponseInterface
+    {
+        $payload = $this->decodeBody($request);
+        $pageUid = Value::int($payload['pageUid'] ?? null);
+        $config = $this->configurationProvider->get($pageUid > 0 ? $pageUid : null);
+
+        if (!$config['enabled']) {
+            return new JsonResponse(['ok' => false, 'error' => $this->localizationService->translate('error.disabled')], 403);
+        }
+        $user = $this->accessGuard->user($request);
+        if ($user === null || ($pageUid > 0 && !$this->accessGuard->canReadPage($pageUid, $request))) {
+            return $this->accessDeniedJson();
+        }
+
+        $rawLanguages = is_array($payload['languages'] ?? null) ? $payload['languages'] : [];
+        $languages = array_values(array_map(Value::int(...), $rawLanguages));
+        $mode = Value::string($payload['mode'] ?? AutotranslateExecutionService::MODE_CHANGED);
+        $rawToken = $payload['token'] ?? $payload['retryToken'] ?? null;
+        $token = is_string($rawToken) && trim($rawToken) !== '' ? trim($rawToken) : null;
+
+        $explicitRecords = [];
+        if (is_array($payload['records'] ?? null)) {
+            foreach ($payload['records'] as $entry) {
+                if (!is_array($entry)) {
+                    continue;
+                }
+                $table = Value::string($entry['table'] ?? null);
+                $uid = Value::int($entry['uid'] ?? null);
+                if ($table !== '' && $uid > 0) {
+                    $explicitRecords[] = ['table' => $table, 'uid' => $uid];
+                }
+            }
+        }
+
+        $result = $this->autotranslateExecutionService->execute(
+            $pageUid,
+            $languages,
+            $mode,
+            $token,
+            $explicitRecords,
+            $user,
+            $config,
+        );
+        $status = $result['status'];
+        unset($result['status']);
+
+        return new JsonResponse($result, $status);
     }
 
     public function discardAction(ServerRequestInterface $request): ResponseInterface

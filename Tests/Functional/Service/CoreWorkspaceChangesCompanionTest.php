@@ -217,6 +217,73 @@ final class CoreWorkspaceChangesCompanionTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function aDriftedExcludeFieldOnLiveTranslationsStaysFoldedWhenEditingDefaultLanguage(): void
+    {
+        $pool = $this->get(ConnectionPool::class);
+        // Live default page already has backend_layout='pagets__main', while
+        // live translations drifted to stale values.
+        $pool->getConnectionForTable('pages')->update('pages', ['backend_layout' => 'pagets__main'], ['uid' => 2]);
+        foreach ([3, 4, 5] as $uid) {
+            $pool->getConnectionForTable('pages')->update('pages', ['backend_layout' => 'pagets__legacy'], ['uid' => $uid]);
+        }
+
+        // Editing only the default page's title causes DataHandler's
+        // DataMapProcessor to copy backend_layout='pagets__main' into all
+        // three translation versions (putting backend_layout in their
+        // changedFields, though NOT in pages:2's changedFields).
+        $this->editInWorkspace(['pages' => [2 => ['title' => 'Translated page (edited)']]]);
+
+        $entries = $this->get(CoreWorkspaceChanges::class)->entries(1, 2);
+        $pages = array_values(array_filter(
+            $entries,
+            static fn(WorkspaceChange $entry): bool => $entry->table === 'pages',
+        ));
+
+        self::assertCount(1, $pages, 'drifted live translations must NOT break out into top-level rows');
+        self::assertSame(['title'], array_keys($pages[0]->changedFields));
+        self::assertCount(3, $pages[0]->companions);
+        self::assertSame([3, 4, 5], array_map(static fn(WorkspaceChange $c): int => $c->liveUid, $pages[0]->companions));
+        self::assertCount(3, $this->get(CompanionResolver::class)->verifiedCompanions(1, $pages[0])['verified']);
+    }
+
+    #[Test]
+    public function aCustomL10nStateEditMatchingTheOwnersNewValueStaysATopLevelChange(): void
+    {
+        // Default language changes starttime; German translator explicitly
+        // detaches starttime (l10n_state="custom") and independently sets the
+        // exact same timestamp. Checking custom state BEFORE value equality
+        // keeps German as a standalone Change while Chinese and Hungarian fold.
+        $this->editInWorkspace([
+            'pages' => [
+                2 => ['starttime' => 1767225600],
+            ],
+        ]);
+        $this->editInWorkspace([
+            'pages' => [
+                3 => [
+                    'starttime' => 1767225600,
+                    'l10n_state' => ['starttime' => 'custom'],
+                ],
+            ],
+        ]);
+        $version3 = $this->liveRow('pages', $this->versionOf('pages', 3));
+        self::assertStringContainsString('"starttime":"custom"', Value::string($version3['l10n_state'] ?? null));
+
+        $pages = array_values(array_filter(
+            $this->get(CoreWorkspaceChanges::class)->entries(1, 2),
+            static fn(WorkspaceChange $entry): bool => $entry->table === 'pages',
+        ));
+
+        self::assertSame(
+            [
+                'pages:2' => ['role' => 'change', 'kind' => 'edited', 'companions' => ['pages:4/edited', 'pages:5/edited']],
+                'pages:3' => ['role' => 'change', 'kind' => 'edited', 'companions' => []],
+            ],
+            self::summary($pages),
+        );
+    }
+
+    #[Test]
     public function freshFactsAreReadForMoreVersionsThanOneChunk(): void
     {
         $pool = $this->get(ConnectionPool::class);

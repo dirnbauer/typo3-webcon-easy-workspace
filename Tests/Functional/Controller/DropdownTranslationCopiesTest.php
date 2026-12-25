@@ -193,12 +193,49 @@ final class DropdownTranslationCopiesTest extends FunctionalTestCase
     #[Test]
     public function aSharedValueThatReachesTheTranslationsIsNamed(): void
     {
-        $this->editInWorkspace(['tt_content' => [100 => ['starttime' => 1767225600]]]);
+        // pages.starttime uses allowLanguageSynchronization (editable on translations).
+        $this->editInWorkspace(['pages' => [2 => ['starttime' => 1767225600]]]);
 
-        $hero = $this->rows()[$this->versionOf('tt_content', 100)];
+        $page = $this->rows()[$this->versionOf('pages', 2)];
 
-        self::assertSame(['Publish Date'], $hero['changedFields']);
-        self::assertSame(['synced', 'synced', 'synced'], self::namedKinds($hero));
+        self::assertSame(['Publish Date'], $page['changedFields']);
+        self::assertSame(['synced', 'synced', 'synced'], self::namedKinds($page));
+    }
+
+    #[Test]
+    public function anExcludeOnlyTemplateOrScheduleChangeStaysSilentOnTranslationsAndPublishesAtomically(): void
+    {
+        // Both pages.backend_layout and tt_content.starttime have l10n_mode = 'exclude'
+        // (read-only / not editable on translations in FormEngine): they must not render
+        // misleading "[DE ✎] [ZH ✎] [HU ✎]" edit chips, yet still publish atomically.
+        $this->editInWorkspace([
+            'pages' => [2 => ['backend_layout' => 'pagets__landing']],
+            'tt_content' => [100 => ['starttime' => 1767225600]],
+        ]);
+
+        $rows = $this->rows();
+        $page = $rows[$this->versionOf('pages', 2)];
+        $hero = $rows[$this->versionOf('tt_content', 100)];
+
+        self::assertCount(3, is_array($page['companions']) ? $page['companions'] : []);
+        self::assertSame([], self::namedKinds($page), 'exclude-only page template change stays silent on translations');
+        self::assertCount(3, is_array($hero['companions']) ? $hero['companions'] : []);
+        self::assertSame([], self::namedKinds($hero), 'exclude-only tt_content.starttime change stays silent on translations');
+
+        $result = self::json($this->controller()->publishAction($this->request('POST', jsonBody: (string)json_encode([
+            'selections' => [
+                ['table' => 'pages', 'workspaceUid' => $this->versionOf('pages', 2)],
+                ['table' => 'tt_content', 'workspaceUid' => $this->versionOf('tt_content', 100)],
+                ['table' => 'sys_file_reference', 'workspaceUid' => $this->versionOf('sys_file_reference', 200)],
+            ],
+            'pageUid' => 2,
+        ]))));
+
+        self::assertTrue($result['success']);
+        self::assertSame(6, $result['companions']);
+        self::assertSame([], $this->workspaceRows());
+        self::assertSame('pagets__landing', $this->liveRow('pages', 3)['backend_layout']);
+        self::assertSame(1767225600, Value::int($this->liveRow('tt_content', 101)['starttime']));
     }
 
     #[Test]

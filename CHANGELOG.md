@@ -2,6 +2,22 @@
 
 All notable changes to Easy Workspace are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- **Drifted `l10n_mode = 'exclude'` and synchronized fields no longer eject untouched translations into the top-level "Translations" section.** When a live translation held a stale value on an excluded or non-custom `allowLanguageSynchronization` field (such as `backend_layout`, `layout`, `CType` or a theme preset), saving the default language caused TYPO3 Core's `DataMapProcessor` to copy the default language's current value into the translation even though the default language did not change that field. `CoreWorkspaceChanges` now records current synchronized value hashes and custom `l10n_state` fields so `CompanionClassifier::mirrors()` keeps untouched translations folded as companions while keeping independently edited `l10n_state = 'custom'` fields as standalone changes (even when their new value matches the owner's) and preventing drifted entries from folding into unchanged copies.
+- **No misleading translation edit chips on pure `l10n_mode = 'exclude'` template/layout changes.** Companions whose only changes relative to live are read-only `l10n_mode = 'exclude'` fields (not editable on translations in FormEngine) now stay silent in the dropdown and backend module instead of rendering "Changes in the translations too" lines with edit chips, while still publishing, staging and discarding atomically with their owner. Visible `synced` notices remain for genuinely overridable `allowLanguageSynchronization` fields (such as `pages.starttime`).
+
+### Added
+
+- **Optional `EXT:autotranslate` (`thieleundklose/autotranslate: ^3.8`, suggest-only) integration** in both the toolbar dropdown (all three layouts) and the Easy Workspace backend module:
+  - Two-step **Publish & translate**: publishing to Live always runs first (`/publish`), capturing pre-publish changed fields, per-child changed fields, site identity and live `sys_file_reference` snapshots under a short-lived user-bound server token, followed by per-language `/translate` calls in Live context with `EXT:autotranslate`'s DataHandler hook suspended, live progress feedback and one-click retry for partially failed languages (skipping records that already succeeded). `changed` mode strictly requires a valid snapshot token and never falls back to translating the whole page.
+  - Compact **Also translate** toggle in the footer / publish bar with per-language status pills (`update`, `new`, draft-blocked) and mode choice (*Update changed & add missing* / *Only add missing*), dynamically updating the primary publish button label.
+  - Standalone **Translate all languages** action in the dropdown's View menu, empty state and backend module header.
+  - Full edge-case & security handling: delegates only pure text translation to vendor's `TranslationProviderFactory` (with optional glossary support) while routing every record localization, child sync, orphan deletion, slug update and text update through a single TYPO3 Core `DataHandler` choke point on live records (`t3ver_wsid = 0`) — avoiding `fieldsToCopy` overwrites (`hidden`, untouched `pi_flexform`), unrelated relation clobbering, and workspace-unrestricted SQL queries. Includes per-record site revalidation, preflight across parent, target translation, permitted children and target-side orphans (permissions, `editlock`, `autotranslate_exclude`, `non_exclude_fields`, file mounts and active drafts across all workspaces), page-before-content ordering with automatic parent-page creation (surfacing runtime errors for retry), free-mode guard, explicit non-excluded child localization & orphan preflight, non-clobbering propagation of replaced `uid_local`/`crop`/`autoplay`, `DataHandler::$errorLog` verification, read-only `sys_file_metadata` inheritance notes, standalone + snapshot `retryToken` completion tracking, and independent mutation tracking for page cache flush and `WorkspaceRevision::bump(0)`.
+  - Configuration options `options.webcon_easy_workspace.enableAutotranslate` (default `1`), `autotranslateDefaultChecked` (default `0`), and personal User Setting `webconEasyWorkspaceAutotranslateDefault`, enforced server-side along with Live workspace, page/content and target language permissions.
+
 ## [1.12.1] — 2026-12-23
 
 ### Changed

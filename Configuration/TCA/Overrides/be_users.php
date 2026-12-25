@@ -94,3 +94,17 @@ ExtensionManagementUtility::addUserSetting(
     ],
     'after:webconEasyWorkspaceShowSubelementsToolbar',
 );
+
+ExtensionManagementUtility::addUserSetting(
+    'webconEasyWorkspaceAutotranslateDefault',
+    [
+        'label' => 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:userSettings.autotranslateDefault',
+        'persistentUpdate' => true,
+        'config' => [
+            'type' => 'check',
+            'renderType' => 'checkboxToggle',
+            'default' => 0,
+        ],
+    ],
+    'after:webconEasyWorkspaceShowSubelementsModule',
+);

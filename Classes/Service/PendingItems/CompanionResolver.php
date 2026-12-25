@@ -242,9 +242,10 @@ final readonly class CompanionResolver
         $fresh = $nodes === [] ? [] : $this->core->refreshFacts($workspaceId, $nodes);
         $unlisted = $this->reachingUnlisted($workspaceId, $companions);
         $sortFields = $this->sortFields($nodes);
+        $synchronizedFields = $this->synchronizedFields($nodes);
 
         return array_map(
-            fn(WorkspaceChange $owner): array => $this->verifyAgainst($owner, $fresh, $unlisted, $sortFields),
+            fn(WorkspaceChange $owner): array => $this->verifyAgainst($owner, $fresh, $unlisted, $sortFields, $synchronizedFields),
             $owners,
         );
     }
@@ -253,9 +254,10 @@ final readonly class CompanionResolver
      * @param array<string, WorkspaceChange> $fresh
      * @param array<string, true> $unlisted
      * @param array<string, string|null> $sortFields
+     * @param array<string, array{exclude: array<string, true>, allowSync: array<string, true>}> $synchronizedFields
      * @return array{verified: list<WorkspaceChange>, skipped: list<WorkspaceChange>}
      */
-    private function verifyAgainst(WorkspaceChange $owner, array $fresh, array $unlisted, array $sortFields): array
+    private function verifyAgainst(WorkspaceChange $owner, array $fresh, array $unlisted, array $sortFields, array $synchronizedFields): array
     {
         if ($owner->companions === []) {
             return ['verified' => [], 'skipped' => []];
@@ -277,6 +279,7 @@ final readonly class CompanionResolver
         // its source, which is a companion itself.
         $tops = [$freshOwner, ...$freshCompanions];
         $index = CompanionClassifier::nodeIndex($tops);
+        $allowDrift = CompanionClassifier::ownNodesChange($freshOwner);
 
         // Pass 1: the position each companion holds against (0 = the owner).
         $originOf = [];
@@ -285,7 +288,7 @@ final readonly class CompanionResolver
             $originOf[$position + 1] = $origin !== null
                 && $origin[0] !== $position + 1
                 && !isset($unlisted[$companion->table . ':' . $companion->workspaceUid])
-                && $this->classifier->holds($companion, $origin[1], $tops[$origin[0]], $sortFields)
+                && $this->classifier->holds($companion, $origin[1], $tops[$origin[0]], $sortFields, $synchronizedFields, $allowDrift)
                     ? $origin[0]
                     : null;
         }
@@ -427,6 +430,22 @@ final readonly class CompanionResolver
         }
 
         return $freshEntry->withChildren($children);
+    }
+
+    /**
+     * @param list<WorkspaceChange> $nodes
+     * @return array<string, array{exclude: array<string, true>, allowSync: array<string, true>}>
+     */
+    private function synchronizedFields(array $nodes): array
+    {
+        $fields = [];
+        foreach ($nodes as $node) {
+            if (!array_key_exists($node->table, $fields)) {
+                $fields[$node->table] = $this->core->synchronizedFields($node->table);
+            }
+        }
+
+        return $fields;
     }
 
     /**

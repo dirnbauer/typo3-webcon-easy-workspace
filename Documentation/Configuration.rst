@@ -189,6 +189,30 @@ All keys live below ``options.webcon_easy_workspace``.
     Shows the per-row discard button. The discard endpoint returns
     ``403`` when this flag is disabled.
 
+..  confval:: enableAutotranslate
+
+    :type: bool
+    :Default: 1
+
+    Enables the optional ``EXT:autotranslate`` ("Publish & translate" and
+    "Translate all languages") integration when
+    ``thieleundklose/autotranslate`` is installed and configured for the
+    active site. Set to ``0`` to hide the translation controls and make
+    the ``/translate`` AJAX endpoint return ``403``.
+
+..  confval:: autotranslateDefaultChecked
+
+    :type: bool
+    :Default: 0
+
+    Default state of the **Also translate** checkbox in the dropdown footer
+    and backend module publish bar. Kept **off** by default so editors
+    always opt in explicitly before triggering external translation API
+    calls. Teams that want it pre-checked can enable it via TSconfig, and
+    individual editors can override the default in **User Settings → Easy
+    Workspace → Tick "Also translate" by default**
+    (``webconEasyWorkspaceAutotranslateDefault``).
+
 ..  confval:: approvalStageId
 
     :type: int
@@ -226,8 +250,11 @@ Server-side enforcement
 =======================
 
 The controller re-reads configuration for every request. Feature flags
-are not only client-side UI toggles: ``enabled``, ``enablePreviewLink``
-and ``enableRevert`` are enforced by the matching backend endpoints.
+are not only client-side UI toggles: ``enabled``, ``enablePreviewLink``,
+``enableRevert`` and ``enableAutotranslate`` are enforced by the matching
+backend endpoints. The ``/translate`` endpoint additionally checks Live
+workspace edit access, page/content/table modification permissions and
+per-language access for every requested target language.
 
 The personal ``Use Easy Workspace`` switch is folded into the effective
 ``enabled`` state. The related-record visibility switches are presentation

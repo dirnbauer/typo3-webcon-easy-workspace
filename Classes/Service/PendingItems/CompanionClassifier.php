@@ -49,9 +49,10 @@ final readonly class CompanionClassifier
     /**
      * @param list<WorkspaceChange> $entries
      * @param array<string, string|null> $sortFields table => sortby field
+     * @param array<string, array{exclude: array<string, true>, allowSync: array<string, true>}> $synchronizedFields table => synchronized TCA columns
      * @return list<WorkspaceChange> The top-level entries with role, companions, dependents and copy group; companions removed from the top level.
      */
-    public function classify(array $entries, array $sortFields): array
+    public function classify(array $entries, array $sortFields, array $synchronizedFields = []): array
     {
         if ($entries === []) {
             return [];
@@ -61,7 +62,7 @@ final readonly class CompanionClassifier
         // Rule 1-3 against the original set: each candidate's direct owner.
         $ownerOf = [];
         foreach ($entries as $position => $entry) {
-            $owner = $this->directOwner($entry, $position, $entries, $index, $sortFields);
+            $owner = $this->directOwner($entry, $position, $entries, $index, $sortFields, $synchronizedFields);
             if ($owner !== null) {
                 $ownerOf[$position] = $owner;
             }
@@ -73,6 +74,13 @@ final readonly class CompanionClassifier
             $owner = $ownerOf[$position];
             while (isset($ownerOf[$owner])) {
                 $owner = $ownerOf[$owner];
+            }
+            // A non-identical entry (e.g. a live translation with drifted
+            // l10n_mode=exclude fields after a no-op save of the default
+            // language) must never fold into an unchanged Copy: copies are
+            // discarded as identical without publishing.
+            if (!self::ownNodesChange($entries[$owner]) && self::ownNodesChange($entries[$position])) {
+                continue;
             }
             $finalOwner[$position] = $owner;
         }
@@ -106,9 +114,25 @@ final readonly class CompanionClassifier
 
     /**
      * Rule 2: E carries nothing Q does not carry with the same value.
+     *
+     * When a live translation had drifted on a field that TYPO3 Core always
+     * synchronizes from its source (l10n_mode=exclude, or
+     * allowLanguageSynchronization whose l10n_state is not "custom"), saving
+     * Q copies Q's current value into E even though Q itself did not change
+     * that field. Comparing against Q's current normalized value hash keeps
+     * such untouched translations folded as companions.
+     *
+     * @param array<string, true> $excludeFields Fields with l10n_mode=exclude on E's table.
+     * @param array<string, true> $allowSyncFields Fields with allowLanguageSynchronization on E's table.
      */
-    public static function mirrors(WorkspaceChange $e, WorkspaceChange $q, ?string $sortField): bool
-    {
+    public static function mirrors(
+        WorkspaceChange $e,
+        WorkspaceChange $q,
+        ?string $sortField,
+        array $excludeFields = [],
+        array $allowSyncFields = [],
+        bool $allowDrift = true,
+    ): bool {
         $kind = $e->kind();
         if ($kind === ChangeKind::Identical) {
             return true;
@@ -126,9 +150,24 @@ final readonly class CompanionClassifier
             if ($skipSorting && $field === $sortField) {
                 continue;
             }
-            if (($q->changedFields[$field] ?? null) !== $hash) {
+            // A field explicitly detached to l10n_state="custom" on the
+            // translation is NEVER synchronized by Core from the default
+            // language: any change to it on the translation is an independent
+            // translator edit, even if its value happens to match the owner's.
+            if (in_array($field, $e->customL10nFields, true)) {
                 return false;
             }
+            if (($q->changedFields[$field] ?? null) === $hash) {
+                continue;
+            }
+            if ($allowDrift
+                && self::isSynchronizedField($field, $e, $excludeFields, $allowSyncFields)
+                && ($q->synchronizedFieldValues[$field] ?? null) === $hash
+            ) {
+                continue;
+            }
+
+            return false;
         }
 
         return true;
@@ -139,10 +178,18 @@ final readonly class CompanionClassifier
      * subtree of the entry that node belongs to.
      *
      * @param array<string, string|null> $sortFields
+     * @param array<string, array{exclude: array<string, true>, allowSync: array<string, true>}> $synchronizedFields
      */
-    public function holds(WorkspaceChange $e, WorkspaceChange $q, WorkspaceChange $owner, array $sortFields): bool
-    {
-        if ($q->table !== $e->table || !self::mirrors($e, $q, $sortFields[$e->table] ?? null)) {
+    public function holds(
+        WorkspaceChange $e,
+        WorkspaceChange $q,
+        WorkspaceChange $owner,
+        array $sortFields,
+        array $synchronizedFields = [],
+        bool $allowDrift = true,
+    ): bool {
+        $sync = $synchronizedFields[$e->table] ?? ['exclude' => [], 'allowSync' => []];
+        if ($q->table !== $e->table || !self::mirrors($e, $q, $sortFields[$e->table] ?? null, $sync['exclude'], $sync['allowSync'], $allowDrift)) {
             return false;
         }
         $subtree = [$owner, ...$owner->children];
@@ -150,12 +197,13 @@ final readonly class CompanionClassifier
             if ($child->kind() === ChangeKind::Identical) {
                 continue;
             }
+            $childSync = $synchronizedFields[$child->table] ?? ['exclude' => [], 'allowSync' => []];
             $origins = array_filter([$child->translationSource, $child->translationParent], static fn(int $uid): bool => $uid > 0);
             $mirrored = false;
             foreach ($subtree as $node) {
                 if ($node->table === $child->table
                     && in_array($node->liveUid, $origins, true)
-                    && self::mirrors($child, $node, $sortFields[$child->table] ?? null)
+                    && self::mirrors($child, $node, $sortFields[$child->table] ?? null, $childSync['exclude'], $childSync['allowSync'], $allowDrift)
                 ) {
                     $mirrored = true;
                     break;
@@ -167,6 +215,19 @@ final readonly class CompanionClassifier
         }
 
         return true;
+    }
+
+    /**
+     * @param array<string, true> $excludeFields
+     * @param array<string, true> $allowSyncFields
+     */
+    private static function isSynchronizedField(string $field, WorkspaceChange $e, array $excludeFields, array $allowSyncFields): bool
+    {
+        if (isset($excludeFields[$field])) {
+            return true;
+        }
+
+        return isset($allowSyncFields[$field]) && !in_array($field, $e->customL10nFields, true);
     }
 
     /**
@@ -218,8 +279,9 @@ final readonly class CompanionClassifier
      * @param list<WorkspaceChange> $entries
      * @param array<string, array{int, WorkspaceChange}> $index
      * @param array<string, string|null> $sortFields
+     * @param array<string, array{exclude: array<string, true>, allowSync: array<string, true>}> $synchronizedFields
      */
-    private function directOwner(WorkspaceChange $entry, int $position, array $entries, array $index, array $sortFields): ?int
+    private function directOwner(WorkspaceChange $entry, int $position, array $entries, array $index, array $sortFields, array $synchronizedFields): ?int
     {
         if (($entry->languageUid ?? 0) <= 0 || $entry->reachesUnlisted()) {
             return null;
@@ -230,7 +292,7 @@ final readonly class CompanionClassifier
         }
         [$ownerPosition, $node] = $origin;
 
-        return $this->holds($entry, $node, $entries[$ownerPosition], $sortFields) ? $ownerPosition : null;
+        return $this->holds($entry, $node, $entries[$ownerPosition], $sortFields, $synchronizedFields) ? $ownerPosition : null;
     }
 
     /**
@@ -263,7 +325,7 @@ final readonly class CompanionClassifier
         return $ownerOf;
     }
 
-    private static function ownNodesChange(WorkspaceChange $entry): bool
+    public static function ownNodesChange(WorkspaceChange $entry): bool
     {
         if ($entry->reachesUnlisted()) {
             return true;

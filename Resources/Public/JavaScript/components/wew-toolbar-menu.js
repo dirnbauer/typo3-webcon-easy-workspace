@@ -23,6 +23,7 @@ import { openEditModal, openDiffModal } from '@webconsulting/webcon-easy-workspa
 import {
   refresh,
   publish,
+  translateAllLanguages,
   discardItem,
   discardCopies,
   copyPreviewLink,
@@ -30,6 +31,11 @@ import {
   openModule,
   configuredWorkspaceId,
 } from '@webconsulting/webcon-easy-workspace/menu-actions.js';
+import {
+  languageOptionStates,
+  runTranslationLanguages,
+  selectedTranslatableItems,
+} from '@webconsulting/webcon-easy-workspace/menu-translate.js';
 import { BadgeSync } from '@webconsulting/webcon-easy-workspace/menu-badge.js';
 import { key, toggle, selectAll } from '@webconsulting/webcon-easy-workspace/menu-selection.js';
 import {
@@ -127,6 +133,12 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     userUid: { type: Number },
     publishing: { type: Boolean },
     publishingSlow: { type: Boolean },
+    translating: { type: Boolean },
+    translateProgressText: { type: String },
+    autotranslate: { type: Object },
+    translateEnabled: { type: Boolean },
+    translateMode: { type: String },
+    translateBanner: { type: Object },
     cleaning: { type: Boolean },
     splitOpen: { type: Boolean },
     viewOpen: { type: Boolean },
@@ -162,6 +174,15 @@ export class WebconEasyWorkspaceMenu extends LitElement {
     this.userUid = 0;
     this.publishing = false;
     this.publishingSlow = false;
+    this.translating = false;
+    this.translateProgressText = '';
+    this.autotranslate = null;
+    this.translateEnabled = false;
+    this.translateLanguages = new Set();
+    this.translateMode = 'changed';
+    this.translateBanner = null;
+    this._translateContextKey = '';
+    this._translateTouched = false;
     this.cleaning = false;
     this.splitOpen = false;
     this.viewOpen = false;
@@ -488,8 +509,83 @@ export class WebconEasyWorkspaceMenu extends LitElement {
   }
 
   handlePublish() {
-    if (this.publishing) return;
+    if (this.publishing || this.translating) return;
     publish(this);
+  }
+
+  handleTranslateToggle(event) {
+    if (this.publishing || this.translating) return;
+    this._translateTouched = true;
+    this.translateEnabled = Boolean(event?.currentTarget?.checked);
+    this.requestUpdate();
+  }
+
+  handleTranslateLanguageToggle(target) {
+    if (this.publishing || this.translating || !this.autotranslate?.available) return;
+    this._translateTouched = true;
+    const options = languageOptionStates(this, selectedTranslatableItems(this));
+    const selectable = options.filter((lang) => !lang.blocked).map((lang) => lang.uid);
+    const next = new Set(this.translateLanguages instanceof Set ? this.translateLanguages : []);
+    if (target === 'all') {
+      const allSelected = selectable.length > 0 && selectable.every((id) => next.has(id));
+      if (allSelected) {
+        for (const id of selectable) next.delete(id);
+      } else {
+        for (const id of selectable) next.add(id);
+      }
+    } else {
+      const uid = Number(target);
+      if (selectable.includes(uid)) {
+        if (next.has(uid)) {
+          next.delete(uid);
+        } else {
+          next.add(uid);
+        }
+      }
+    }
+    this.translateLanguages = next;
+    this.requestUpdate();
+  }
+
+  handleTranslateModeChange(mode) {
+    if (this.publishing || this.translating) return;
+    this._translateTouched = true;
+    this.translateMode = mode === 'missing' ? 'missing' : 'changed';
+    this.requestUpdate();
+  }
+
+  async handleTranslateRetry() {
+    if (this.publishing || this.translating || !this.translateBanner?.retryContext) return;
+    const context = this.translateBanner.retryContext;
+    await runTranslationLanguages(this, context);
+    await this._refreshList('translate');
+  }
+
+  handleTranslateBannerDismiss() {
+    this.translateBanner = null;
+  }
+
+  handleTranslateAll() {
+    if (this.publishing || this.translating || !this.autotranslate?.available || !this.autotranslate?.canTranslatePage) {
+      return;
+    }
+    this.viewOpen = false;
+    const languageNames = (this.autotranslate.languages || []).map((lang) => lang.title || lang.code).join(', ');
+    const opener = focusedControl(this);
+    const modal = Modal.confirm(
+      this._label('toolbar.translate.allConfirmTitle'),
+      this._label('toolbar.translate.allConfirmMessage', { languages: languageNames }),
+      SeverityEnum.info,
+      [
+        { text: this._label('discard.modal.cancel'), btnClass: 'btn-default', name: 'cancel', trigger: () => modal.hideModal() },
+        { text: this._label('toolbar.translate.allConfirmButton'), btnClass: 'btn-primary', name: 'translate', active: true, trigger: () => modal.hideModal() },
+      ],
+    );
+    keepOpenAcrossModal(this, modal, opener);
+    modal.addEventListener('button.clicked', async (event) => {
+      if (event.target?.getAttribute('name') !== 'translate') return;
+      await translateAllLanguages(this);
+    });
   }
 
   handlePreviewOpen() {
@@ -867,7 +963,7 @@ export class WebconEasyWorkspaceMenu extends LitElement {
         if (groups.length === 0) return viaLayout(this, 'renderEmpty', [], {}, () => renderEmpty(this));
         return html`
           <div class="wew-list"
-               aria-busy=${this.publishing || this.cleaning ? 'true' : 'false'}
+               aria-busy=${this.publishing || this.translating || this.cleaning ? 'true' : 'false'}
                @keydown=${this.handleListKeydown}
                @focusin=${this.handleListFocusIn}>
             ${viaLayout(this, 'renderIntro', [groups], {}, () => nothing)}

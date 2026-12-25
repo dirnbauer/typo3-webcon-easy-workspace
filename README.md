@@ -12,7 +12,7 @@ The dropdown knows which language the editor is looking at: the edited elements 
 - PHP **8.4 or 8.5**
 - Core Backend, Fluid, Frontend and Workspaces extensions (installed by Composer)
 
-Optional: `georgringer/news` for per-article publishing, `friendsoftypo3/visual-editor` for locating and discarding content elements in the preview.
+Optional: `georgringer/news` for per-article publishing, `friendsoftypo3/visual-editor` for locating and discarding content elements in the preview, `thieleundklose/autotranslate` (`^3.8`) for two-step **Publish & translate** and **Translate all languages** directly from the toolbar dropdown and backend module.
 
 ## Install
 
@@ -49,7 +49,7 @@ Toolbar and module draw only on TYPO3's backend tokens and Core markup (`.form-c
 1. Switch to a custom workspace and open a page or news article.
 2. Open **Workspace publish** in the toolbar. The header names the workspace and the stage and sums up the numbers ("N changes on this page · M more elsewhere in the workspace"); its **View** menu switches the layout and shows related records.
 3. Tick the checkbox in front of a row — or click anywhere on the row — to select it for publishing. Line two of the row says what changed. Hover a row (or move to it with the keyboard) for its buttons: edit, changes and history, locate in the preview, discard (keyboard: arrow keys move, Space selects, Enter opens the editor, Right arrow and Tab reach the row's buttons).
-4. **Publish N changes** publishes the selection; beside it, **Preview** opens or copies a workspace preview link and **Open module** switches to the full review queue with request-review / approve-and-publish stages.
+4. **Publish N changes** publishes the selection (or **Publish & translate (N)** when optional `EXT:autotranslate` is installed and **Also translate** is ticked); beside it, **Preview** opens or copies a workspace preview link and **Open module** switches to the full review queue with request-review / approve-and-publish stages and **Translate all languages**.
 
 The toolbar is hidden in Live. Related inline records and file references are published together with their parent even when their details are hidden. Discard only resolves drafts of the active workspace.
 

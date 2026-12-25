@@ -92,6 +92,17 @@ final class ContentChangeDetector
         return $changed;
     }
 
+    /**
+     * Normalized hash of a single field value, matching the hashes stored in
+     * {@see changedFields()}. Used to compare a translation's synchronized
+     * field against its source's current workspace value even when the source
+     * itself did not change that field.
+     */
+    public static function valueHash(mixed $value): string
+    {
+        return sha1(self::normalized($value));
+    }
+
     private static function normalized(mixed $value): string
     {
         $string = is_scalar($value) ? trim((string)$value) : '';

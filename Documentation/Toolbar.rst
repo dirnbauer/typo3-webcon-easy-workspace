@@ -40,10 +40,12 @@ Header
 
 View menu
     The options an editor sets once, out of the working area: the layout
-    ("Clear", "Efficient", "TYPO3 Core", each with a short hint) and "Show
-    related records". A WAI-ARIA menu button (``menuitemradio``,
-    ``menuitemcheckbox``); arrows move, Escape and Tab close it and focus
-    returns to its button. The choice applies at once and is stored in the
+    ("Clear", "Efficient", "TYPO3 Core", each with a short hint), "Show
+    related records" and — when optional ``EXT:autotranslate`` is active
+    for the current page — "Translate all languages". A WAI-ARIA menu
+    button (``menuitemradio``, ``menuitemcheckbox``, ``menuitem``); arrows
+    move, Escape and Tab close it and focus returns to its button. The
+    layout and related-records choices apply at once and are stored in the
     editor's User Settings (``webconEasyWorkspaceLayout``,
     ``webconEasyWorkspaceShowSubelementsToolbar``) through Core's persistent
     storage; User Settings keeps the same two fields.
@@ -90,13 +92,18 @@ Rows
         :alt: A hovered row in the "Efficient" layout, dark scheme, with its actions
 
 Footer
-    Always in view below the scrolling list. Select-all from two edits on
+    Always in view below the scrolling list. When optional
+    ``EXT:autotranslate`` is installed, configured for the current site and
+    at least one selected default-language change is translatable, a
+    compact **Also translate** checkbox appears right above the publish
+    button (off by default unless enabled in TSconfig or User Settings; see
+    :ref:`toolbar-autotranslate`). Next follow select-all from two edits on
     ("All (5)" when everything is selected, "2 of 5" otherwise; with one
     edit the publish label carries the count), then the quiet ways out —
     "Open module" (the Easy Workspace module for this page) and the Preview
     split button (open in a new tab or copy the preview link,
     ``enablePreviewLink``) — and the one strong element, the primary
-    "Publish 13 changes" button. Nothing destructive sits in the footer.
+    "Publish 13 changes" (or "Publish & translate (13)") button. Nothing destructive sits in the footer.
     With nothing selected the button reads "Publish to live", disabled, and
     names why to screen readers. **While publishing**, from the click until
     the answer, the button reads "Publishing…", busy and disabled; the row
@@ -179,7 +186,10 @@ Since 1.11 the server classifies the workspace once per revision
 
 - A **companion** is a translation version whose differences from live
   mirror its parent's version exactly: identical content, the same synced
-  values (a start time set on the parent), or the same move or delete.
+  values (a start time set on the parent), the same move or delete, or
+  drifted ``l10n_mode=exclude`` / non-custom
+  ``allowLanguageSynchronization`` fields that Core's ``DataMapProcessor``
+  brought back in line with the default language's current value.
   Nested records (file references, collection items) must mirror too.
 - An entry with a difference of its own is a **change**: an edit by a
   translator, a new record, a move or delete of its own.
@@ -187,18 +197,23 @@ Since 1.11 the server classifies the workspace once per revision
   example after saving without changes or after its owner was discarded in
   the Workspaces module.
 
-Since 1.12 the dropdown names only the companions that change something in
-their translation, on their owner's row, one short line per kind:
+Since 1.12 the dropdown names only the companions that carry genuinely
+overridable changes in their translation, on their owner's row, one short
+line per kind:
 
-- "Changes in the translations too (Publish Date): ZH HU" — synced fields,
-  named by their TCA labels; a chip opens that translation for editing.
+- "Changes in the translations too (Publish Date): ZH HU" — overridable
+  ``allowLanguageSynchronization`` fields, named by their TCA labels; a
+  chip opens that translation for editing.
 - "Translations move along: DE ZH HU" and "Translations are deleted too:
   DE ZH HU" — plain codes.
 
-An **identical** companion — a copy in which nothing differs from live —
-is not named: no line, no chip, no count, and the discard confirmation does
-not mention it. It is still in the ``/items`` payload (kind ``identical``),
-and the server treats it exactly as before.
+An **identical** companion — or one whose only changes relative to live are
+read-only ``l10n_mode=exclude`` fields (such as ``backend_layout``,
+``layout``, ``CType`` or ``tt_content.starttime``, which cannot be edited
+on translations in FormEngine) — stays silent: no line, no edit chip, no
+count, and the discard confirmation does not mention it. It is still in the
+``/items`` payload (kind ``identical``), and the server still publishes,
+stages and discards it atomically with its owner.
 
 Companions do not count, they are not rows of their own, and they cannot be
 selected apart from their owner.
@@ -265,6 +280,75 @@ edits: German, Hungarian." A record the list does not hold, or a payload
 without dependents, gets the plain confirmation. The discard response counts
 them (``dependentsDiscarded``), and the success message says how many went
 along.
+
+..  _toolbar-autotranslate:
+
+Optional ``EXT:autotranslate`` integration
+==========================================
+
+When ``thieleundklose/autotranslate`` (``^3.8``) is installed and
+configured for the active site, Easy Workspace offers two workflows in both
+the toolbar dropdown and the backend module without adding any required
+dependency:
+
+Publish & translate
+    When at least one selected default-language change is eligible (a new
+    record or an edit affecting configured translatable text fields, linked
+    ``sys_file_reference`` records or language-aware inline children —
+    never deletions, moves, excluded records or pure template/visibility
+    edits), the footer shows an **Also translate** checkbox directly above
+    the publish button. Checking it reveals compact language pills (showing
+    ``update``, ``new``, or ``draft`` when an unpublished workspace draft
+    blocks that language) and a mode choice (**Update changed & add
+    missing** or **Only add missing**), and updates the primary button to
+    **Publish & translate (N)**.
+
+    Execution always runs in two steps so publishing never blocks on
+    external API calls:
+
+    1. ``/publish`` publishes the selected records and their verified
+       companions to Live first, capturing pre-publish changed fields,
+       per-child changed fields, site identity and live
+       ``sys_file_reference`` snapshots under a short-lived user-bound
+       server token. ``changed`` mode strictly requires this valid snapshot
+       token and never falls back to translating the whole page.
+    2. ``/translate`` runs sequentially per target language in Live context
+       with ``EXT:autotranslate``'s DataHandler hook suspended, showing
+       live progress ("Translating DE (1/3)…"). It uses vendor's
+       ``TranslationProviderFactory`` strictly for text translation (with
+       optional glossary support) and routes **every** TYPO3 localization,
+       child synchronization, orphan deletion, slug update and field write
+       through Easy Workspace's single Core ``DataHandler`` choke point on
+       live records only (``t3ver_wsid = 0``). Before writing, it
+       revalidates each record's live PID and site identity and preflights
+       permissions, ``editlock``, ``autotranslate_exclude``,
+       ``non_exclude_fields``, file-mount permissions and active workspace
+       drafts across the record, its existing target translation, permitted
+       live children and target-side orphans. It processes ``pages`` before
+       ``tt_content`` (auto-creating missing parent pages first and
+       surfacing any runtime failure for retry), skips free-mode pages and
+       active workspace drafts, never localizes excluded default children,
+       never deletes drafted or excluded orphans, preserves localized
+       ``hidden``, ``pi_flexform``, categories/relations, translation-only
+       files and untouched localized captions, and updates replaced
+       ``uid_local``/``crop``/``autoplay`` only where a translation still
+       matched the previous default value. Inherited ``sys_file_metadata``
+       is reported via a read-only note (never touching unrequested
+       languages). On any failure — in both post-publish and standalone
+       runs — a user-bound server retry token tracks completed records so
+       **Retry failed languages** never repeats succeeded records.
+
+Translate all languages
+    Available in the dropdown's **View** menu, the dropdown's empty state
+    when the page is live, and the Easy Workspace backend module header.
+    After confirmation it translates the current page's live
+    default-language page record and content elements across all configured
+    target languages.
+
+Both workflows require ``options.webcon_easy_workspace.enableAutotranslate = 1``,
+Live workspace edit permission, page/content edit permission and target
+language access for the acting backend user. Availability checks never make
+live DeepL HTTP requests and never fall back to another site's API key.
 
 ..  _toolbar-languages:
 

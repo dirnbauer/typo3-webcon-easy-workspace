@@ -70,6 +70,18 @@ export function renderViewMenu(host) {
                   @click=${() => host.handleViewRelated()}>
             ${check(related)}<span class="wew-view__text"><span class="wew-view__name">${label(host, 'toolbar.view.related')}</span></span>
           </button>
+          ${host.autotranslate?.available && host.autotranslate?.canTranslatePage && host.pageUid > 0 ? html`
+            <div class="wew-view__separator" role="separator"></div>
+            <button type="button"
+                    role="menuitem"
+                    class="wew-view__item"
+                    tabindex="-1"
+                    ?disabled=${Boolean(host.publishing || host.translating)}
+                    data-wew-view-translate-all
+                    @click=${() => host.handleTranslateAll?.()}>
+              <span class="wew-view__check" aria-hidden="true"><typo3-backend-icon identifier="actions-translate" size="small"></typo3-backend-icon></span>
+              <span class="wew-view__text"><span class="wew-view__name">${label(host, 'toolbar.translate.allAction')}</span></span>
+            </button>` : nothing}
         </div>` : nothing}
     </div>
   `;

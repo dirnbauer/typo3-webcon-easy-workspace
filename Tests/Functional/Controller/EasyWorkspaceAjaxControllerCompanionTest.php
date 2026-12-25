@@ -123,14 +123,37 @@ final class EasyWorkspaceAjaxControllerCompanionTest extends FunctionalTestCase
     #[Test]
     public function aSynchronizedFieldIsNamedOnTheCopies(): void
     {
-        $this->editInWorkspace(['tt_content' => [100 => ['starttime' => 1767225600]]]);
+        // pages.starttime uses allowLanguageSynchronization (genuinely overridable on translations).
+        $this->editInWorkspace(['pages' => [2 => ['starttime' => 1767225600]]]);
 
         $payload = self::json($this->controller()->itemsAction($this->request(query: ['pageUid' => 2])));
-        $hero = Value::stringKeyArray(is_array($payload['items']) ? $payload['items'][0] : null);
-        $german = Value::stringKeyArray(is_array($hero['companions']) ? $hero['companions'][0] : null);
+        $page = Value::stringKeyArray(is_array($payload['items']) ? $payload['items'][0] : null);
+        $german = Value::stringKeyArray(is_array($page['companions']) ? $page['companions'][0] : null);
 
         self::assertSame('synced', $german['kind']);
         self::assertSame(['Publish Date'], $german['fields']);
+    }
+
+    #[Test]
+    public function anExcludeOnlyFieldIsSilentOnTheCopies(): void
+    {
+        // tt_content.starttime and pages.backend_layout use l10n_mode = 'exclude'.
+        $this->editInWorkspace([
+            'pages' => [2 => ['backend_layout' => 'pagets__special']],
+            'tt_content' => [100 => ['starttime' => 1767225600]],
+        ]);
+
+        $payload = self::json($this->controller()->itemsAction($this->request(query: ['pageUid' => 2])));
+        foreach (is_array($payload['items']) ? $payload['items'] : [] as $rawItem) {
+            $item = Value::stringKeyArray($rawItem);
+            $companions = is_array($item['companions'] ?? null) ? $item['companions'] : [];
+            self::assertCount(3, $companions);
+            foreach ($companions as $rawCompanion) {
+                $companion = Value::stringKeyArray($rawCompanion);
+                self::assertSame('identical', $companion['kind']);
+                self::assertSame([], $companion['fields']);
+            }
+        }
     }
 
     #[Test]

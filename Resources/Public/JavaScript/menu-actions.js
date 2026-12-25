@@ -13,6 +13,13 @@ import {
 } from '@webconsulting/webcon-easy-workspace/menu-selection.js';
 import { companionLanguageTitles } from '@webconsulting/webcon-easy-workspace/menu-toolbar-helpers.js';
 import { layoutFlag } from '@webconsulting/webcon-easy-workspace/menu-layout.js';
+import {
+  activeSelectedLanguageIds,
+  runTranslationLanguages,
+  selectedTranslatableItems,
+  syncTranslateState,
+  willTranslateOnPublish,
+} from '@webconsulting/webcon-easy-workspace/menu-translate.js';
 
 export { key, publishRecordsForItem, discardTargetForItem } from '@webconsulting/webcon-easy-workspace/menu-selection.js';
 
@@ -98,6 +105,7 @@ function clearList(host) {
   host.languages = {};
   host.viewLanguages = null;
   host.viewModule = '';
+  host.autotranslate = null;
 }
 
 /**
@@ -154,6 +162,7 @@ export async function refresh(host, options = {}) {
     host.workspaceId = Number.isFinite(Number(data.workspaceId)) ? Number(data.workspaceId) : 0;
     host.workspaceTitle = typeof data.workspaceTitle === 'string' ? data.workspaceTitle : '';
     host.userUid = Number(data.userUid) || 0;
+    host.autotranslate = data.autotranslate && typeof data.autotranslate === 'object' ? data.autotranslate : null;
     const contextKey = selectionContextKey(context.pageUid, context.newsUid, host.workspaceId);
     // Another page, article or workspace: its sections start in their
     // default state again (the editor's toggles belong to one context).
@@ -162,6 +171,7 @@ export async function refresh(host, options = {}) {
       host.sectionState = new Map();
     }
     syncSelectionWithItems(host, contextKey);
+    syncTranslateState(host, contextKey);
     host.state = data.context === 'none' ? 'no-context' : (host.items.length === 0 ? 'empty' : 'loaded');
     notifyView(host);
     broadcastDeclineState(host);
@@ -212,10 +222,15 @@ export const PUBLISH_SLOW_MS = 8000;
  * are named as still in the workspace.
  */
 export async function publish(host) {
-  if (host.publishing || !ENDPOINTS.publish || host.selection.size === 0) {
+  if (host.publishing || host.translating || !ENDPOINTS.publish || host.selection.size === 0) {
     return;
   }
   const selectedItems = host.items.filter((i) => host.selection.has(key(host, i)));
+  const shouldTranslate = willTranslateOnPublish(host);
+  const translateLangIds = shouldTranslate ? activeSelectedLanguageIds(host, selectedTranslatableItems(host)) : [];
+  const translateMode = host.translateMode === 'missing' ? 'missing' : 'changed';
+  let translationPlan = null;
+
   host.publishing = true;
   host.publishingSlow = false;
   host.setStatus?.(label(host, 'toolbar.publishing.status', { count: selectedItems.length }));
@@ -252,9 +267,18 @@ export async function publish(host) {
       notifyPublishNotes(host, result);
       host.focusAfterRender?.({ index: 0 });
       await host._animateRowsLeaving?.(selectedItems.map((i) => key(host, i)));
-      // apply() above already told the other tabs when the stamp moved.
-      await refreshList(host, 'publish');
-      host.setStatus?.(label(host, 'publish.success.message', { count: selectedItems.length }));
+      if (shouldTranslate && translateLangIds.length > 0 && result?.publishedTranslatable?.token) {
+        translationPlan = {
+          pageUid: Number(result.publishedTranslatable.pageUid) || Number(host.pageUid) || 0,
+          languageIds: translateLangIds,
+          mode: translateMode,
+          token: String(result.publishedTranslatable.token),
+        };
+      } else {
+        // apply() above already told the other tabs when the stamp moved.
+        await refreshList(host, 'publish');
+        host.setStatus?.(label(host, 'publish.success.message', { count: selectedItems.length }));
+      }
     } else {
       const message = `${label(host, 'publish.failed.stillThere', { count: selectedItems.length })} (${errorText(host, result)})`;
       Notification.warning(label(host, 'publish.warning.title'), message);
@@ -268,6 +292,37 @@ export async function publish(host) {
     host.publishingSlow = false;
     notifyView(host);
   }
+
+  // Phase 2: translate published records in Live context (never blocks publish).
+  if (translationPlan) {
+    await runTranslationLanguages(host, translationPlan);
+    await refreshList(host, 'publish');
+  }
+}
+
+/**
+ * Standalone "Translate all languages" action for the current page's live
+ * default-language content.
+ */
+export async function translateAllLanguages(host) {
+  if (host.publishing || host.translating || !host.autotranslate?.available || !host.autotranslate?.canTranslatePage) {
+    return null;
+  }
+  const pageUid = Number(host.autotranslate.pageUid || host.pageUid || 0);
+  if (pageUid <= 0) return null;
+  const languageIds = (host.autotranslate.languages || [])
+    .map((lang) => Number(lang.uid))
+    .filter((id) => id > 0);
+  if (languageIds.length === 0) return null;
+
+  const outcome = await runTranslationLanguages(host, {
+    pageUid,
+    languageIds,
+    mode: 'all',
+    token: null,
+  });
+  await refreshList(host, 'translate');
+  return outcome;
 }
 
 /**

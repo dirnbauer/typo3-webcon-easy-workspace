@@ -43,3 +43,18 @@ services:
     public: true
     arguments:
       $cache: '@cache.webcon_easy_workspace'
+
+  # Optional EXT:autotranslate bridge (suggest-only).
+  Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateGatewayInterface:
+    alias: Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateGateway
+
+  Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateAvailabilityService:
+    public: true
+
+  Webconsulting\WebconEasyWorkspace\Service\Autotranslate\PrePublishTranslationSnapshotService:
+    public: true
+    arguments:
+      $cache: '@cache.webcon_easy_workspace'
+
+  Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateExecutionService:
+    public: true

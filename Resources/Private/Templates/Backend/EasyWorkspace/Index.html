@@ -14,8 +14,13 @@
     <f:if condition="{canRenderEasyWorkspace}">
         <f:then>
             <div data-wew-module=""
+                 data-wew-page-uid="{pageUid}"
+                 data-wew-news-uid="{newsUid}"
                  data-wew-preview-url="{previewLinkUrl}"
                  data-wew-diff-url="{diffUrl}"
+                 data-wew-publish-url="{publishUrl}"
+                 data-wew-translate-url="{translateUrl}"
+                 data-wew-autotranslate="{autotranslateJson -> f:format.htmlspecialchars()}"
                  data-wew-labels="{jsLabelsJson -> f:format.htmlspecialchars()}">
                 <f:if condition="{hasContext}">
                     <f:then>

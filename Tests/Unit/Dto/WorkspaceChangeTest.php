@@ -139,5 +139,12 @@ final class WorkspaceChangeTest extends UnitTestCase
         self::assertTrue(CoreWorkspaceChanges::changeFromArray(CoreWorkspaceChanges::changeToArray($below))->hasUnlistedAncestors);
         self::assertTrue($below->reachesUnlisted());
         self::assertFalse(self::owner()->reachesUnlisted());
+
+        $withSyncFacts = new WorkspaceChange('pages', 20, 2, pid: 1)
+            ->withFacts(0, 1, 2, 2, ['starttime' => sha1('123')], null, ['backend_layout' => sha1('default')], ['starttime']);
+        $syncRoundTrip = CoreWorkspaceChanges::changeFromArray(CoreWorkspaceChanges::changeToArray($withSyncFacts));
+        self::assertEquals($withSyncFacts, $syncRoundTrip);
+        self::assertSame(['backend_layout' => sha1('default')], $syncRoundTrip->synchronizedFieldValues);
+        self::assertSame(['starttime'], $syncRoundTrip->customL10nFields);
     }
 }

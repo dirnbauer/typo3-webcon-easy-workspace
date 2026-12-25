@@ -47,6 +47,9 @@ final readonly class ConfigurationProvider
         // Review workflow stages
         'approvalStageId' => 1,
         'publishStageId' => -10,
+        // Optional EXT:autotranslate integration
+        'enableAutotranslate' => true,
+        'autotranslateDefaultChecked' => false,
     ];
 
     private const string NAMESPACE_KEY = 'webcon_easy_workspace.';
@@ -75,7 +78,9 @@ final readonly class ConfigurationProvider
      *     enableHoverHighlight: bool,
      *     enableRevert: bool,
      *     approvalStageId: int,
-     *     publishStageId: int
+     *     publishStageId: int,
+     *     enableAutotranslate: bool,
+     *     autotranslateDefaultChecked: bool
      * }
      */
     public function get(?int $pageUid = null): array
@@ -113,6 +118,8 @@ final readonly class ConfigurationProvider
             'enableRevert' => $this->toBool($merged['enableRevert']),
             'approvalStageId' => Value::int($merged['approvalStageId']),
             'publishStageId' => Value::int($merged['publishStageId']),
+            'enableAutotranslate' => $this->toBool($merged['enableAutotranslate']),
+            'autotranslateDefaultChecked' => $this->getUserSettingBool('webconEasyWorkspaceAutotranslateDefault', $this->toBool($merged['autotranslateDefaultChecked'])),
         ];
     }
 

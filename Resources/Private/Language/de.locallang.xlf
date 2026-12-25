@@ -2845,5 +2845,275 @@
         <target>Arbeitskopien, die mit dieser Änderung live gehen: {languages}</target>
       </segment>
     </unit>
+    <unit id="userSettings.autotranslateDefault">
+      <segment state="final">
+        <source>Pre-select "Also translate" when publishing</source>
+        <target>„Auch übersetzen“ beim Veröffentlichen vorab auswählen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.alsoTranslate">
+      <segment state="final">
+        <source>Also translate</source>
+        <target>Auch übersetzen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.languagesAria">
+      <segment state="final">
+        <source>Target languages for translation</source>
+        <target>Zielsprachen für die Übersetzung</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allLanguages">
+      <segment state="final">
+        <source>All</source>
+        <target>Alle</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.update">
+      <segment state="final">
+        <source>update</source>
+        <target>aktualisieren</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.new">
+      <segment state="final">
+        <source>new</source>
+        <target>neu</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.draft">
+      <segment state="final">
+        <source>draft</source>
+        <target>Entwurf</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.draftTitle">
+      <segment state="final">
+        <source>Skipped — an unpublished workspace draft exists for {language}</source>
+        <target>Übersprungen – für {language} besteht ein unveröffentlichter Workspace-Entwurf</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.freeModeTitle">
+      <segment state="final">
+        <source>{language} uses free-mode content on this page and will be skipped for missing items</source>
+        <target>{language} verwendet auf dieser Seite freien Modus und wird für fehlende Elemente übersprungen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.modeAria">
+      <segment state="final">
+        <source>Translation mode</source>
+        <target>Übersetzungsmodus</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.mode.changed">
+      <segment state="final">
+        <source>Update changed &amp; add missing</source>
+        <target>Geänderte aktualisieren &amp; fehlende anlegen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.mode.missing">
+      <segment state="final">
+        <source>Only add missing</source>
+        <target>Nur fehlende anlegen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.publishAndTranslateCount">
+      <segment state="final">
+        <source>Publish &amp; translate ({count})</source>
+        <target>Veröffentlichen &amp; übersetzen ({count})</target>
+      </segment>
+    </unit>
+    <unit id="approval.publishAndTranslateCount">
+      <segment state="final">
+        <source>Approve, publish &amp; translate ({count})</source>
+        <target>Freigeben, veröffentlichen &amp; übersetzen ({count})</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.progress">
+      <segment state="final">
+        <source>Translating {code} ({current}/{total})…</source>
+        <target>Übersetze {code} ({current}/{total}) …</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allAction">
+      <segment state="final">
+        <source>Translate all languages</source>
+        <target>Alle Sprachen übersetzen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allConfirmTitle">
+      <segment state="final">
+        <source>Translate all languages</source>
+        <target>Alle Sprachen übersetzen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allConfirmMessage">
+      <segment state="final">
+        <source>Translate the live default-language content of this page into {languages}? Existing translations will be updated; unpublished workspace drafts and free-mode languages are skipped.</source>
+        <target>Möchten Sie die veröffentlichten Inhalte der Standardsprache dieser Seite in {languages} übersetzen? Bestehende Übersetzungen werden aktualisiert; unveröffentlichte Workspace-Entwürfe und Sprachen im freien Modus werden übersprungen.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allConfirmButton">
+      <segment state="final">
+        <source>Translate now</source>
+        <target>Jetzt übersetzen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.successTitle">
+      <segment state="final">
+        <source>Translation complete</source>
+        <target>Übersetzung abgeschlossen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.successMessage">
+      <segment state="final">
+        <source>Translated into {languages}.</source>
+        <target>Übersetzt in {languages}.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.skippedMessage">
+      <segment state="final">
+        <source>Skipped: {details}</source>
+        <target>Übersprungen: {details}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.partialTitle">
+      <segment state="final">
+        <source>Translation incomplete</source>
+        <target>Übersetzung unvollständig</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.failedTitle">
+      <segment state="final">
+        <source>Translation failed</source>
+        <target>Übersetzung fehlgeschlagen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.failedSummary">
+      <segment state="final">
+        <source>Failed for {languages}: {error}</source>
+        <target>Fehlgeschlagen für {languages}: {error}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.retryFailed">
+      <segment state="final">
+        <source>Retry failed languages</source>
+        <target>Fehlgeschlagene Sprachen erneut versuchen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.dismiss">
+      <segment state="final">
+        <source>Dismiss</source>
+        <target>Schließen</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.disabled">
+      <segment state="final">
+        <source>Automatic translation is disabled in Easy Workspace settings.</source>
+        <target>Die automatische Übersetzung ist in den Easy-Workspace-Einstellungen deaktiviert.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.unavailable">
+      <segment state="final">
+        <source>EXT:autotranslate is not installed or unavailable.</source>
+        <target>EXT:autotranslate ist nicht installiert oder nicht verfügbar.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.noLiveAccess">
+      <segment state="final">
+        <source>You do not have permission to write translations in the Live workspace.</source>
+        <target>Sie haben keine Berechtigung, Übersetzungen im Live-Workspace zu speichern.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.invalidMode">
+      <segment state="final">
+        <source>Invalid translation mode.</source>
+        <target>Ungültiger Übersetzungsmodus.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.notConfigured">
+      <segment state="final">
+        <source>Automatic translation is not configured for this site.</source>
+        <target>Die automatische Übersetzung ist für diese Website nicht konfiguriert.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.noLanguages">
+      <segment state="final">
+        <source>No eligible target languages selected.</source>
+        <target>Keine zulässigen Zielsprachen ausgewählt.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.expiredSnapshot">
+      <segment state="final">
+        <source>The publish translation context has expired. Use "Translate all languages" instead.</source>
+        <target>Der Übersetzungskontext der Veröffentlichung ist abgelaufen. Nutzen Sie stattdessen „Alle Sprachen übersetzen“.</target>
+      </segment>
+    </unit>
+    <unit id="translate.note.nothingToTranslate">
+      <segment state="final">
+        <source>No translatable default-language records were found on this page.</source>
+        <target>Auf dieser Seite wurden keine übersetzbaren Datensätze in der Standardsprache gefunden.</target>
+      </segment>
+    </unit>
+    <unit id="translate.note.inheritedFileMetadata">
+      <segment state="final">
+        <source>Some linked files inherit alt text or titles from default-language file metadata.</source>
+        <target>Einige verknüpfte Dateien übernehmen Alternativtexte oder Titel aus den Dateimetadaten der Standardsprache.</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.workspaceDraft">
+      <segment state="final">
+        <source>Skipped {code} — unpublished workspace draft exists</source>
+        <target>{code} übersprungen – unveröffentlichter Workspace-Entwurf vorhanden</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.freeMode">
+      <segment state="final">
+        <source>Skipped {code} — page uses free-mode translations</source>
+        <target>{code} übersprungen – Seite verwendet Übersetzungen im freien Modus</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.exists">
+      <segment state="final">
+        <source>Skipped {code} — translation already exists</source>
+        <target>{code} übersprungen – Übersetzung bereits vorhanden</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.noPermission">
+      <segment state="final">
+        <source>Skipped {code} — insufficient edit permissions</source>
+        <target>{code} übersprungen – unzureichende Bearbeitungsrechte</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageDraft">
+      <segment state="final">
+        <source>Skipped {code} — parent page has an unpublished workspace draft</source>
+        <target>{code} übersprungen – übergeordnete Seite hat einen unveröffentlichten Workspace-Entwurf</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageNoPermission">
+      <segment state="final">
+        <source>Skipped {code} — parent page lacks a translation and page edit permission is missing</source>
+        <target>{code} übersprungen – übergeordnete Seite ist nicht übersetzt und Seitenbearbeitungsrechte fehlen</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageMissing">
+      <segment state="final">
+        <source>Skipped {code} — parent page could not be translated</source>
+        <target>{code} übersprungen – übergeordnete Seite konnte nicht übersetzt werden</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageExcluded">
+      <segment state="final">
+        <source>Skipped {code} — parent page is excluded from automatic translation</source>
+        <target>{code} übersprungen – übergeordnete Seite ist von der automatischen Übersetzung ausgeschlossen</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageFailed">
+      <segment state="final">
+        <source>Skipped {code} — parent page translation failed: {reason}</source>
+        <target>{code} übersprungen – Übersetzung der übergeordneten Seite fehlgeschlagen: {reason}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

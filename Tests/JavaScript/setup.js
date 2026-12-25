@@ -5,6 +5,7 @@ globalThis.TYPO3 = {
       webcon_easy_workspace_items: 'https://backend.test/typo3/ajax/webcon-easy-workspace/items?token=t',
       webcon_easy_workspace_badge: 'https://backend.test/typo3/ajax/webcon-easy-workspace/badge?token=t',
       webcon_easy_workspace_publish: 'https://backend.test/typo3/ajax/webcon-easy-workspace/publish?token=t',
+      webcon_easy_workspace_translate: 'https://backend.test/typo3/ajax/webcon-easy-workspace/translate?token=t',
       webcon_easy_workspace_preview_link: 'https://backend.test/typo3/ajax/webcon-easy-workspace/preview-link?token=t',
       webcon_easy_workspace_discard: 'https://backend.test/typo3/ajax/webcon-easy-workspace/discard?token=t',
       webcon_easy_workspace_discard_copies: 'https://backend.test/typo3/ajax/webcon-easy-workspace/discard-copies?token=t',

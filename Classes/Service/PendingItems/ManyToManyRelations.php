@@ -79,6 +79,20 @@ final class ManyToManyRelations
      */
     public function changedFields(string $table, array $versionRows, array $liveRows): array
     {
+        return $this->analyze($table, $versionRows, $liveRows)['changed'];
+    }
+
+    /**
+     * Both the changed MM fields and the current version MM hashes for every
+     * version row that has a live counterpart. Unreadable MM fields carry a
+     * per-version hash that never equals another record's hash.
+     *
+     * @param array<int, array<string, mixed>> $versionRows Full version rows by uid; new records (t3ver_state 1) and versions without a live row are left out.
+     * @param array<int, array<string, mixed>> $liveRows Full live rows by uid.
+     * @return array{changed: array<int, array<string, string>>, current: array<int, array<string, string>>, unreadable: array<int, array<string, true>>}
+     */
+    public function analyze(string $table, array $versionRows, array $liveRows): array
+    {
         $pairs = [];
         foreach ($versionRows as $uid => $row) {
             $liveUid = Value::int($row['t3ver_oid'] ?? null);
@@ -87,7 +101,7 @@ final class ManyToManyRelations
             }
         }
         if ($pairs === [] || !$this->tcaSchemaFactory->has($table)) {
-            return [];
+            return ['changed' => [], 'current' => [], 'unreadable' => []];
         }
 
         // Each relation set (an MM field: a column, or a FlexForm field of
@@ -115,7 +129,7 @@ final class ManyToManyRelations
             }
         }
         if ($configs === []) {
-            return [];
+            return ['changed' => [], 'current' => [], 'unreadable' => []];
         }
         $uidsOf = [];
         foreach ($setsOf as $uid => $fields) {
@@ -132,6 +146,8 @@ final class ManyToManyRelations
         }
 
         $changed = [];
+        $current = [];
+        $unreadableMap = [];
         foreach ($pairs as $uid => $liveUid) {
             $fields = array_unique([...array_keys($setsOf[$uid] ?? []), ...array_keys($setsOf[$liveUid] ?? [])]);
             foreach ($fields as $field) {
@@ -150,14 +166,21 @@ final class ManyToManyRelations
                 }
                 if ($unreadable) {
                     // Never the same hash twice: such a version mirrors nothing.
-                    $changed[$uid][$field] = sha1('unreadable|' . $table . ':' . $uid . '|' . $field);
-                } elseif ($version !== $live) {
-                    $changed[$uid][$field] = sha1(implode('|', $version));
+                    $hash = sha1('unreadable|' . $table . ':' . $uid . '|' . $field);
+                    $changed[$uid][$field] = $hash;
+                    $current[$uid][$field] = $hash;
+                    $unreadableMap[$uid][$field] = true;
+                } else {
+                    $versionHash = sha1(implode('|', $version));
+                    $current[$uid][$field] = $versionHash;
+                    if ($version !== $live) {
+                        $changed[$uid][$field] = $versionHash;
+                    }
                 }
             }
         }
 
-        return $changed;
+        return ['changed' => $changed, 'current' => $current, 'unreadable' => $unreadableMap];
     }
 
     /**

@@ -131,11 +131,16 @@ final readonly class EasyWorkspaceModuleController
             'formAction' => $this->buildSelfUrl($request),
             'previewLinkUrl' => (string)$this->backendUriBuilder->buildUriFromRoute('ajax_webcon_easy_workspace_preview_link'),
             'diffUrl' => (string)$this->backendUriBuilder->buildUriFromRoute('ajax_webcon_easy_workspace_diff'),
+            'publishUrl' => (string)$this->backendUriBuilder->buildUriFromRoute('ajax_webcon_easy_workspace_publish'),
+            'translateUrl' => (string)$this->backendUriBuilder->buildUriFromRoute('ajax_webcon_easy_workspace_translate'),
             'jsLabelsJson' => json_encode($this->buildJsLabelMap(), JSON_THROW_ON_ERROR),
+            'autotranslateJson' => 'null',
         ];
 
         if ($canRender && $hasContext) {
-            $viewData['data'] = $this->sectionViewDataFactory->build($section, $pageUid, $newsUid, $config, $activeWorkspaceId);
+            $sectionData = $this->sectionViewDataFactory->build($section, $pageUid, $newsUid, $config, $activeWorkspaceId);
+            $viewData['data'] = $sectionData;
+            $viewData['autotranslateJson'] = json_encode($sectionData['autotranslate'] ?? null, JSON_THROW_ON_ERROR);
         }
 
         $moduleTemplate->assignMultiple($viewData);
@@ -352,11 +357,34 @@ final readonly class EasyWorkspaceModuleController
             'error.unexpected',
             'toolbar.publishToLive',
             'approval.publishSelected',
+            'toolbar.publishAndTranslateCount',
+            'approval.publishAndTranslateCount',
             'module.publishBar.summary',
             'toolbar.publishing',
             'module.publishBar.unselected',
             'module.approvalBar.summary',
             'module.approvalBar.unselected',
+            'publish.success.title',
+            'publish.success.message',
+            'publish.warning.title',
+            'publish.failedTitle',
+            'toolbar.translate.status.update',
+            'toolbar.translate.status.new',
+            'toolbar.translate.status.draft',
+            'toolbar.translate.status.draftTitle',
+            'toolbar.translate.progress',
+            'toolbar.translate.allAction',
+            'toolbar.translate.allConfirmTitle',
+            'toolbar.translate.allConfirmMessage',
+            'toolbar.translate.allConfirmButton',
+            'toolbar.translate.successTitle',
+            'toolbar.translate.successMessage',
+            'toolbar.translate.skippedMessage',
+            'toolbar.translate.partialTitle',
+            'toolbar.translate.failedTitle',
+            'toolbar.translate.failedSummary',
+            'toolbar.translate.retryFailed',
+            'toolbar.translate.dismiss',
         ];
         $map = [];
         foreach ($keys as $key) {

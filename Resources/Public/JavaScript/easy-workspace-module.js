@@ -23,10 +23,19 @@ import { SeverityEnum } from '@typo3/backend/enum/severity.js';
 import '@typo3/backend/multi-record-selection.js';
 import { discardMessageKey } from '@webconsulting/webcon-easy-workspace/menu-context.js';
 import { wireHistoryTabs, wireRollbackButtons } from '@webconsulting/webcon-easy-workspace/menu-modals.js';
+import {
+  executeSequentialTranslation,
+  summarizeTranslationOutcome,
+} from '@webconsulting/webcon-easy-workspace/translate-runner.js';
 
 const root = document.querySelector('[data-wew-module]');
 const LABELS = parseLabelMap(root);
+const AUTOTRANSLATE = parseJsonAttr(root, 'wewAutotranslate', null);
 const HISTORY_ROLLBACK_ENDPOINT = TYPO3.settings.ajaxUrls?.webcon_easy_workspace_history_rollback || '';
+const JSON_HEADERS = { headers: { 'Content-Type': 'application/json; charset=utf-8' } };
+
+let moduleTranslateBusy = false;
+let moduleLastRetry = null;
 
 // The module publishes and discards through form posts that reload this
 // frame. The toolbar of this tab re-counts on that load by itself
@@ -36,6 +45,15 @@ const HISTORY_ROLLBACK_ENDPOINT = TYPO3.settings.ajaxUrls?.webcon_easy_workspace
 if (root) {
   init(root);
   initDocHeader(root);
+}
+
+function parseJsonAttr(container, key, fallback) {
+  if (!container || !container.dataset?.[key]) return fallback;
+  try {
+    return JSON.parse(container.dataset[key]);
+  } catch {
+    return fallback;
+  }
 }
 
 function parseLabelMap(container) {
@@ -98,23 +116,65 @@ function init(container) {
     if (relatedCloseAllBtn) {
       event.preventDefault();
       setRelatedChangesOpen(relatedCloseAllBtn, false);
+      return;
+    }
+
+    const langPill = event.target.closest('[data-wew-module-translate-lang]');
+    if (langPill && !langPill.disabled && !moduleTranslateBusy) {
+      event.preventDefault();
+      onModuleTranslateLangClick(container, langPill);
+      return;
+    }
+
+    const translateAllBtn = event.target.closest('[data-wew-module-translate-all]');
+    if (translateAllBtn && !moduleTranslateBusy) {
+      event.preventDefault();
+      onModuleTranslateAll(container, translateAllBtn);
+      return;
+    }
+
+    const retryBtn = event.target.closest('[data-wew-module-translate-retry]');
+    if (retryBtn && !moduleTranslateBusy && moduleLastRetry) {
+      event.preventDefault();
+      runModuleTranslation(container, moduleLastRetry, { reloadOnSuccess: true });
+      return;
+    }
+
+    const dismissBtn = event.target.closest('[data-wew-module-translate-dismiss]');
+    if (dismissBtn) {
+      event.preventDefault();
+      hideModuleTranslateBanner(container);
     }
   });
 
-  // Selection counter updates as the editor (de)checks rows.
+  // Selection counter updates as the editor (de)checks rows or translate options.
   container.addEventListener('change', (event) => {
+    if (event.target.closest('[data-wew-module-translate-toggle]')) {
+      syncModuleTranslateUi(container);
+      updateSelectionSummary(container);
+      return;
+    }
     const check = event.target.closest('[data-wew-row-check]');
     if (!check) return;
+    syncModuleTranslateUi(container);
     updateSelectionSummary(container);
   });
 
   // Publishing, requesting review and approving post the form and reload
-  // the frame: one post only, and the bar says it is busy until then.
+  // the frame — unless "Also translate" is active on a publish action, in
+  // which case two-step AJAX runs Publish first and Translate per language.
   container.addEventListener('submit', (event) => {
     const form = event.target.closest('[data-wew-publish-form]');
-    if (form) guardSubmit(form, event);
+    if (!form) return;
+    if (shouldRunPublishAndTranslate(container, form, event)) {
+      event.preventDefault();
+      onModulePublishAndTranslate(container, form, event.submitter);
+      return;
+    }
+    guardSubmit(form, event);
   });
 
+  syncModuleTranslateUi(container);
   updateSelectionSummary(container);
   initRelatedChangeControls(container);
 }
@@ -464,6 +524,7 @@ export function updateSelectionSummary(container) {
   const summaryKey = publishbar?.dataset.wewSummaryKey || 'module.publishBar.summary';
   const unselectedKey = publishbar?.dataset.wewUnselectedKey || 'module.publishBar.unselected';
   const primaryLabelKey = publishbar?.dataset.wewPrimaryLabelKey || 'toolbar.publishToLive';
+  const primaryTranslateLabelKey = publishbar?.dataset.wewPrimaryTranslateLabelKey || 'toolbar.publishAndTranslateCount';
   const selected = container.querySelectorAll('[data-wew-row-check]:checked').length;
   const counter = container.querySelector('[data-wew-selected-count]');
   if (counter) counter.textContent = String(selected);
@@ -475,20 +536,340 @@ export function updateSelectionSummary(container) {
   }
   const submit = container.querySelector('[data-wew-publish-submit]');
   if (submit) {
-    submit.disabled = selected === 0;
+    submit.disabled = selected === 0 || moduleTranslateBusy;
   }
   const secondarySubmit = container.querySelector('[data-wew-secondary-submit]');
   if (secondarySubmit) {
-    secondarySubmit.disabled = selected === 0;
+    secondarySubmit.disabled = selected === 0 || moduleTranslateBusy;
   }
   const submitLabel = container.querySelector('[data-wew-publish-label]');
-  if (submitLabel) {
-    const base = label(primaryLabelKey);
-    submitLabel.textContent = selected > 0 ? `${base} (${selected})` : base;
+  if (submitLabel && !moduleTranslateBusy) {
+    const translateActive = isModuleTranslateActive(container);
+    if (selected > 0 && translateActive) {
+      submitLabel.textContent = formatMessage(label(primaryTranslateLabelKey), { count: selected });
+    } else {
+      const base = label(primaryLabelKey);
+      submitLabel.textContent = selected > 0 ? `${base} (${selected})` : base;
+    }
   }
   if (Number.isFinite(total)) {
     const deselect = container.querySelector('[data-wew-deselect-all]');
     if (deselect) deselect.hidden = selected === 0;
+  }
+}
+
+// ---- Optional EXT:autotranslate module workflow ----------------------------
+
+function selectedTranslatableMeta(container) {
+  const autotranslate = AUTOTRANSLATE;
+  if (!autotranslate?.available || !autotranslate.items) return [];
+  const list = [];
+  container.querySelectorAll('[data-wew-row-check]:checked').forEach((input) => {
+    const meta = autotranslate.items[input.value];
+    if (meta?.translatable) list.push(meta);
+  });
+  return list;
+}
+
+function selectedModuleLanguageIds(container) {
+  const ids = [];
+  container.querySelectorAll('[data-wew-module-translate-lang]').forEach((btn) => {
+    const raw = btn.dataset.wewModuleTranslateLang || '';
+    if (raw === 'all' || btn.disabled) return;
+    if (btn.getAttribute('aria-pressed') === 'true') {
+      const uid = parseInt(raw, 10);
+      if (uid > 0) ids.push(uid);
+    }
+  });
+  return ids;
+}
+
+function isModuleTranslateActive(container) {
+  const toggle = container.querySelector('[data-wew-module-translate-toggle]');
+  if (!toggle || !toggle.checked) return false;
+  if (selectedTranslatableMeta(container).length === 0) return false;
+  return selectedModuleLanguageIds(container).length > 0;
+}
+
+function syncModuleTranslateUi(container) {
+  const block = container.querySelector('[data-wew-module-translate]');
+  if (!block || !AUTOTRANSLATE?.available) return;
+  const translatable = selectedTranslatableMeta(container);
+  block.hidden = translatable.length === 0;
+  const toggle = container.querySelector('[data-wew-module-translate-toggle]');
+  const options = container.querySelector('[data-wew-module-translate-options]');
+  if (options && toggle) {
+    options.hidden = !toggle.checked;
+  }
+  if (translatable.length === 0) return;
+
+  const langButtons = Array.from(container.querySelectorAll('[data-wew-module-translate-lang]'))
+    .filter((btn) => btn.dataset.wewModuleTranslateLang !== 'all');
+  for (const btn of langButtons) {
+    const uid = parseInt(btn.dataset.wewModuleTranslateLang || '0', 10);
+    let allDraft = true;
+    let anyUpdate = false;
+    for (const item of translatable) {
+      const state = item.languages?.[uid] || item.languages?.[String(uid)] || null;
+      if (!state?.hasDraft) allDraft = false;
+      if (state?.status === 'update') anyUpdate = true;
+    }
+    const status = allDraft ? 'draft' : (anyUpdate ? 'update' : 'new');
+    btn.disabled = allDraft || moduleTranslateBusy;
+    btn.classList.toggle('is-blocked', allDraft);
+    if (allDraft) {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.classList.remove('is-selected');
+    }
+    const statusEl = btn.querySelector('[data-wew-module-translate-lang-status]');
+    if (statusEl) {
+      statusEl.textContent = `· ${label(`toolbar.translate.status.${status}`)}`;
+    }
+  }
+  syncModuleAllPill(container);
+}
+
+function syncModuleAllPill(container) {
+  const allBtn = container.querySelector('[data-wew-module-translate-lang="all"]');
+  if (!allBtn) return;
+  const selectable = Array.from(container.querySelectorAll('[data-wew-module-translate-lang]'))
+    .filter((btn) => btn.dataset.wewModuleTranslateLang !== 'all' && !btn.disabled);
+  const allPressed = selectable.length > 0 && selectable.every((btn) => btn.getAttribute('aria-pressed') === 'true');
+  allBtn.setAttribute('aria-pressed', allPressed ? 'true' : 'false');
+  allBtn.classList.toggle('is-selected', allPressed);
+}
+
+function onModuleTranslateLangClick(container, btn) {
+  const target = btn.dataset.wewModuleTranslateLang || '';
+  const selectable = Array.from(container.querySelectorAll('[data-wew-module-translate-lang]'))
+    .filter((el) => el.dataset.wewModuleTranslateLang !== 'all' && !el.disabled);
+  if (target === 'all') {
+    const allPressed = selectable.length > 0 && selectable.every((el) => el.getAttribute('aria-pressed') === 'true');
+    for (const el of selectable) {
+      el.setAttribute('aria-pressed', allPressed ? 'false' : 'true');
+      el.classList.toggle('is-selected', !allPressed);
+    }
+  } else {
+    const next = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+    btn.classList.toggle('is-selected', next);
+  }
+  syncModuleAllPill(container);
+  updateSelectionSummary(container);
+}
+
+function shouldRunPublishAndTranslate(container, form, event) {
+  const publishUrl = container.dataset.wewPublishUrl || '';
+  const translateUrl = container.dataset.wewTranslateUrl || '';
+  if (!publishUrl || !translateUrl || !isModuleTranslateActive(container)) return false;
+  const action = event.submitter?.value || '';
+  return action === 'publish' || action === 'approve-publish';
+}
+
+async function onModulePublishAndTranslate(container, form, submitter) {
+  if (moduleTranslateBusy) return;
+  const publishUrl = container.dataset.wewPublishUrl || '';
+  const pageUid = parseInt(container.dataset.wewPageUid || '0', 10);
+  const newsUid = parseInt(container.dataset.wewNewsUid || '0', 10);
+  const approve = submitter?.value === 'approve-publish';
+  const languageIds = selectedModuleLanguageIds(container);
+  const modeInput = form.querySelector('[data-wew-module-translate-mode]:checked');
+  const mode = modeInput?.value === 'missing' ? 'missing' : 'changed';
+
+  const selections = [];
+  form.querySelectorAll('[data-wew-row-check]:checked').forEach((input) => {
+    const [table, rawUid] = String(input.value || '').split(':');
+    const workspaceUid = parseInt(rawUid || '0', 10);
+    if (table && workspaceUid > 0) selections.push({ table, workspaceUid });
+  });
+  if (selections.length === 0) return;
+
+  moduleTranslateBusy = true;
+  setModuleControlsDisabled(container, true);
+  setModulePublishLabel(container, label('toolbar.publishing'));
+  hideModuleTranslateBanner(container);
+
+  try {
+    const response = await new AjaxRequest(publishUrl)
+      .post({ selections, pageUid, newsUid, approve }, JSON_HEADERS);
+    const result = await response.resolve();
+    if (!result?.success) {
+      const errors = Array.isArray(result?.errors) && result.errors.length > 0
+        ? result.errors.join(' / ')
+        : (result?.error || label('error.unknown'));
+      Notification.warning(label('publish.warning.title'), errors);
+      return;
+    }
+    Notification.success(
+      label('publish.success.title'),
+      formatMessage(label('publish.success.message'), { count: selections.length }),
+    );
+    if (result?.publishedTranslatable?.token && languageIds.length > 0) {
+      await runModuleTranslation(
+        container,
+        {
+          pageUid: Number(result.publishedTranslatable.pageUid) || pageUid,
+          languageIds,
+          mode,
+          token: String(result.publishedTranslatable.token),
+        },
+        { reloadOnSuccess: true },
+      );
+      return;
+    }
+    window.location.reload();
+  } catch (error) {
+    Notification.error(label('publish.failedTitle'), error?.message || label('error.unexpected'));
+  } finally {
+    moduleTranslateBusy = false;
+    setModuleControlsDisabled(container, false);
+    updateSelectionSummary(container);
+  }
+}
+
+function onModuleTranslateAll(container, trigger) {
+  if (!AUTOTRANSLATE?.available || !AUTOTRANSLATE?.canTranslatePage) return;
+  const pageUid = Number(AUTOTRANSLATE.pageUid || container.dataset.wewPageUid || 0);
+  const languages = Array.isArray(AUTOTRANSLATE.languages) ? AUTOTRANSLATE.languages : [];
+  const languageIds = languages.map((lang) => Number(lang.uid)).filter((id) => id > 0);
+  if (pageUid <= 0 || languageIds.length === 0) return;
+
+  const languageNames = languages.map((lang) => lang.title || lang.code).join(', ');
+  const modal = Modal.confirm(
+    label('toolbar.translate.allConfirmTitle'),
+    formatMessage(label('toolbar.translate.allConfirmMessage'), { languages: languageNames }),
+    SeverityEnum.info,
+    [
+      { text: label('discard.modal.cancel'), btnClass: 'btn-default', name: 'cancel', trigger: () => modal.hideModal() },
+      { text: label('toolbar.translate.allConfirmButton'), btnClass: 'btn-primary', name: 'translate', active: true, trigger: () => modal.hideModal() },
+    ],
+  );
+  modal.addEventListener('button.clicked', async (event) => {
+    if (event.target?.getAttribute('name') !== 'translate') return;
+    await runModuleTranslation(
+      container,
+      { pageUid, languageIds, mode: 'all', token: null },
+      { reloadOnSuccess: false, trigger },
+    );
+  });
+}
+
+async function runModuleTranslation(container, { pageUid, languageIds, mode, token }, { reloadOnSuccess = false, trigger = null } = {}) {
+  const translateUrl = container.dataset.wewTranslateUrl || '';
+  if (!translateUrl || pageUid <= 0 || languageIds.length === 0) return;
+
+  moduleTranslateBusy = true;
+  moduleLastRetry = null;
+  setModuleControlsDisabled(container, true);
+  hideModuleTranslateBanner(container);
+
+  const originalTriggerText = trigger?.textContent || '';
+  const formatLabel = (key, vars) => (vars === undefined ? label(key) : formatMessage(label(key), vars));
+
+  let outcome;
+  try {
+    outcome = await executeSequentialTranslation({
+      endpoint: translateUrl,
+      pageUid,
+      languageIds,
+      mode,
+      token,
+      languages: AUTOTRANSLATE?.languages || [],
+      formatLabel,
+      onProgress: (progress) => {
+        setModulePublishLabel(container, progress);
+        if (trigger) trigger.textContent = progress;
+      },
+    });
+  } finally {
+    moduleTranslateBusy = false;
+    setModuleControlsDisabled(container, false);
+    if (trigger && originalTriggerText) trigger.textContent = originalTriggerText;
+    updateSelectionSummary(container);
+  }
+
+  const summary = summarizeTranslationOutcome(outcome, formatLabel);
+  if (outcome.failed.length > 0) {
+    moduleLastRetry = outcome.retryContext;
+    showModuleTranslateBanner(container, summary.message, summary.bannerType || 'error');
+    if (outcome.translated.length > 0) {
+      Notification.warning(summary.title, summary.message);
+    } else {
+      Notification.error(summary.title, summary.message);
+    }
+    return;
+  }
+
+  if (summary.message !== '') {
+    Notification.success(summary.title, summary.message);
+  }
+  if (outcome.skipReasons.length > 0) {
+    Notification.info(
+      label('toolbar.translate.successTitle'),
+      formatMessage(label('toolbar.translate.skippedMessage'), { details: outcome.skipReasons.join(' · ') }),
+    );
+  }
+  for (const note of outcome.notes) {
+    Notification.info(label('toolbar.translate.successTitle'), note);
+  }
+  if (reloadOnSuccess) {
+    window.location.reload();
+  }
+}
+
+function setModuleControlsDisabled(container, disabled) {
+  for (const el of container.querySelectorAll(
+    '[data-wew-publish-submit], [data-wew-secondary-submit], [data-wew-deselect-all], [data-wew-row-check], [data-wew-module-translate-toggle], [data-wew-module-translate-mode], [data-wew-module-translate-all]',
+  )) {
+    el.disabled = disabled;
+  }
+  for (const pill of container.querySelectorAll('[data-wew-module-translate-lang]')) {
+    if (!pill.classList.contains('is-blocked')) {
+      pill.disabled = disabled;
+    }
+  }
+}
+
+function setModulePublishLabel(container, text) {
+  const el = container.querySelector('[data-wew-publish-label]');
+  if (el) el.textContent = text;
+}
+
+function showModuleTranslateBanner(container, message, type) {
+  const banner = container.querySelector('[data-wew-module-translate-banner]');
+  if (!banner) return;
+  banner.hidden = false;
+  banner.className = `wew-module-translate-banner wew-module-translate-banner--${type}`;
+  banner.textContent = '';
+
+  const text = document.createElement('p');
+  text.className = 'wew-module-translate-banner__text';
+  text.textContent = message;
+
+  const actions = document.createElement('div');
+  actions.className = 'wew-module-translate-banner__actions';
+
+  const retryBtn = document.createElement('button');
+  retryBtn.type = 'button';
+  retryBtn.className = 'btn btn-default btn-sm';
+  retryBtn.dataset.wewModuleTranslateRetry = '';
+  retryBtn.textContent = label('toolbar.translate.retryFailed');
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'btn btn-link btn-sm';
+  dismissBtn.dataset.wewModuleTranslateDismiss = '';
+  dismissBtn.textContent = label('toolbar.translate.dismiss');
+
+  actions.append(retryBtn, dismissBtn);
+  banner.append(text, actions);
+}
+
+function hideModuleTranslateBanner(container) {
+  const banner = container.querySelector('[data-wew-module-translate-banner]');
+  if (banner) {
+    banner.hidden = true;
+    banner.textContent = '';
   }
 }
 

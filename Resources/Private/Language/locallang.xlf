@@ -2845,5 +2845,275 @@
         <target>Workspace copies that go live with it: {languages}</target>
       </segment>
     </unit>
+    <unit id="userSettings.autotranslateDefault">
+      <segment state="final">
+        <source>Pre-select "Also translate" when publishing</source>
+        <target>Pre-select "Also translate" when publishing</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.alsoTranslate">
+      <segment state="final">
+        <source>Also translate</source>
+        <target>Also translate</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.languagesAria">
+      <segment state="final">
+        <source>Target languages for translation</source>
+        <target>Target languages for translation</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allLanguages">
+      <segment state="final">
+        <source>All</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.update">
+      <segment state="final">
+        <source>update</source>
+        <target>update</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.new">
+      <segment state="final">
+        <source>new</source>
+        <target>new</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.draft">
+      <segment state="final">
+        <source>draft</source>
+        <target>draft</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.draftTitle">
+      <segment state="final">
+        <source>Skipped — an unpublished workspace draft exists for {language}</source>
+        <target>Skipped — an unpublished workspace draft exists for {language}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.status.freeModeTitle">
+      <segment state="final">
+        <source>{language} uses free-mode content on this page and will be skipped for missing items</source>
+        <target>{language} uses free-mode content on this page and will be skipped for missing items</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.modeAria">
+      <segment state="final">
+        <source>Translation mode</source>
+        <target>Translation mode</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.mode.changed">
+      <segment state="final">
+        <source>Update changed &amp; add missing</source>
+        <target>Update changed &amp; add missing</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.mode.missing">
+      <segment state="final">
+        <source>Only add missing</source>
+        <target>Only add missing</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.publishAndTranslateCount">
+      <segment state="final">
+        <source>Publish &amp; translate ({count})</source>
+        <target>Publish &amp; translate ({count})</target>
+      </segment>
+    </unit>
+    <unit id="approval.publishAndTranslateCount">
+      <segment state="final">
+        <source>Approve, publish &amp; translate ({count})</source>
+        <target>Approve, publish &amp; translate ({count})</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.progress">
+      <segment state="final">
+        <source>Translating {code} ({current}/{total})…</source>
+        <target>Translating {code} ({current}/{total})…</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allAction">
+      <segment state="final">
+        <source>Translate all languages</source>
+        <target>Translate all languages</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allConfirmTitle">
+      <segment state="final">
+        <source>Translate all languages</source>
+        <target>Translate all languages</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allConfirmMessage">
+      <segment state="final">
+        <source>Translate the live default-language content of this page into {languages}? Existing translations will be updated; unpublished workspace drafts and free-mode languages are skipped.</source>
+        <target>Translate the live default-language content of this page into {languages}? Existing translations will be updated; unpublished workspace drafts and free-mode languages are skipped.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.allConfirmButton">
+      <segment state="final">
+        <source>Translate now</source>
+        <target>Translate now</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.successTitle">
+      <segment state="final">
+        <source>Translation complete</source>
+        <target>Translation complete</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.successMessage">
+      <segment state="final">
+        <source>Translated into {languages}.</source>
+        <target>Translated into {languages}.</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.skippedMessage">
+      <segment state="final">
+        <source>Skipped: {details}</source>
+        <target>Skipped: {details}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.partialTitle">
+      <segment state="final">
+        <source>Translation incomplete</source>
+        <target>Translation incomplete</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.failedTitle">
+      <segment state="final">
+        <source>Translation failed</source>
+        <target>Translation failed</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.failedSummary">
+      <segment state="final">
+        <source>Failed for {languages}: {error}</source>
+        <target>Failed for {languages}: {error}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.retryFailed">
+      <segment state="final">
+        <source>Retry failed languages</source>
+        <target>Retry failed languages</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.translate.dismiss">
+      <segment state="final">
+        <source>Dismiss</source>
+        <target>Dismiss</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.disabled">
+      <segment state="final">
+        <source>Automatic translation is disabled in Easy Workspace settings.</source>
+        <target>Automatic translation is disabled in Easy Workspace settings.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.unavailable">
+      <segment state="final">
+        <source>EXT:autotranslate is not installed or unavailable.</source>
+        <target>EXT:autotranslate is not installed or unavailable.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.noLiveAccess">
+      <segment state="final">
+        <source>You do not have permission to write translations in the Live workspace.</source>
+        <target>You do not have permission to write translations in the Live workspace.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.invalidMode">
+      <segment state="final">
+        <source>Invalid translation mode.</source>
+        <target>Invalid translation mode.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.notConfigured">
+      <segment state="final">
+        <source>Automatic translation is not configured for this site.</source>
+        <target>Automatic translation is not configured for this site.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.noLanguages">
+      <segment state="final">
+        <source>No eligible target languages selected.</source>
+        <target>No eligible target languages selected.</target>
+      </segment>
+    </unit>
+    <unit id="translate.error.expiredSnapshot">
+      <segment state="final">
+        <source>The publish translation context has expired. Use "Translate all languages" instead.</source>
+        <target>The publish translation context has expired. Use "Translate all languages" instead.</target>
+      </segment>
+    </unit>
+    <unit id="translate.note.nothingToTranslate">
+      <segment state="final">
+        <source>No translatable default-language records were found on this page.</source>
+        <target>No translatable default-language records were found on this page.</target>
+      </segment>
+    </unit>
+    <unit id="translate.note.inheritedFileMetadata">
+      <segment state="final">
+        <source>Some linked files inherit alt text or titles from default-language file metadata.</source>
+        <target>Some linked files inherit alt text or titles from default-language file metadata.</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.workspaceDraft">
+      <segment state="final">
+        <source>Skipped {code} — unpublished workspace draft exists</source>
+        <target>Skipped {code} — unpublished workspace draft exists</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.freeMode">
+      <segment state="final">
+        <source>Skipped {code} — page uses free-mode translations</source>
+        <target>Skipped {code} — page uses free-mode translations</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.exists">
+      <segment state="final">
+        <source>Skipped {code} — translation already exists</source>
+        <target>Skipped {code} — translation already exists</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.noPermission">
+      <segment state="final">
+        <source>Skipped {code} — insufficient edit permissions</source>
+        <target>Skipped {code} — insufficient edit permissions</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageDraft">
+      <segment state="final">
+        <source>Skipped {code} — parent page has an unpublished workspace draft</source>
+        <target>Skipped {code} — parent page has an unpublished workspace draft</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageNoPermission">
+      <segment state="final">
+        <source>Skipped {code} — parent page lacks a translation and page edit permission is missing</source>
+        <target>Skipped {code} — parent page lacks a translation and page edit permission is missing</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageMissing">
+      <segment state="final">
+        <source>Skipped {code} — parent page could not be translated</source>
+        <target>Skipped {code} — parent page could not be translated</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageExcluded">
+      <segment state="final">
+        <source>Skipped {code} — parent page is excluded from automatic translation</source>
+        <target>Skipped {code} — parent page is excluded from automatic translation</target>
+      </segment>
+    </unit>
+    <unit id="translate.skip.parentPageFailed">
+      <segment state="final">
+        <source>Skipped {code} — parent page translation failed: {reason}</source>
+        <target>Skipped {code} — parent page translation failed: {reason}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

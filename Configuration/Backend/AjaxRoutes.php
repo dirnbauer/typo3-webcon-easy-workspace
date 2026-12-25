@@ -51,4 +51,10 @@ return [
         'methods' => ['POST'],
         'target' => EasyWorkspaceAjaxController::class . '::historyRollbackAction',
     ],
+    // Optional EXT:autotranslate post-publish and standalone translation.
+    'webcon_easy_workspace_translate' => [
+        'path' => '/webcon-easy-workspace/translate',
+        'methods' => ['POST'],
+        'target' => EasyWorkspaceAjaxController::class . '::translateAction',
+    ],
 ];

@@ -133,4 +133,33 @@ final class ConfigurationProviderTest extends UnitTestCase
         $this->setUpBackendUserWith(['maxItems' => '50']);
         self::assertSame(50, $this->subject->get()['maxItems']);
     }
+
+    #[Test]
+    public function autotranslateDefaultsAndUserSettingOverride(): void
+    {
+        $defaults = $this->subject->get();
+        self::assertTrue($defaults['enableAutotranslate']);
+        self::assertFalse($defaults['autotranslateDefaultChecked']);
+
+        $this->setUpBackendUserWith([
+            'enableAutotranslate' => '0',
+            'autotranslateDefaultChecked' => '1',
+        ]);
+        $fromTsConfig = $this->subject->get();
+        self::assertFalse($fromTsConfig['enableAutotranslate']);
+        self::assertTrue($fromTsConfig['autotranslateDefaultChecked']);
+
+        // Personal user setting overrides TSconfig autotranslateDefaultChecked.
+        $this->setUpBackendUserWith(
+            ['autotranslateDefaultChecked' => '0'],
+            ['webconEasyWorkspaceAutotranslateDefault' => '1'],
+        );
+        self::assertTrue($this->subject->get()['autotranslateDefaultChecked']);
+
+        $this->setUpBackendUserWith(
+            ['autotranslateDefaultChecked' => '1'],
+            ['webconEasyWorkspaceAutotranslateDefault' => '0'],
+        );
+        self::assertFalse($this->subject->get()['autotranslateDefaultChecked']);
+    }
 }

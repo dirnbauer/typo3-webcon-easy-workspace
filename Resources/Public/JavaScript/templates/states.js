@@ -36,6 +36,7 @@ export function renderLoading(host) {
 export function renderEmpty(host) {
   const elsewhere = Math.max(0, (Number(host.badgeCount) || 0) - changeRowCount(host.items));
   const isNews = host.newsUid > 0;
+  const canTranslateAll = !isNews && Boolean(host.autotranslate?.available && host.autotranslate?.canTranslatePage && host.pageUid > 0);
   return html`
     <div class="wew-state wew-state--empty" data-wew-empty>
       <span class="wew-state__icon" aria-hidden="true"><typo3-backend-icon identifier="actions-check" size="small"></typo3-backend-icon></span>
@@ -43,11 +44,23 @@ export function renderEmpty(host) {
       <p class="wew-state__text">${elsewhere > 0
         ? label(host, 'toolbar.empty.elsewhereText', { count: elsewhere })
         : label(host, isNews ? 'toolbar.empty.liveNews' : 'toolbar.empty.live')}</p>
-      ${elsewhere > 0 ? html`
-        <button type="button" class="btn btn-default btn-sm wew-state__action" data-wew-empty-elsewhere @click=${(event) => host.handleOpenModule(event)}>
-          <typo3-backend-icon identifier="wew-module" size="small"></typo3-backend-icon>
-          <span>${label(host, 'toolbar.empty.elsewhere', { count: elsewhere })}</span>
-        </button>` : nothing}
+      ${elsewhere > 0 || canTranslateAll ? html`
+        <span class="wew-state__actions">
+          ${elsewhere > 0 ? html`
+            <button type="button" class="btn btn-default btn-sm wew-state__action" data-wew-empty-elsewhere @click=${(event) => host.handleOpenModule(event)}>
+              <typo3-backend-icon identifier="wew-module" size="small"></typo3-backend-icon>
+              <span>${label(host, 'toolbar.empty.elsewhere', { count: elsewhere })}</span>
+            </button>` : nothing}
+          ${canTranslateAll ? html`
+            <button type="button"
+                    class="btn btn-default btn-sm wew-state__action"
+                    ?disabled=${Boolean(host.publishing || host.translating)}
+                    data-wew-empty-translate-all
+                    @click=${() => host.handleTranslateAll?.()}>
+              <typo3-backend-icon identifier="actions-translate" size="small"></typo3-backend-icon>
+              <span>${label(host, 'toolbar.translate.allAction')}</span>
+            </button>` : nothing}
+        </span>` : nothing}
     </div>
   `;
 }

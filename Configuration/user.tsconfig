@@ -130,4 +130,18 @@ options.webcon_easy_workspace {
     # selected changes. TYPO3 Workspaces uses -10 for "ready to publish".
     # (-10)
     publishStageId = -10
+
+    # -- Optional EXT:autotranslate integration ------------------
+
+    # Enable "Publish & translate" and "Translate all languages" when
+    # EXT:autotranslate is installed and configured for the site. Set
+    # to 0 to disable the integration completely (also returns 403 on
+    # the translate AJAX endpoint). (1)
+    enableAutotranslate = 1
+
+    # Default state of the "Also translate" checkbox in the publish
+    # footer. OFF by default so external translation API calls never
+    # run unless an editor explicitly opts in (or enables the personal
+    # User Setting). (0)
+    autotranslateDefaultChecked = 0
 }

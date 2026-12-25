@@ -91,12 +91,34 @@ final class EasyWorkspaceModuleControllerCompanionTest extends FunctionalTestCas
     #[Test]
     public function translationsThatChangeAlongAreNamedOnTheRow(): void
     {
-        $this->editInWorkspace(['tt_content' => [100 => ['starttime' => 1767225600]]]);
+        // pages.starttime uses allowLanguageSynchronization (editable on translations).
+        $this->editInWorkspace(['pages' => [2 => ['starttime' => 1767225600]]]);
 
         $html = $this->render('webcon_easy_workspace_pending');
 
         self::assertMatchesRegularExpression('/data-wew-companions="" data-wew-companion-kind="synced">\s*Changes in the translations too \(Publish Date\):\s*DE, ZH, HU\s*</s', $html);
         self::assertStringNotContainsString('data-wew-copies-along', $html);
+    }
+
+    #[Test]
+    public function excludeOnlyTemplateChangesStaySilentOnTheRowAndPublishAtomically(): void
+    {
+        $this->editInWorkspace(['pages' => [2 => ['backend_layout' => 'pagets__campaign']]]);
+
+        $html = $this->render('webcon_easy_workspace_pending');
+
+        self::assertSame(1, substr_count($html, 'data-wew-row-check=""'));
+        self::assertStringNotContainsString('data-wew-companions=""', $html, 'exclude-only changes show no translation-edited line');
+
+        $response = $this->get(EasyWorkspaceModuleController::class)->handleRequest($this->request(
+            'webcon_easy_workspace_pending',
+            ['id' => 2],
+            ['_action' => 'approve-publish', 'selections' => ['pages:' . $this->versionOf('pages', 2)]],
+        ));
+
+        self::assertSame(303, $response->getStatusCode());
+        self::assertSame([], $this->workspaceRows());
+        self::assertSame('pagets__campaign', $this->liveRow('pages', 3)['backend_layout']);
     }
 
     #[Test]

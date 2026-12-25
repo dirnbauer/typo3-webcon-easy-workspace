@@ -545,4 +545,120 @@ final class CompanionClassifierTest extends UnitTestCase
         self::assertSame([], $chinese);
         self::assertSame(ChangeRole::Change, $english[0]->role);
     }
+
+    #[Test]
+    public function driftedExcludeFieldsOnLiveTranslationsStillFoldIntoTheEditedOwner(): void
+    {
+        // Live translations had stale backend_layout / preset values; default
+        // already held the current value and only changed title. Core's
+        // DataMapProcessor copies default's current value into translations,
+        // putting those fields in the translations' changedFields but NOT in
+        // default's changedFields.
+        $syncMeta = [
+            'pages' => [
+                'exclude' => ['backend_layout' => true, 'tx_desiderio_shadcn_preset' => true],
+                'allowSync' => ['starttime' => true],
+            ],
+        ];
+        $ownerSyncValues = [
+            'backend_layout' => sha1('pagets__default'),
+            'tx_desiderio_shadcn_preset' => sha1('hero-dark'),
+            'starttime' => sha1('1767225600'),
+        ];
+
+        $owner = new WorkspaceChange('pages', 2424, 2228, pid: 1, languageUid: 0)
+            ->withFacts(0, 0, 0, 0, ['title' => sha1('Landing (edited)')], null, $ownerSyncValues);
+        $germanDriftedExclude = new WorkspaceChange('pages', 2425, 2229, pid: 1, languageUid: 1, translationParent: 2228)
+            ->withFacts(0, 1, 2228, 2228, [
+                'backend_layout' => sha1('pagets__default'),
+                'tx_desiderio_shadcn_preset' => sha1('hero-dark'),
+            ]);
+        $chineseDriftedSync = new WorkspaceChange('pages', 2426, 2230, pid: 1, languageUid: 2, translationParent: 2228)
+            ->withFacts(0, 2, 2228, 2228, ['starttime' => sha1('1767225600')]);
+        // Hungarian has a custom l10n_state on starttime: must NOT fold as synchronized drift.
+        $hungarianCustomSync = new WorkspaceChange('pages', 2427, 2231, pid: 1, languageUid: 3, translationParent: 2228)
+            ->withFacts(0, 3, 2228, 2228, ['starttime' => sha1('1767225600')], null, [], ['starttime']);
+
+        $classified = $this->subject->classify(
+            [$owner, $germanDriftedExclude, $chineseDriftedSync, $hungarianCustomSync],
+            self::SORT_FIELDS,
+            $syncMeta,
+        );
+
+        self::assertSame(
+            [
+                'pages:2424' => ['role' => 'change', 'companions' => ['pages:2425', 'pages:2426']],
+                'pages:2427' => ['role' => 'change', 'companions' => []],
+            ],
+            self::summary($classified),
+        );
+    }
+
+    #[Test]
+    public function driftedExcludeTranslationNeverFoldsIntoAnUnchangedCopyOwner(): void
+    {
+        $syncMeta = ['pages' => ['exclude' => ['backend_layout' => true], 'allowSync' => []]];
+        $ownerNoOp = new WorkspaceChange('pages', 2424, 2228, pid: 1, languageUid: 0)
+            ->withFacts(0, 0, 0, 0, [], null, ['backend_layout' => sha1('pagets__default')]);
+        $germanDrifted = new WorkspaceChange('pages', 2425, 2229, pid: 1, languageUid: 1, translationParent: 2228)
+            ->withFacts(0, 1, 2228, 2228, ['backend_layout' => sha1('pagets__default')]);
+
+        $classified = $this->subject->classify([$ownerNoOp, $germanDrifted], self::SORT_FIELDS, $syncMeta);
+
+        self::assertSame(
+            [
+                'pages:2424' => ['role' => 'copy', 'companions' => []],
+                'pages:2425' => ['role' => 'change', 'companions' => []],
+            ],
+            self::summary($classified),
+        );
+    }
+
+    #[Test]
+    public function driftedTranslationOfATranslationFollowsTheChainToTheEditedOwner(): void
+    {
+        $syncMeta = ['tt_content' => ['exclude' => ['layout' => true], 'allowSync' => []]];
+        $syncValues = ['layout' => sha1('2')];
+
+        $en = new WorkspaceChange('tt_content', 10, 100, pid: 2, languageUid: 0)
+            ->withFacts(0, 0, 0, 0, ['header' => sha1('Hero (edited)')], null, $syncValues);
+        $de = new WorkspaceChange('tt_content', 11, 101, pid: 2, languageUid: 1, translationParent: 100)
+            ->withFacts(0, 1, 100, 100, [], null, $syncValues);
+        $ch = new WorkspaceChange('tt_content', 14, 104, pid: 2, languageUid: 4, translationParent: 100)
+            ->withFacts(0, 4, 100, 101, ['layout' => sha1('2')]);
+
+        $classified = $this->subject->classify([$en, $de, $ch], self::SORT_FIELDS, $syncMeta);
+
+        self::assertSame(
+            ['tt_content:10' => ['role' => 'change', 'companions' => ['tt_content:11', 'tt_content:14']]],
+            self::summary($classified),
+        );
+    }
+
+    #[Test]
+    public function customL10nStateTranslationEditingSynchronizedFieldToSameValueAsOwnerStaysAChange(): void
+    {
+        // Regression test (P2 #8): German explicitly detached `starttime`
+        // (l10n_state="custom") and changed it independently to the same
+        // timestamp the owner changed to. Checking custom state BEFORE
+        // changedFields equality keeps German as a standalone Change (never
+        // folded and discarded with the owner), while non-custom Chinese folds.
+        $syncMeta = ['pages' => ['exclude' => [], 'allowSync' => ['starttime' => true]]];
+        $owner = new WorkspaceChange('pages', 2424, 2228, pid: 1, languageUid: 0)
+            ->withFacts(0, 0, 0, 0, ['starttime' => sha1('1767225600')], null, ['starttime' => sha1('1767225600')]);
+        $germanCustomSameValue = new WorkspaceChange('pages', 2425, 2229, pid: 1, languageUid: 1, translationParent: 2228)
+            ->withFacts(0, 1, 2228, 2228, ['starttime' => sha1('1767225600')], null, [], ['starttime']);
+        $chineseSyncedSameValue = new WorkspaceChange('pages', 2426, 2230, pid: 1, languageUid: 2, translationParent: 2228)
+            ->withFacts(0, 2, 2228, 2228, ['starttime' => sha1('1767225600')]);
+
+        $classified = $this->subject->classify([$owner, $germanCustomSameValue, $chineseSyncedSameValue], self::SORT_FIELDS, $syncMeta);
+
+        self::assertSame(
+            [
+                'pages:2424' => ['role' => 'change', 'companions' => ['pages:2426']],
+                'pages:2425' => ['role' => 'change', 'companions' => []],
+            ],
+            self::summary($classified),
+        );
+    }
 }

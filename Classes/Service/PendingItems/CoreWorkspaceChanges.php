@@ -75,7 +75,7 @@ final readonly class CoreWorkspaceChanges
      * entries change shape or meaning, so a deploy never serves arrays of
      * the previous release until the revision moves.
      */
-    private const string CACHE_VERSION = '5';
+    private const string CACHE_VERSION = '6';
 
     /** Versions compared per round trip (plus their live rows). */
     private const int ROW_CHUNK = 500;
@@ -100,6 +100,8 @@ final readonly class CoreWorkspaceChanges
         'copyGroup' => '',
         'hasUnlistedDescendants' => false,
         'hasUnlistedAncestors' => false,
+        'synchronizedFieldValues' => [],
+        'customL10nFields' => [],
     ];
 
     /**
@@ -166,7 +168,7 @@ final readonly class CoreWorkspaceChanges
                 ))
                 : $rows;
             try {
-                $entries = $this->classifier->classify($this->nest($scoped), $this->sortFields($scoped));
+                $entries = $this->classifier->classify($this->nest($scoped), $this->sortFields($scoped), $this->synchronizedFieldsByTable($scoped));
                 break;
             } catch (\RuntimeException $exception) {
                 // A version that went away between reading the rows and
@@ -239,6 +241,8 @@ final readonly class CoreWorkspaceChanges
                     $fact['translationSource'],
                     $fact['changedFields'],
                     $fact['rawTranslationParent'],
+                    $fact['synchronizedFieldValues'],
+                    $fact['customL10nFields'],
                 );
             }
         }
@@ -542,6 +546,59 @@ final readonly class CoreWorkspaceChanges
     }
 
     /**
+     * Columns with l10n_mode=exclude (cannot be edited on translations and are
+     * always overwritten from the default language by Core's DataMapProcessor).
+     *
+     * @return array<string, true>
+     */
+    public function excludeFields(string $table): array
+    {
+        return $this->synchronizedFields($table)['exclude'];
+    }
+
+    /**
+     * Synchronized TCA columns of a table, split into l10n_mode=exclude and
+     * allowLanguageSynchronization (exact match to Core's DataMapProcessor).
+     *
+     * @return array{exclude: array<string, true>, allowSync: array<string, true>}
+     */
+    public function synchronizedFields(string $table): array
+    {
+        if (!$this->tcaSchemaFactory->has($table)) {
+            return ['exclude' => [], 'allowSync' => []];
+        }
+        $exclude = [];
+        $allowSync = [];
+        foreach ($this->tcaSchemaFactory->get($table)->getFields() as $field) {
+            $config = $field->getConfiguration();
+            if (($config['l10n_mode'] ?? null) === 'exclude' && $field->getType() !== 'none') {
+                $exclude[$field->getName()] = true;
+            }
+            if (!empty($config['behaviour']['allowLanguageSynchronization'])) {
+                $allowSync[$field->getName()] = true;
+            }
+        }
+
+        return ['exclude' => $exclude, 'allowSync' => $allowSync];
+    }
+
+    /**
+     * @param list<WorkspaceChange> $rows
+     * @return array<string, array{exclude: array<string, true>, allowSync: array<string, true>}>
+     */
+    private function synchronizedFieldsByTable(array $rows): array
+    {
+        $fields = [];
+        foreach ($rows as $row) {
+            if (!array_key_exists($row->table, $fields)) {
+                $fields[$row->table] = $this->synchronizedFields($row->table);
+            }
+        }
+
+        return $fields;
+    }
+
+    /**
      * @param list<WorkspaceChange> $rows
      * @return array<string, string|null> table => sortby field
      */
@@ -684,6 +741,8 @@ final readonly class CoreWorkspaceChanges
                     $fact['translationSource'],
                     $fact['changedFields'],
                     $fact['rawTranslationParent'],
+                    $fact['synchronizedFieldValues'],
+                    $fact['customL10nFields'],
                 );
             }
         }
@@ -781,7 +840,7 @@ final readonly class CoreWorkspaceChanges
      * @param list<int> $versionUids
      * @param array<int, int> $liveMap uid => t3ver_oid of core's versions of this table
      * @param (\Closure(array<string, mixed>): bool)|null $keep Which version rows count (all by default).
-     * @return array<int, array{versionState: int, languageUid: int|null, translationParent: int, translationSource: int, changedFields: array<string, string>, rawTranslationParent: int}>
+     * @return array<int, array{versionState: int, languageUid: int|null, translationParent: int, translationSource: int, changedFields: array<string, string>, rawTranslationParent: int, synchronizedFieldValues: array<string, string>, customL10nFields: list<string>}>
      */
     private function facts(string $table, array $versionUids, array $liveMap, ?\Closure $keep = null): array
     {
@@ -801,7 +860,7 @@ final readonly class CoreWorkspaceChanges
     /**
      * @param array<int, array<string, mixed>> $versionRows keyed by uid
      * @param \Closure(int): int $liveOf
-     * @return array<int, array{versionState: int, languageUid: int|null, translationParent: int, translationSource: int, changedFields: array<string, string>, rawTranslationParent: int}>
+     * @return array<int, array{versionState: int, languageUid: int|null, translationParent: int, translationSource: int, changedFields: array<string, string>, rawTranslationParent: int, synchronizedFieldValues: array<string, string>, customL10nFields: list<string>}>
      */
     private function factsOfRows(string $table, array $versionRows, \Closure $liveOf): array
     {
@@ -809,6 +868,9 @@ final readonly class CoreWorkspaceChanges
         $parentField = $this->translationParentField($table);
         $sourceField = $this->translationSourceField($table);
         $pointerFields = array_values(array_filter([$parentField, $sourceField], is_string(...)));
+        $syncSchema = $this->synchronizedFields($table);
+        $syncColumns = array_keys($syncSchema['exclude'] + $syncSchema['allowSync']);
+        $allowSyncColumns = array_keys($syncSchema['allowSync']);
 
         $liveUids = [];
         foreach ($versionRows as $row) {
@@ -823,31 +885,87 @@ final readonly class CoreWorkspaceChanges
         }
 
         // Relations kept in MM tables are part of the version as well.
-        $relations = $this->manyToManyRelations->changedFields($table, $versionRows, $liveRows);
+        $mm = $this->manyToManyRelations->analyze($table, $versionRows, $liveRows);
+        $relations = $mm['changed'];
+        $currentRelations = $mm['current'];
+        $unreadableRelations = $mm['unreadable'];
 
         $facts = [];
         foreach ($versionRows as $uid => $row) {
             $state = Value::int($row['t3ver_state'] ?? null);
             $liveUid = Value::int($row['t3ver_oid'] ?? null);
+            $liveRow = $liveRows[$liveUid] ?? null;
             $changedFields = $state === 1 || $liveUid <= 0
                 ? []
-                : ContentChangeDetector::changedFields($row, $liveRows[$liveUid] ?? null, $pointerFields, $liveOf);
+                : ContentChangeDetector::changedFields($row, $liveRow, $pointerFields, $liveOf);
             foreach ($relations[$uid] ?? [] as $field => $hash) {
-                $changedFields[$field] = isset($changedFields[$field]) ? sha1($changedFields[$field] . '|' . $hash) : $hash;
+                if (isset($unreadableRelations[$uid][$field])) {
+                    $changedFields[$field] = $hash;
+                } else {
+                    $changedFields[$field] = sha1(ContentChangeDetector::valueHash($row[$field] ?? null) . '|' . $hash);
+                }
+            }
+            $languageUid = $languageField !== null && array_key_exists($languageField, $row) ? Value::int($row[$languageField]) : null;
+            $synchronizedFieldValues = [];
+            if ($state !== 1 && $liveUid > 0) {
+                foreach ($syncColumns as $field) {
+                    if (isset($unreadableRelations[$uid][$field])) {
+                        $synchronizedFieldValues[$field] = $currentRelations[$uid][$field];
+                    } elseif (isset($currentRelations[$uid][$field])) {
+                        $synchronizedFieldValues[$field] = sha1(ContentChangeDetector::valueHash($row[$field] ?? null) . '|' . $currentRelations[$uid][$field]);
+                    } elseif (array_key_exists($field, $row)) {
+                        $value = in_array($field, $pointerFields, true) ? $liveOf(Value::int($row[$field])) : $row[$field];
+                        $synchronizedFieldValues[$field] = ContentChangeDetector::valueHash($value);
+                    }
+                }
+            }
+            $customL10nFields = [];
+            if ($languageUid !== null && $languageUid > 0 && $allowSyncColumns !== []) {
+                $versionL10n = self::decodeL10nState($row['l10n_state'] ?? null);
+                $liveL10n = self::decodeL10nState($liveRow['l10n_state'] ?? null);
+                foreach ($allowSyncColumns as $field) {
+                    if (($versionL10n[$field] ?? null) === 'custom' || ($liveL10n[$field] ?? null) === 'custom') {
+                        $customL10nFields[] = $field;
+                    }
+                }
             }
             $facts[$uid] = [
                 'versionState' => $state,
-                'languageUid' => $languageField !== null && array_key_exists($languageField, $row) ? Value::int($row[$languageField]) : null,
+                'languageUid' => $languageUid,
                 'translationParent' => $parentField !== null ? $liveOf(Value::int($row[$parentField] ?? null)) : 0,
                 'translationSource' => $sourceField !== null ? $liveOf(Value::int($row[$sourceField] ?? null)) : 0,
                 // A new record changes nothing: it is new.
                 'changedFields' => $changedFields,
                 // What core's discard looks translations up by.
                 'rawTranslationParent' => $parentField !== null ? Value::int($row[$parentField] ?? null) : 0,
+                'synchronizedFieldValues' => $synchronizedFieldValues,
+                'customL10nFields' => $customL10nFields,
             ];
         }
 
         return $facts;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private static function decodeL10nState(mixed $raw): array
+    {
+        if (!is_string($raw) || trim($raw) === '') {
+            return [];
+        }
+        $decoded = json_decode($raw, true);
+        if (!is_array($decoded)) {
+            return [];
+        }
+        $state = [];
+        foreach ($decoded as $field => $value) {
+            if (is_string($field) && is_string($value)) {
+                $state[$field] = $value;
+            }
+        }
+
+        return $state;
     }
 
     /**

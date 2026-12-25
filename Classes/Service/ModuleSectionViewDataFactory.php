@@ -7,6 +7,9 @@ namespace Webconsulting\WebconEasyWorkspace\Service;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use Webconsulting\WebconEasyWorkspace\Enum\ModuleSection;
 use Webconsulting\WebconEasyWorkspace\Enum\PendingItemsMode;
+use Webconsulting\WebconEasyWorkspace\Enum\ToolbarContext;
+use Webconsulting\WebconEasyWorkspace\Service\Autotranslate\AutotranslateAvailabilityService;
+use Webconsulting\WebconEasyWorkspace\Service\PendingItems\PendingItemsCollector;
 use Webconsulting\WebconEasyWorkspace\Utility\Value;
 
 /**
@@ -26,6 +29,8 @@ final readonly class ModuleSectionViewDataFactory
         private WorkspaceDiagnosticsService $workspaceDiagnosticsService,
         private WorkspaceTestingReportService $workspaceTestingReportService,
         private LanguageContext $languageContext,
+        private AutotranslateAvailabilityService $autotranslateAvailabilityService,
+        private PendingItemsCollector $pendingItemsCollector,
     ) {}
 
     /**
@@ -80,6 +85,15 @@ final readonly class ModuleSectionViewDataFactory
         $payload['lastChangedAtFormatted'] = $payload['lastChangedAt'] > 0 ? BackendUtility::datetime($payload['lastChangedAt']) : '';
         $payload['lastChangedByUid'] = $latestChange['userUid'];
         $payload['lastChangedByName'] = $latestChange['user'];
+        $context = ToolbarContext::resolve($pageUid, $newsUid);
+        $payload['autotranslate'] = $this->autotranslateAvailabilityService->forContext(
+            $context,
+            $pageUid,
+            $newsUid,
+            $activeWorkspaceId,
+            $this->pendingItemsCollector->entriesForContext($context, $pageUid, $newsUid, $activeWorkspaceId),
+            $config,
+        );
 
         return $payload;
     }
@@ -211,6 +225,7 @@ final readonly class ModuleSectionViewDataFactory
             'items' => [],
             'itemGroups' => [],
             'changedItemGroups' => [],
+            'autotranslate' => null,
         ];
     }
 

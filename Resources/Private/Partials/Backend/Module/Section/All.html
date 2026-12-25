@@ -72,15 +72,23 @@
                     <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.all.subtitle" />
                 </p>
             </div>
-            <div class="btn-group" role="group" aria-label="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.relatedChanges.toggleAll')}">
-                <button type="button" class="btn btn-default btn-sm" data-wew-related-open-all="">
-                    <core:icon identifier="actions-chevron-expand" size="small" />
-                    <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.relatedChanges.showAll" />
-                </button>
-                <button type="button" class="btn btn-default btn-sm" data-wew-related-close-all="">
-                    <core:icon identifier="actions-chevron-contract" size="small" />
-                    <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.relatedChanges.hideAll" />
-                </button>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <f:if condition="{data.autotranslate.available} && {data.autotranslate.canTranslatePage}">
+                    <button type="button" class="btn btn-default btn-sm" data-wew-module-translate-all="">
+                        <core:icon identifier="actions-translate" size="small" />
+                        <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:toolbar.translate.allAction" />
+                    </button>
+                </f:if>
+                <div class="btn-group" role="group" aria-label="{f:translate(key: 'LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.relatedChanges.toggleAll')}">
+                    <button type="button" class="btn btn-default btn-sm" data-wew-related-open-all="">
+                        <core:icon identifier="actions-chevron-expand" size="small" />
+                        <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.relatedChanges.showAll" />
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm" data-wew-related-close-all="">
+                        <core:icon identifier="actions-chevron-contract" size="small" />
+                        <f:translate key="LLL:EXT:webcon_easy_workspace/Resources/Private/Language/locallang.xlf:module.relatedChanges.hideAll" />
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -154,10 +162,12 @@
                     <f:if condition="{data.changedCount} > 0">
                         <f:render partial="Backend/Module/PublishBar" arguments="{
                             changedCount: data.changedCount,
+                            autotranslate: data.autotranslate,
                             summaryLabelKey: 'module.publishBar.summary',
                             unselectedLabelKey: 'module.publishBar.unselected',
                             primaryAction: 'publish',
                             primaryLabelKey: 'toolbar.publishToLive',
+                            primaryTranslateLabelKey: 'toolbar.publishAndTranslateCount',
                             primaryIconIdentifier: 'actions-rocket',
                             secondaryAction: '',
                             secondaryLabelKey: '',
